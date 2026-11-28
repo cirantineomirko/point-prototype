@@ -20,3 +20,4 @@ All photos from Wikimedia Commons, used under their Creative Commons licences. C
 - oranges-b: https://commons.wikimedia.org/wiki/File:Oranges_-_whole-halved-segment.jpg
 - oranges-c: https://commons.wikimedia.org/wiki/File:Navel_orange.jpg
 - shelf: https://commons.wikimedia.org/wiki/File:-2019-08-14_Fruit_and_vegtable_display,_Coop_supermarket,_Cromer.JPG
+- story-pancakes: https://commons.wikimedia.org/wiki/File:Pancakes_with_Berries_(Unsplash).jpg (Herson Rodriguez, public domain CC0; dark space added above the photo)

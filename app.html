@@ -464,7 +464,16 @@
   .g-tpl button[aria-selected="true"] { background: #fff; color: var(--mid); }
   .g-cv { flex: 1; min-height: 0; width: 100%; display: flex; justify-content: center; }
   .g-cv canvas { height: 100%; width: auto; max-width: 100%; object-fit: contain; border-radius: 16px; display: block; }
-  .g-pick { font-size: 13px; font-weight: 600; color: #A9C3FF; text-decoration: underline; text-underline-offset: 3px; }
+  .g-story [hidden] { display: none !important; }
+  .g-kinds { display: flex; gap: 6px; }
+  .g-kinds button { height: 32px; padding: 0 13px; border-radius: 16px; border: 1.5px solid rgba(255,255,255,.22); font-size: 13px; font-weight: 600; color: rgba(255,255,255,.8); }
+  .g-kinds button[aria-selected="true"] { border-color: #fff; background: rgba(255,255,255,.14); color: #fff; }
+  .g-edit { width: 100%; display: flex; justify-content: flex-end; gap: 8px; }
+  .g-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px; border-radius: 14px; background: rgba(255,255,255,.1); }
+  .g-title span { font-size: 12px; font-weight: 500; color: #A9C3FF; white-space: nowrap; }
+  .g-title input { flex: 1; min-width: 0; height: 100%; background: none; border: 0; outline: 0; color: #fff; font: 600 16px/1 "DM Sans", sans-serif; text-align: right; }
+  .g-cam { flex: none; width: 44px; height: 44px; border-radius: 14px; background: rgba(255,255,255,.1); display: grid; place-items: center; color: #fff; }
+  .g-cam svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
   .g-acts { width: 100%; display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
   .g-acts .btn { min-height: 48px; border-radius: 14px; font-size: 15px; }
   .g-acts .btn.ghost { background: rgba(255,255,255,.1); color: #fff; }
@@ -531,13 +540,14 @@
   <p class="note">Leaderboards compare how much each basket improved on its own usual basket, never spending or household size. Only friends you add see your shops. Illustrative data, not measured.</p>
 </section>
 
-<!-- Story: a picture of your shop for Instagram, WhatsApp and the like -->
+<!-- Story: a Point sticker, like Strava's, on your photo or on its own to paste on any story -->
 <div class="g-story" id="story" role="dialog" aria-label="Share to your story">
-  <div class="top"><b>Your story</b><button class="x" id="storyClose">Close</button></div>
-  <div class="g-tpl" role="tablist"><button data-tpl="card" aria-selected="true">My shop</button><button data-tpl="photo" aria-selected="false">On a photo</button><button data-tpl="week" aria-selected="false">My week</button></div>
+  <div class="top"><b>Share to your story</b><button class="x" id="storyClose">Close</button></div>
+  <div class="g-tpl" role="tablist" aria-label="Background"><button data-bg="photo" aria-selected="true">On my photo</button><button data-bg="none" aria-selected="false">Sticker only</button></div>
   <div class="g-cv"><canvas id="storyCv" width="1080" height="1920" aria-label="The picture you will share"></canvas></div>
+  <div class="g-kinds" role="tablist" aria-label="Sticker"><button data-kind="score" aria-selected="true">Score</button><button data-kind="pill" aria-selected="false">Compact</button><button data-kind="streak" aria-selected="false">Streak</button><button data-kind="stamp" aria-selected="false">Stamp</button></div>
+  <div class="g-edit" id="storyRow"><label class="g-title" id="storyTitleRow"><span>Meal</span><input id="storyTitle" value="Oat pancakes" maxlength="26" autocomplete="off" spellcheck="false" enterkeyhint="done"></label><button class="g-cam" id="storyPick" aria-label="Use my own photo"><svg viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.6l1.4-2h5l1.4 2h1.6A2.5 2.5 0 0 1 20 8.5v8a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.5" r="3.5"/></svg></button></div>
   <input type="file" id="storyPhoto" accept="image/*" hidden>
-  <button class="g-pick" id="storyPick" hidden>Use my own photo</button>
   <div class="g-acts"><button class="btn ghost" id="storySave">Save</button><button class="btn primary" id="storyShare">Share</button></div>
 </div>
 
@@ -1447,171 +1457,223 @@ $("you").addEventListener("click", (e) => {
   if (on) { const who = key[0] === "f" ? key.slice(1) : GM.posts[+key.slice(1)].n; toast(`<i class="ring"></i><div><b>You gave ${esc(who)} a Point</b><small>${esc(who)} sees it next time they open Point</small></div>`); }
 });
 
-// ---- The story picture: drawn on a canvas, so what you see is exactly the image you share ----
-const GSTORY = { tpl: "card", photo: null, shelf: null, n: 0 };
-const IRIS3 = ["#1F6BFF", "#7B5CFF", "#5CC8F0"];
+// ---- The Point sticker: like Strava's, white type on nothing, so it sits on any photo ----
+// Point's "route" is its score ring. Each sticker is drawn in its own box (PT_SIZE), top left at 0,0.
+// o = { score, rank, streak, gain, title, tone: "light" (white type) | "dark" (black type) }
+const PT_IRIS = ["#1F6BFF", "#7B5CFF", "#5CC8F0"];
+const PT_SIZE = { score: [820, 860], pill: [800, 160], streak: [760, 560], stamp: [600, 600] };
+const PT_FONT = '"DM Sans", system-ui, -apple-system, sans-serif';
+function ptFont(x, w, px, track = 0) { x.font = `${w} ${px}px ${PT_FONT}`; if ("letterSpacing" in x) x.letterSpacing = track + "px"; }
+function ptTone(o) {
+  return o.tone === "dark"
+    ? { ink: "#0B1220", sub: "rgba(11,18,32,.74)", track: "rgba(11,18,32,.13)", glow: "rgba(255,255,255,.7)", blur: 18, oy: 0 }
+    : { ink: "#FFFFFF", sub: "rgba(255,255,255,.88)", track: "rgba(255,255,255,.3)", glow: "rgba(0,0,0,.42)", blur: 18, oy: 2 };
+}
+function ptShadow(x, t) { x.shadowColor = t.glow; x.shadowBlur = t.blur; x.shadowOffsetX = 0; x.shadowOffsetY = t.oy; }
+function ptIris(x, cx, cy) {
+  if (!x.createConicGradient) { const g = x.createLinearGradient(cx - 200, cy, cx + 200, cy); PT_IRIS.forEach((c, i) => g.addColorStop(i / 2, c)); return g; }
+  const g = x.createConicGradient(-Math.PI / 2, cx, cy); [...PT_IRIS, PT_IRIS[0]].forEach((c, i) => g.addColorStop(i / 3, c)); return g;
+}
+function ptRR(x, X, Y, w, h, r) { x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); }
+function ptFit(x, t, max) { if (x.measureText(t).width <= max) return t; while (t.length > 1 && x.measureText(t + "…").width > max) t = t.slice(0, -1); return t.trimEnd() + "…"; }
+const ptSigned = (v) => (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v);
+// text whose digits sit visually centred on cy
+function ptMid(x, t, cx, cy) { const m = x.measureText(t); x.textBaseline = "alphabetic"; x.fillText(t, cx, cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2); }
+// the wordmark, centred on cx: P, the ring, int
+function ptWordmark(x, cx, base, px, t) {
+  x.save(); ptFont(x, 700, px, -px * 0.01); x.textAlign = "left"; x.textBaseline = "alphabetic";
+  const wP = x.measureText("P").width, wI = x.measureText("int").width, d = px * 0.62, gap = px * 0.03, X = cx - (wP + gap + d + gap + wI) / 2;
+  x.fillStyle = t.ink; x.fillText("P", X, base);
+  const rcx = X + wP + gap + d / 2, rcy = base - d / 2;
+  x.save(); x.shadowColor = "transparent"; x.fillStyle = ptIris(x, rcx, rcy); x.beginPath(); x.arc(rcx, rcy, d / 2, 0, 2 * Math.PI); x.moveTo(rcx + d * 0.22, rcy); x.arc(rcx, rcy, d * 0.22, 0, 2 * Math.PI, true); x.fill(); x.restore();
+  x.fillText("int", rcx + d / 2 + gap, base);
+  x.restore();
+}
+// the score ring: a faint track, the iris arc with a glow, a bright cap where it ends
+function ptRing(x, cx, cy, R, lw, v, t, glow = true) {
+  x.save(); x.lineWidth = lw; x.lineCap = "round"; x.shadowColor = "transparent";
+  x.strokeStyle = t.track; x.beginPath(); x.arc(cx, cy, R, 0, 2 * Math.PI); x.stroke();
+  const a1 = -Math.PI / 2 + 2 * Math.PI * Math.max(0.02, Math.min(1, v / 100)), soft = t.ink !== "#FFFFFF";
+  if (glow) { x.shadowColor = soft ? "rgba(110,110,255,.42)" : "rgba(110,110,255,.9)"; x.shadowBlur = lw * (soft ? 0.6 : 1.2); }
+  x.strokeStyle = ptIris(x, cx, cy); x.beginPath(); x.arc(cx, cy, R, -Math.PI / 2, a1); x.stroke();
+  x.shadowBlur = glow ? lw * 0.8 : 0; x.shadowColor = glow ? "rgba(255,255,255,.9)" : "transparent";
+  x.fillStyle = "#fff"; x.beginPath(); x.arc(cx + R * Math.cos(a1), cy + R * Math.sin(a1), lw * 0.26, 0, 2 * Math.PI); x.fill();
+  x.restore();
+}
+function ptFlame(x, X, Y, px) { x.save(); x.translate(X, Y); x.scale(px / 24, px / 24); x.fillStyle = "#FF7A1A"; x.fill(new Path2D(FLAME)); x.restore(); }
+// the meal: a stack of pancakes for pancakes, a fork and knife for anything else. px wide, top left at X,Y
+function ptMeal(x, title, X, Y, px, t) {
+  const u = px / 24; x.save(); x.translate(X, Y); x.scale(u, u); x.fillStyle = t.ink;
+  if (/pancake|crêpe|crepe|waffle/i.test(title)) {
+    [[9.2, 16], [13.6, 18.4], [18, 20.8]].forEach(([y, w]) => { ptRR(x, 12 - w / 2, y, w, 3.6, 1.8); x.fill(); });
+    ptRR(x, 9.7, 5.2, 4.6, 3.2, 0.9); x.fill(); // butter
+  } else {
+    [4.6, 6.95, 9.3].forEach((tx) => { ptRR(x, tx, 3, 1.15, 5.4, 0.55); x.fill(); });
+    ptRR(x, 4.6, 7.4, 5.85, 3.6, [0, 0, 2.2, 2.2]); x.fill(); ptRR(x, 6.75, 10, 1.6, 11.4, 0.8); x.fill(); // fork
+    x.fill(new Path2D("M16 3.2c2.6 1.3 3.8 4.3 3.5 8.6l-1.7.7v8.9a.9.9 0 0 1-1.8 0z")); // knife
+  }
+  x.restore();
+}
+
+// A, "Score": the one that gets screenshotted. Title, the ring, three numbers, the wordmark.
+function ptScore(x, o) {
+  const t = ptTone(o), [W] = PT_SIZE.score, cx = W / 2;
+  x.save(); ptShadow(x, t); x.fillStyle = t.ink; x.textAlign = "center";
+  if (o.title) {
+    let px = 54; ptFont(x, 700, px, -0.5);
+    while (px > 40 && x.measureText(o.title).width > 680) { px -= 2; ptFont(x, 700, px, -0.5); }
+    const tt = ptFit(x, o.title, 680), tw = x.measureText(tt).width, iw = px * 1.07, g0 = cx - (iw + 16 + tw) / 2;
+    ptMeal(x, tt, g0, 60 - iw * 0.93, iw, t); x.textAlign = "left"; x.fillText(tt, g0 + iw + 16, 60); x.textAlign = "center";
+  }
+  const ry = 330; ptRing(x, cx, ry, 186, 32, o.score, t);
+  ptFont(x, 700, 196, -6); ptMid(x, String(o.score), cx, ry - 20);
+  ptFont(x, 600, 36, 0.3); x.fillStyle = t.sub; x.fillText("basket score", cx, ry + 100); x.fillStyle = t.ink;
+  // three numbers, Strava style: the value, the words under it
+  [["#" + o.rank, "among friends"], [String(o.streak), "week streak", true], [ptSigned(o.gain), "vs. my usual"]].forEach(([v, l, fl], i) => {
+    const X = cx + (i - 1) * 272;
+    ptFont(x, 700, 72, -1.5);
+    if (fl) { const vw = x.measureText(v).width, fw = 50, X0 = X - (vw + fw + 6) / 2; ptFlame(x, X0, 600, fw + 4); x.textAlign = "left"; x.fillText(v, X0 + fw + 6, 660); x.textAlign = "center"; }
+    else x.fillText(v, X, 660);
+    ptFont(x, 600, 30, 0.2); x.fillStyle = t.sub; x.fillText(l, X, 706); x.fillStyle = t.ink;
+  });
+  ptWordmark(x, cx, 822, 58, t);
+  x.restore();
+}
+// B, "Compact": small, for a corner. A glass pill: ring, title, one line, the wordmark.
+function ptPill(x, o) {
+  const [W, H] = PT_SIZE.pill, glass = o.tone !== "dark", t = ptTone({ tone: glass ? "light" : "dark" });
+  x.save();
+  x.save(); x.shadowColor = "rgba(0,0,0,.28)"; x.shadowBlur = 28; x.shadowOffsetY = 6; x.fillStyle = glass ? "rgba(9,13,32,.62)" : "rgba(255,255,255,.86)"; ptRR(x, 4, 4, W - 8, H - 8, (H - 8) / 2); x.fill(); x.restore();
+  x.strokeStyle = glass ? "rgba(255,255,255,.2)" : "rgba(11,18,32,.08)"; x.lineWidth = 2; ptRR(x, 5, 5, W - 10, H - 10, (H - 10) / 2); x.stroke();
+  ptRing(x, 82, H / 2, 49, 13, o.score, t, false);
+  x.fillStyle = t.ink; x.textAlign = "center"; ptFont(x, 700, 46, -1); ptMid(x, String(o.score), 82, H / 2);
+  x.textAlign = "left"; ptFont(x, 700, 42, -0.5); x.fillText(ptFit(x, o.title || "My basket", 470), 158, 74);
+  ptFont(x, 500, 28, 0.1); x.fillStyle = t.sub; x.fillText(`basket score · #${o.rank} among friends`, 158, 114);
+  ptWordmark(x, W - 92, 96, 36, t);
+  x.restore();
+}
+// C, "Streak": the flame, the weeks, the rank.
+function ptStreak(x, o) {
+  const t = ptTone(o), [W] = PT_SIZE.streak, cx = W / 2;
+  x.save(); ptShadow(x, t); x.fillStyle = t.ink; x.textAlign = "center";
+  ptWordmark(x, cx, 62, 56, t);
+  ptFont(x, 700, 230, -8); const n = String(o.streak), nw = x.measureText(n).width, fw = 150, X0 = cx - (fw + 14 + nw) / 2;
+  ptFlame(x, X0, 118, fw + 18); x.textAlign = "left"; x.fillText(n, X0 + fw + 14, 300); x.textAlign = "center";
+  ptFont(x, 700, 54, -0.5); x.fillText("week streak", cx, 378);
+  ptFont(x, 600, 32, 0.2); x.fillStyle = t.sub; x.fillText(`#${o.rank} among friends · basket score ${o.score}`, cx, 432);
+  const gap = 58, Xd = cx - (7 * gap) / 2;
+  for (let i = 0; i < 8; i++) { x.beginPath(); x.arc(Xd + i * gap, 506, 17, 0, 2 * Math.PI); x.fillStyle = i >= 8 - o.streak ? "#FF7A1A" : t.track; x.fill(); }
+  x.restore();
+}
+// D, "Stamp": a round badge, like a seal slapped on the photo.
+function ptStamp(x, o) {
+  const [W] = PT_SIZE.stamp, c = W / 2, t = ptTone({ tone: "light" });
+  x.save();
+  x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 30; x.shadowOffsetY = 8; x.fillStyle = "rgba(9,13,32,.8)"; x.beginPath(); x.arc(c, c, c - 14, 0, 2 * Math.PI); x.fill(); x.restore();
+  x.strokeStyle = "rgba(255,255,255,.55)"; x.lineWidth = 2.5; x.beginPath(); x.arc(c, c, c - 30, 0, 2 * Math.PI); x.stroke();
+  // the words around the top, the wordmark in the gap at the bottom
+  const r = c - 66, track = 4.2, rest = `#${o.rank} among friends  ✦  ${o.streak}-week streak`;
+  const span = (s, px) => { ptFont(x, 700, px, 0); return [...s].reduce((a, ch) => a + x.measureText(ch).width + track, 0); };
+  let title = o.title || "", px = 29, words = () => (title ? title + "  ✦  " + rest : rest).toUpperCase();
+  while (px > 22 && span(words(), px) / r > 5.2) px--;
+  while (title.length > 1 && span(words(), px) / r > 5.2) title = title.slice(0, -2).trimEnd() + "…";
+  const s = words(); ptFont(x, 700, px, 0); x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle";
+  const ws = [...s].map((ch) => x.measureText(ch).width + track); let a = -Math.PI / 2 - ws.reduce((p, q) => p + q, 0) / r / 2;
+  [...s].forEach((ch, i) => { const aa = a + ws[i] / 2 / r; x.save(); x.translate(c + r * Math.cos(aa), c + r * Math.sin(aa)); x.rotate(aa + Math.PI / 2); x.fillText(ch, 0, 0); x.restore(); a += ws[i] / r; });
+  x.textBaseline = "alphabetic";
+  ptWordmark(x, c, c + r + 14, 40, t);
+  ptRing(x, c, c - 8, 150, 24, o.score, t);
+  x.fillStyle = "#fff"; ptFont(x, 700, 152, -5); ptMid(x, String(o.score), c, c - 26);
+  ptFont(x, 600, 30, 0.3); x.fillStyle = t.sub; x.fillText("basket score", c, c + 62);
+  x.restore();
+}
+const PT_DRAW = { score: ptScore, pill: ptPill, streak: ptStreak, stamp: ptStamp };
+// sticker `kind` with its top left at X,Y, scaled by s, turned by deg about its centre
+function ptSticker(x, kind, o, X, Y, s = 1, deg = 0) {
+  const [w, h] = PT_SIZE[kind];
+  x.save(); x.translate(X + (w * s) / 2, Y + (h * s) / 2); x.rotate((deg * Math.PI) / 180); x.scale(s, s); x.translate(-w / 2, -h / 2);
+  PT_DRAW[kind](x, o); x.restore();
+}
+
+// ---- The share screen: pick a sticker, put it on your photo or keep it on its own, then share or copy ----
+const GSTORY = { kind: "score", bg: "photo", photo: null, def: null, n: 0 };
 function storyData() {
   if (st.last && st.last.n) return st.last;
   const l = st.lists.find((x) => x.id === "w"), rs = words(l).map((w) => resolve(w, l.id)).filter((r) => r.state === "ready");
   const b = rs.length ? Math.round(rs.reduce((a, r) => a + score(r.pick), 0) / rs.length) : USUAL;
-  return { t: l.t, shop: shop().n, b, gain: b - USUAL, n: rs.length, of: words(l).length, picks: rs.map((r) => ({ w: r.word, s: score(r.pick) })), at: Date.now() };
+  return { t: l.t, shop: shop().n, b, gain: b - USUAL, n: rs.length, of: words(l).length, at: Date.now() };
 }
 const friendRank = (gain) => 1 + GM.friends.filter((f) => f.gain > gain).length;
-function gLin(x, x0, x1) { const g = x.createLinearGradient(x0, 0, x1, 0); IRIS3.forEach((c, i) => g.addColorStop(i / 2, c)); return g; }
-function gIris(x, cx, cy) {
-  if (!x.createConicGradient) return gLin(x, cx - 250, cx + 250);
-  const g = x.createConicGradient(-Math.PI / 2, cx, cy);
-  [...IRIS3, IRIS3[0]].forEach((c, i) => g.addColorStop(i / 3, c));
-  return g;
-}
-function gDots(x, cx, cy, R, r, a) { // the Point mark: 31 dots in a ring, blue through violet to sky
-  const cols = ["#0A6CFF", "#2F67FF", "#6060FF", "#7B5CFF", "#7B5DFF", "#727AFB", "#61B7F4", "#5CC8F2", "#3DA6F7", "#0C6EFF"];
-  x.save(); x.globalAlpha = a;
-  for (let i = 0; i < 31; i++) {
-    const t = -Math.PI / 2 + (i / 31) * 2 * Math.PI;
-    x.fillStyle = cols[Math.floor((i / 31) * cols.length)];
-    x.beginPath(); x.arc(cx + R * Math.cos(t), cy + R * Math.sin(t), r, 0, 2 * Math.PI); x.fill();
-  }
-  x.restore();
-}
-function gNight(x, W, H) {
-  const g = x.createRadialGradient(260, 180, 0, 260, 180, 1900);
-  g.addColorStop(0, "#1A2C6E"); g.addColorStop(0.42, "#0A1236"); g.addColorStop(1, "#04071A");
-  x.fillStyle = g; x.fillRect(0, 0, W, H);
-  gDots(x, 930, 300, 250, 105, 0.09);
-}
-const gFont = (x, w, px) => { x.font = `${w} ${px}px "DM Sans", system-ui, sans-serif`; };
-function gWm(x, X, Y, px) { // the wordmark: P, the ring, int
-  x.save(); x.fillStyle = "#fff"; gFont(x, 700, px); x.textAlign = "left"; x.textBaseline = "alphabetic";
-  x.fillText("P", X, Y);
-  const d = px * 0.62, cx = X + x.measureText("P").width + px * 0.03 + d / 2, cy = Y - d / 2;
-  x.fillStyle = gIris(x, cx, cy); x.beginPath(); x.arc(cx, cy, d / 2, 0, 2 * Math.PI); x.moveTo(cx + d * 0.22, cy); x.arc(cx, cy, d * 0.22, 0, 2 * Math.PI, true); x.fill();
-  x.fillStyle = "#fff"; x.fillText("int", cx + d / 2 + px * 0.03, Y);
-  x.restore();
-}
-function gRR(x, X, Y, w, h, r) { x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); }
-function gFit(x, t, max) { t = String(t); if (x.measureText(t).width <= max) return t; while (t.length > 1 && x.measureText(t + "…").width > max) t = t.slice(0, -1); return t + "…"; }
-const gCap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
-function gRing(x, cx, cy, R, lw, v) {
-  x.save(); x.lineWidth = lw; x.lineCap = "round";
-  x.strokeStyle = "rgba(255,255,255,.13)"; x.beginPath(); x.arc(cx, cy, R, 0, 2 * Math.PI); x.stroke();
-  x.strokeStyle = gIris(x, cx, cy); x.beginPath(); x.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * Math.min(1, Math.max(0.02, v / 100))); x.stroke();
-  x.restore();
-}
-function gFlame(x, X, Y, px) { x.save(); x.translate(X, Y); x.scale(px / 24, px / 24); x.fillStyle = "#FF7A1A"; x.fill(new Path2D(FLAME)); x.restore(); }
-function gFoot(x, W, H) { x.save(); x.fillStyle = "rgba(201,214,255,.75)"; gFont(x, 500, 30); x.textAlign = "center"; x.fillText("Scored with Point · open formulas, checked data", W / 2, H - 64); x.restore(); }
-const gDate = (t) => new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
-
-function storyCard(x, d, W, H) { // "My shop": like a run summary, for a shop
-  gNight(x, W, H); gWm(x, 80, 170, 78);
-  x.fillStyle = "#A9C3FF"; gFont(x, 500, 38); x.textAlign = "right"; x.fillText(gDate(d.at), W - 80, 160); x.textAlign = "left";
-  x.fillStyle = "#fff"; gFont(x, 700, 86); x.fillText(gFit(x, d.t, W - 160), 80, 345);
-  x.fillStyle = "#A9C3FF"; gFont(x, 500, 38); x.fillText(gFit(x, `${d.shop} · ${d.n} of ${d.of} picks verified`, W - 160), 80, 405);
-  gRing(x, W / 2, 790, 250, 46, d.b);
-  x.textAlign = "center"; x.textBaseline = "middle";
-  x.fillStyle = "#fff"; gFont(x, 700, 210); x.fillText(String(d.b), W / 2, 772);
-  x.fillStyle = "#A9C3FF"; gFont(x, 500, 40); x.fillText("basket score", W / 2, 892);
-  const pill = `${signed(d.gain)} points on my usual basket`;
-  gFont(x, 700, 40); const pw = x.measureText(pill).width + 76;
-  x.fillStyle = "rgba(31,107,255,.28)"; gRR(x, W / 2 - pw / 2, 1094, pw, 90, 45); x.fill();
-  x.fillStyle = "#D6E3FF"; x.fillText(pill, W / 2, 1141);
-  x.textBaseline = "alphabetic";
-  [[String(streakNow()), "week streak"], ["#" + friendRank(d.gain), "among friends"], [`${GM.chal.done}/${GM.chal.goal}`, "pasta challenge"]].forEach(([v, l], i) => {
-    const cx = (W / 6) * (2 * i + 1);
-    x.fillStyle = "#fff"; gFont(x, 700, 76); x.fillText(v, cx, 1330);
-    x.fillStyle = "#A9C3FF"; gFont(x, 500, 32); x.fillText(l, cx, 1384);
-  });
-  x.strokeStyle = "rgba(255,255,255,.14)"; x.lineWidth = 2;
-  [1, 2].forEach((k) => { x.beginPath(); x.moveTo((W / 3) * k, 1262); x.lineTo((W / 3) * k, 1398); x.stroke(); });
-  x.textAlign = "left";
-  x.fillStyle = "rgba(201,214,255,.7)"; gFont(x, 700, 28); x.fillText("MY PICKS", 80, 1488);
-  d.picks.slice(0, 3).forEach((p, i) => {
-    const Y = 1560 + i * 88;
-    x.fillStyle = "#fff"; gFont(x, 600, 42); x.fillText(gFit(x, gCap(p.w), 300), 80, Y);
-    x.fillStyle = "rgba(255,255,255,.1)"; gRR(x, 410, Y - 24, 480, 18, 9); x.fill();
-    x.fillStyle = gLin(x, 410, 890); gRR(x, 410, Y - 24, (480 * p.s) / 100, 18, 9); x.fill();
-    x.fillStyle = "#fff"; gFont(x, 700, 42); x.textAlign = "right"; x.fillText(String(p.s), W - 80, Y); x.textAlign = "left";
-  });
-  if (d.picks.length > 3) { x.fillStyle = "#A9C3FF"; gFont(x, 500, 32); x.fillText(`+${d.picks.length - 3} more`, 80, 1806); }
-  gFoot(x, W, H);
-}
-function storyPhoto(x, d, W, H) { // "On a photo": the numbers as a sticker on your own picture
-  const img = GSTORY.photo || GSTORY.shelf;
-  if (img) { const k = Math.max(W / img.width, H / img.height), w = img.width * k, h = img.height * k; x.drawImage(img, (W - w) / 2, (H - h) / 2, w, h); } else gNight(x, W, H);
-  let g = x.createLinearGradient(0, 0, 0, 460); g.addColorStop(0, "rgba(4,7,26,.62)"); g.addColorStop(1, "rgba(4,7,26,0)"); x.fillStyle = g; x.fillRect(0, 0, W, 460);
-  g = x.createLinearGradient(0, H * 0.36, 0, H); g.addColorStop(0, "rgba(4,7,26,0)"); g.addColorStop(0.4, "rgba(4,7,26,.72)"); g.addColorStop(1, "rgba(4,7,26,.94)"); x.fillStyle = g; x.fillRect(0, H * 0.36, W, H * 0.64);
-  gWm(x, 80, 170, 78);
-  x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 16;
-  [["Basket score", String(d.b)], ["On my usual basket", signed(d.gain)], ["Week streak", String(streakNow())]].forEach(([l, v], i) => {
-    const y = 1150 + i * 222;
-    x.fillStyle = "#D6E3FF"; gFont(x, 600, 36); x.fillText(l, 80, y);
-    x.fillStyle = "#fff"; gFont(x, 700, 136); x.fillText(v, 80, y + 132);
-  });
-  x.restore();
-  gRing(x, W - 220, 1505, 120, 26, d.b);
-  x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#fff"; gFont(x, 700, 92); x.fillText(String(d.b), W - 220, 1500);
-  x.textAlign = "left"; x.textBaseline = "alphabetic";
-  x.fillStyle = "#fff"; gFont(x, 600, 34); x.fillText(gFit(x, `${d.t} · ${d.shop}`, W - 160), 80, H - 64);
-}
-function storyWeek(x, d, W, H) { // "My week": the streak, eight weeks of basket scores, the rank among friends
-  gNight(x, W, H); gWm(x, 80, 170, 78);
-  const a = weekStart(0), z = new Date(a); z.setDate(a.getDate() + 6);
-  x.fillStyle = "#fff"; gFont(x, 700, 86); x.fillText("My week with Point", 80, 345);
-  x.fillStyle = "#A9C3FF"; gFont(x, 500, 38); x.fillText(`${a.getDate()}–${z.toLocaleDateString("en-GB", { day: "numeric", month: "long" })}`, 80, 405);
-  const s = streakNow(); gFlame(x, 60, 468, 250);
-  x.fillStyle = "#fff"; gFont(x, 700, 230); x.fillText(String(s), 340, 690);
-  const sw = x.measureText(String(s)).width;
-  x.fillStyle = "#C9D6FF"; gFont(x, 600, 46); x.fillText("week", 340 + sw + 26, 622); x.fillText("streak", 340 + sw + 26, 682);
-  const cur = st.weekDone && st.last ? st.last.b : null, vals = [...GM.weeks, cur], bw = 92, gap = 26, base = 1290, top = 900;
-  vals.forEach((v, i) => {
-    const X = 80 + i * (bw + gap), last = i === vals.length - 1, h = v === null ? 120 : Math.max(24, ((v - 55) / 40) * (base - top));
-    if (v === null) { x.strokeStyle = "rgba(255,255,255,.5)"; x.setLineDash([10, 8]); x.lineWidth = 3; gRR(x, X, base - h, bw, h, 14); x.stroke(); x.setLineDash([]); }
-    else { x.fillStyle = last ? gLin(x, X, X + bw) : "rgba(255,255,255,.16)"; gRR(x, X, base - h, bw, h, 14); x.fill(); }
-    x.textAlign = "center"; x.fillStyle = last ? "#fff" : "#A9C3FF"; gFont(x, 700, 34); x.fillText(v === null ? "?" : String(v), X + bw / 2, base - h - 16);
-    x.fillStyle = "rgba(201,214,255,.7)"; gFont(x, 500, 26); x.fillText(last ? "now" : dmy(weekStart(7 - i)), X + bw / 2, base + 40);
-    x.textAlign = "left";
-  });
-  x.fillStyle = "#fff"; gFont(x, 700, 64); x.fillText(cur === null ? "Shop this week to rank" : `#${friendRank(d.gain)} among friends`, 80, 1470);
-  x.fillStyle = "#A9C3FF"; gFont(x, 500, 38); x.fillText(cur === null ? `Last week: basket ${GM.weeks[GM.weeks.length - 1]}` : `${signed(d.gain)} points on my usual basket`, 80, 1530);
-  if (GM.fresh) {
-    const cx = 135, cy = 1675;
-    x.fillStyle = gIris(x, cx, cy); x.beginPath(); x.arc(cx, cy, 55, 0, 2 * Math.PI); x.moveTo(cx + 44, cy); x.arc(cx, cy, 44, 0, 2 * Math.PI, true); x.fill();
-    x.fillStyle = "#fff"; gFont(x, 700, 44); x.fillText(`New badge: ${GM.fresh}`, 220, 1668);
-    x.fillStyle = "#A9C3FF"; gFont(x, 500, 32); x.fillText("Pasta month, done", 220, 1716);
-  }
-  gFoot(x, W, H);
-}
+function stickerData() { const d = storyData(); return { score: d.b, gain: d.gain, rank: friendRank(d.gain), streak: streakNow(), title: $("storyTitle").value.trim() }; }
 const gLoad = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+// where each sticker sits on a photo: scale, left, top, turn
+const PT_SPOT = { score: [0.74, 540 - 820 * 0.37, 150, 0], pill: [1, 140, 1500, 0], streak: [0.74, 540 - 760 * 0.37, 170, 0], stamp: [0.8, 560, 1220, -9] };
 async function drawStory() {
   const n = ++GSTORY.n, cv = $("storyCv"), x = cv.getContext("2d"), W = cv.width, H = cv.height;
   try { await Promise.all(["400", "500", "600", "700"].map((w) => document.fonts.load(`${w} 60px "DM Sans"`))); } catch (e) {}
-  if (GSTORY.tpl === "photo" && !GSTORY.photo && !GSTORY.shelf) GSTORY.shelf = await gLoad("img/shelf.jpg").catch(() => null);
+  if (GSTORY.bg === "photo" && !GSTORY.photo && !GSTORY.def) GSTORY.def = await gLoad("img/story-pancakes.jpg").catch(() => null);
   if (n !== GSTORY.n) return; // a newer drawing has started
-  const d = storyData();
-  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.setLineDash([]); x.clearRect(0, 0, W, H); x.textAlign = "left"; x.textBaseline = "alphabetic";
-  (GSTORY.tpl === "photo" ? storyPhoto : GSTORY.tpl === "week" ? storyWeek : storyCard)(x, d, W, H);
+  const o = stickerData(), k = GSTORY.kind;
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.clearRect(0, 0, W, H); x.textAlign = "left"; x.textBaseline = "alphabetic";
+  if (GSTORY.bg === "none") {
+    // the checkerboard and the label are only on screen: what you copy or save is the sticker alone
+    const q = 40; x.fillStyle = "#2B2E38"; x.fillRect(0, 0, W, H); x.fillStyle = "#363A46";
+    for (let i = 0; i < W / q; i++) for (let j = 0; j < H / q; j++) if ((i + j) % 2) x.fillRect(i * q, j * q, q, q);
+    ptFont(x, 700, 30, 4); x.fillStyle = "rgba(255,255,255,.6)"; x.textAlign = "center"; x.fillText("TRANSPARENT", W / 2, 130); x.textAlign = "left";
+    const [w, h] = PT_SIZE[k], s = Math.min((W * 0.84) / w, (H * 0.62) / h);
+    ptSticker(x, k, o, (W - w * s) / 2, (H - h * s) / 2, s);
+  } else {
+    const img = GSTORY.photo || GSTORY.def;
+    if (img) { const f = Math.max(W / img.width, H / img.height), w = img.width * f, h = img.height * f; x.drawImage(img, (W - w) / 2, (H - h) / 2, w, h); }
+    else { x.fillStyle = "#04071A"; x.fillRect(0, 0, W, H); }
+    if (k === "score" || k === "streak") { const g = x.createLinearGradient(0, 0, 0, 900); g.addColorStop(0, `rgba(4,7,26,${GSTORY.photo ? 0.55 : 0.25})`); g.addColorStop(1, "rgba(4,7,26,0)"); x.fillStyle = g; x.fillRect(0, 0, W, 900); }
+    const [s, X, Y, deg] = PT_SPOT[k]; ptSticker(x, k, o, X, Y, s, deg);
+  }
+  syncStory();
 }
-function syncTpl() {
-  document.querySelectorAll("#story [data-tpl]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tpl === GSTORY.tpl));
-  $("storyPick").hidden = GSTORY.tpl !== "photo";
+function syncStory() {
+  document.querySelectorAll("#story [data-kind]").forEach((b) => b.setAttribute("aria-selected", b.dataset.kind === GSTORY.kind));
+  document.querySelectorAll("#story [data-bg]").forEach((b) => b.setAttribute("aria-selected", b.dataset.bg === GSTORY.bg));
+  const solo = GSTORY.bg === "none";
+  $("storyTitleRow").hidden = GSTORY.kind === "streak"; $("storyPick").hidden = solo; $("storyRow").hidden = GSTORY.kind === "streak" && solo;
+  $("storyShare").textContent = solo ? "Copy sticker" : "Share";
+  $("storyCv").setAttribute("aria-label", solo ? "The sticker, on its own" : "The picture you will share");
 }
-function openStory(tpl) { GSTORY.tpl = tpl || "card"; syncTpl(); $("story").classList.add("on"); drawStory(); }
-$("story").addEventListener("click", (e) => { const b = e.target.closest("[data-tpl]"); if (!b) return; GSTORY.tpl = b.dataset.tpl; syncTpl(); drawStory(); });
+function openStory(kind, bg) { GSTORY.kind = kind || "score"; GSTORY.bg = bg || "photo"; $("story").classList.add("on"); drawStory(); }
+$("story").addEventListener("click", (e) => {
+  const k = e.target.closest("[data-kind]"), b = e.target.closest("[data-bg]");
+  if (k) { GSTORY.kind = k.dataset.kind; drawStory(); } else if (b) { GSTORY.bg = b.dataset.bg; drawStory(); }
+});
+$("storyTitle").addEventListener("input", () => drawStory());
+$("storyTitle").addEventListener("keydown", (e) => { if (e.key === "Enter") e.target.blur(); });
 $("storyClose").onclick = () => $("story").classList.remove("on");
 $("storyPick").onclick = () => $("storyPhoto").click();
-$("storyPhoto").onchange = (e) => { const f = e.target.files && e.target.files[0]; if (f) gLoad(URL.createObjectURL(f)).then((img) => { GSTORY.photo = img; drawStory(); }); };
-$("shareBtn").onclick = () => openStory("card");
-$("youShare").onclick = () => openStory("week");
-const storyBlob = () => new Promise((r) => $("storyCv").toBlob(r, "image/png"));
-function saveBlob(blob) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "point-story.png"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
-$("storySave").onclick = async () => { const blob = await storyBlob(); if (!blob) return; saveBlob(blob); toast(`<i class="ring"></i><div><b>Saved</b><small>Post it from your photos to your Instagram story</small></div>`); };
+$("storyPhoto").onchange = (e) => { const f = e.target.files && e.target.files[0]; if (f) gLoad(URL.createObjectURL(f)).then((img) => { GSTORY.photo = img; GSTORY.bg = "photo"; drawStory(); }); };
+$("shareBtn").onclick = () => openStory("score", "photo");
+$("youShare").onclick = () => openStory("streak", "photo");
+// what leaves the phone: the sticker alone (PNG, transparent) or the whole picture (JPEG)
+function stickerCanvas() { const k = GSTORY.kind, [w, h] = PT_SIZE[k], pad = 24, cv = document.createElement("canvas"); cv.width = w + 2 * pad; cv.height = h + 2 * pad; ptSticker(cv.getContext("2d"), k, stickerData(), pad, pad, 1); return cv; }
+const storyFile = () => (GSTORY.bg === "none" ? { cv: stickerCanvas(), type: "image/png", name: "point-sticker.png" } : { cv: $("storyCv"), type: "image/jpeg", name: "point-story.jpg" });
+const fileBlob = (f) => new Promise((r) => f.cv.toBlob(r, f.type, 0.92));
+function saveBlob(blob, name) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+const note = (b, s) => toast(`<i class="ring"></i><div><b>${b}</b><small>${s}</small></div>`);
+$("storySave").onclick = async () => {
+  const f = storyFile(), blob = await fileBlob(f); if (!blob) return; saveBlob(blob, f.name);
+  if (GSTORY.bg === "none") note("Sticker saved", "In your Instagram story, add it from your photos"); else note("Saved", "Post it from your photos to your Instagram story");
+};
 $("storyShare").onclick = async () => {
-  const blob = await storyBlob(); if (!blob) return;
-  const file = new File([blob], "point-story.png", { type: "image/png" });
+  const f = storyFile();
+  if (GSTORY.bg === "none") { // like Strava's Copy: paste it on an Instagram story, then move and pinch it
+    try { await navigator.clipboard.write([new ClipboardItem({ "image/png": fileBlob(f) })]); note("Sticker copied", "Open an Instagram story and paste it"); return; } catch (e) {}
+    const blob = await fileBlob(f); if (blob) { saveBlob(blob, f.name); note("Sticker saved", "This browser can’t copy pictures: add it from your photos"); }
+    return;
+  }
+  const blob = await fileBlob(f); if (!blob) return;
+  const file = new File([blob], f.name, { type: f.type });
   if (navigator.canShare && navigator.canShare({ files: [file] })) {
     try { await navigator.share({ files: [file] }); return; } catch (e) { if (e && e.name === "AbortError") return; }
   }
-  saveBlob(blob); toast(`<i class="ring"></i><div><b>Image saved</b><small>On a phone, Share opens Instagram, WhatsApp and the rest</small></div>`);
+  saveBlob(blob, f.name); note("Picture saved", "On a phone, Share opens Instagram, WhatsApp and the rest");
 };
 
 // ===================== Demo =====================
@@ -1742,7 +1804,7 @@ if (document.documentElement.classList.contains("video")) {
   if (h === "demo") { setTimeout(demo, 800); return; }
   if (h === "recipe") { openList("r"); return; }
   if (h === "you") { show("you"); return; }
-  if (h === "story") { openList("w", "done"); startShopping(); words(curList()).forEach((w, i) => st.ticked.add(i)); finish(); setTimeout(() => openStory("card"), 700); return; }
+  if (h === "story" || h === "sticker") { openList("w", "done"); startShopping(); words(curList()).forEach((w, i) => st.ticked.add(i)); finish(); setTimeout(() => openStory("score", h === "sticker" ? "none" : "photo"), 700); return; }
   if (!["list", "write", "card", "others", "proof", "shops", "shop", "done", "family", "scan", "scanned"].includes(h)) return;
   openList("w", h === "write" ? "write" : "done");
   if (h === "family") openFamily();
