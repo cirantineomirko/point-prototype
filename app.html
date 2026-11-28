@@ -390,13 +390,91 @@
   .plus svg { width: 14px; height: 14px; stroke: var(--blue); stroke-width: 2.6; stroke-linecap: round; fill: none; }
   .toast .ring { width: 24px; height: 24px; }
   @media (max-width: 340px) { :root { --pad: 16px; } h1 { font-size: 27px; } .twobtn { grid-template-columns: 1fr; } }
+
+  /* ===== You: streak, challenge, friends and the story card (gamification proof of concept) ===== */
+  .g-me { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 11px 0 3px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); font-size: 13.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .g-me .av { width: 26px; height: 26px; font-size: 12px; border: 0; }
+  .g-fl { width: 15px; height: 15px; fill: #FF7A1A; flex: none; vertical-align: -2px; }
+  .toast .g-fl { width: 24px; height: 24px; }
+  .g-who { margin: 0 0 12px; font-size: 13px; color: var(--ink3); }
+  .g-hero { background: radial-gradient(120% 120% at 0% 0%, #16245E 0%, #0A1236 55%, var(--mid) 100%); color: #fff; border-radius: 18px; padding: 16px; margin: 0 0 12px; }
+  .g-hero .row { display: flex; align-items: center; gap: 10px; }
+  .g-hero .g-fl { width: 42px; height: 42px; }
+  .g-hero .num { font-size: 40px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+  .g-hero .num small { font-size: 15px; font-weight: 600; margin-left: 6px; color: #C9D6FF; }
+  .g-hero p { margin: 10px 0 0; font-size: 13px; line-height: 1.45; color: #C9D6FF; }
+  .g-weeks { display: flex; gap: 6px; margin-top: 12px; }
+  .g-weeks i { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 700; background: rgba(255,255,255,.1); color: rgba(255,255,255,.45); }
+  .g-weeks i.on { background: #FF7A1A; color: #fff; }
+  .g-weeks i.now { background: transparent; border: 1.5px dashed rgba(255,255,255,.6); color: #fff; }
+  .g-card { background: var(--card); border-radius: 16px; padding: 14px; margin: 0 0 12px; }
+  .g-card h3 { margin: 0; font-size: 16px; }
+  .g-card .sub { font-size: 12.5px; color: var(--ink3); margin: 2px 0 10px; line-height: 1.4; }
+  .g-bars { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; align-items: end; height: 112px; }
+  .g-bars div { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; font-size: 10px; color: var(--ink3); font-variant-numeric: tabular-nums; }
+  .g-bars b { font-size: 11px; color: var(--ink2); }
+  .g-bars span { width: 100%; border-radius: 6px 6px 3px 3px; background: #DCE2EC; }
+  .g-bars .cur span { background: linear-gradient(#1F6BFF, #6A5CFF); }
+  .g-bars .cur b { color: var(--blue); }
+  .g-bars .wait span { background: transparent; border: 1.5px dashed #B8C3D3; }
+  .g-chal { background: #F6F3FF; border: 1.5px solid #D9CFFF; }
+  .g-chal .k { color: var(--violet); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .g-chal h3 { margin-top: 4px; }
+  .g-prog { height: 8px; border-radius: 4px; background: #E4DCFF; overflow: hidden; margin: 10px 0 6px; }
+  .g-prog i { display: block; height: 100%; background: var(--violet); border-radius: 4px; transition: width .6s; }
+  .g-chal small { font-size: 12px; color: var(--ink2); }
+  .g-seg { display: grid; grid-template-columns: repeat(3, 1fr); background: #EEF1F6; border-radius: 10px; padding: 3px; margin: 0 0 6px; }
+  .g-seg button { height: 30px; border-radius: 8px; font-size: 13px; font-weight: 600; color: var(--ink2); }
+  .g-seg button[aria-selected="true"] { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(11,18,32,.12); }
+  .g-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .g-row:last-child { border-bottom: 0; }
+  .g-rank { width: 16px; text-align: center; font-weight: 700; color: var(--ink3); font-variant-numeric: tabular-nums; flex: none; }
+  .g-row .tx { flex: 1; min-width: 0; }
+  .g-row .tx b { display: block; font-size: 14.5px; }
+  .g-row .tx small { display: block; font-size: 12px; color: var(--ink3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .g-row .val { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 34px; text-align: right; }
+  .g-row.me { background: var(--blue-soft); margin: 0 -8px; padding: 9px 8px; border-radius: 10px; border-bottom: 0; }
+  .g-row .av.lg { width: 34px; height: 34px; font-size: 14px; }
+  .g-team { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-size: 10px; font-weight: 700; color: #fff; background: #3F4A5C; flex: none; }
+  .g-kudo { display: inline-flex; align-items: center; gap: 5px; height: 28px; padding: 0 9px; border-radius: 14px; border: 1px solid var(--line); font-size: 12.5px; font-weight: 600; color: var(--ink2); flex: none; font-variant-numeric: tabular-nums; }
+  .g-kudo .ring { width: 13px; height: 13px; }
+  .g-kudo.on { background: var(--mid); border-color: var(--mid); color: #fff; }
+  .g-post { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .g-post:last-child { border-bottom: 0; }
+  .g-post .tx { flex: 1; min-width: 0; font-size: 13.5px; line-height: 1.4; }
+  .g-post .tx small { display: block; color: var(--ink3); font-size: 12px; }
+  .g-badges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 8px; }
+  .g-badge { text-align: center; font-size: 11.5px; color: var(--ink3); line-height: 1.3; }
+  .g-badge b { display: block; color: var(--ink); font-size: 12.5px; margin-bottom: 1px; }
+  .g-medal { position: relative; width: 56px; height: 56px; margin: 0 auto 6px; border-radius: 50%; display: grid; place-items: center; background: var(--iris); }
+  .g-medal::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--card); }
+  .g-medal svg { position: relative; z-index: 1; width: 24px; height: 24px; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .g-badge.locked .g-medal { background: #DCE2EC; }
+  .g-badge.locked .g-medal svg { stroke: #A9B2C1; }
+  .g-share { display: flex; justify-content: center; margin: -2px 0 14px; }
+  .g-share .btn { display: inline-flex; align-items: center; gap: 8px; padding: 0 18px; min-height: 40px; border-radius: 20px; }
+  .g-share svg, #youShare svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .g-story { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: calc(var(--top) + 6px) 16px calc(var(--bot) + 14px); background: #04071A; color: #fff; opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .g-story.on { opacity: 1; pointer-events: auto; }
+  .g-story .top { width: 100%; display: flex; justify-content: space-between; align-items: center; min-height: 36px; }
+  .g-story .top b { font-size: 16px; }
+  .g-story .x { color: #A9C3FF; font-size: 16px; font-weight: 500; padding: 6px 0; }
+  .g-tpl { display: flex; gap: 4px; background: rgba(255,255,255,.1); border-radius: 12px; padding: 3px; }
+  .g-tpl button { height: 30px; padding: 0 12px; border-radius: 9px; font-size: 13px; font-weight: 600; color: rgba(255,255,255,.75); }
+  .g-tpl button[aria-selected="true"] { background: #fff; color: var(--mid); }
+  .g-cv { flex: 1; min-height: 0; width: 100%; display: flex; justify-content: center; }
+  .g-cv canvas { height: 100%; width: auto; max-width: 100%; object-fit: contain; border-radius: 16px; display: block; }
+  .g-pick { font-size: 13px; font-weight: 600; color: #A9C3FF; text-decoration: underline; text-underline-offset: 3px; }
+  .g-acts { width: 100%; display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; }
+  .g-acts .btn { min-height: 48px; border-radius: 14px; font-size: 15px; }
+  .g-acts .btn.ghost { background: rgba(255,255,255,.1); color: #fff; }
 </style>
 </head>
 <body>
 
 <!-- 1 · Lists -->
 <section class="screen on" id="lists">
-  <div class="nav" style="justify-content:flex-end"><button class="pill" data-shopbtn aria-label="Change shop"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span class="shopname"></span><svg class="car" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button></div>
+  <div class="nav"><button class="g-me" id="meBtn" aria-label="You: streak, challenge and friends"><i class="av" style="background:#1F6BFF">E</i><svg class="g-fl" viewBox="0 0 24 24"><path d="M12 2c.9 3.1 5.6 5.4 5.6 10.6A5.6 5.6 0 0 1 6.4 12.6c0-2.6 1.4-4.4 3-5.7.1 2 1 3.4 2.4 4-.4-3.3-.2-6 .2-8.9z"/></svg><span id="meStreak">5</span></button><button class="pill" data-shopbtn aria-label="Change shop"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span class="shopname"></span><svg class="car" viewBox="0 0 12 12"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg></button></div>
   <h1>Lists</h1>
   <label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg><input id="lq" placeholder="Search" autocomplete="off" aria-label="Search lists"></label>
   <div id="listGroups"></div>
@@ -437,11 +515,31 @@
   <div class="date" style="text-align:left" id="doneWhen"></div>
   <div class="big"><div class="sring" id="bigRing"></div><p>Your basket’s score</p></div>
   <span class="gain" id="gain"></span>
+  <div class="g-share"><button class="btn dark" id="shareBtn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6"/></svg>Share to your story</button></div>
   <div class="three" id="three"></div>
   <div id="doneRows"></div>
   <div class="go"><button class="btn primary center" id="again">Use again next week</button></div>
   <p class="note">Illustrative data, not measured.</p>
 </section>
+
+<!-- 6 · You: streak, challenge, leaderboards, friends, badges (gamification proof of concept) -->
+<section class="screen" id="you">
+  <div class="nav"><button class="navbtn" data-back><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>Lists</button><button class="navbtn" id="youShare"><svg viewBox="0 0 24 24"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share my week</button></div>
+  <h1 style="margin-bottom:2px">You</h1>
+  <p class="g-who">Elisa · St. Gallen</p>
+  <div id="youBody"></div>
+  <p class="note">Leaderboards compare how much each basket improved on its own usual basket, never spending or household size. Only friends you add see your shops. Illustrative data, not measured.</p>
+</section>
+
+<!-- Story: a picture of your shop for Instagram, WhatsApp and the like -->
+<div class="g-story" id="story" role="dialog" aria-label="Share to your story">
+  <div class="top"><b>Your story</b><button class="x" id="storyClose">Close</button></div>
+  <div class="g-tpl" role="tablist"><button data-tpl="card" aria-selected="true">My shop</button><button data-tpl="photo" aria-selected="false">On a photo</button><button data-tpl="week" aria-selected="false">My week</button></div>
+  <div class="g-cv"><canvas id="storyCv" width="1080" height="1920" aria-label="The picture you will share"></canvas></div>
+  <input type="file" id="storyPhoto" accept="image/*" hidden>
+  <button class="g-pick" id="storyPick" hidden>Use my own photo</button>
+  <div class="g-acts"><button class="btn ghost" id="storySave">Save</button><button class="btn primary" id="storyShare">Share</button></div>
+</div>
 
 <!-- Sheets -->
 <div class="scrim" id="scrim"></div>
@@ -877,7 +975,7 @@ function show(id, push = true) {
   document.querySelectorAll(".screen").forEach((s) => s.classList.toggle("on", s.id === id));
   if (push && hist[hist.length - 1] !== id) hist.push(id);
   const y = $(id).scrollTop;
-  ({ lists: renderLists, note: renderNote, shops: renderShops, shop: renderShop, done: renderDone })[id]();
+  ({ lists: renderLists, note: renderNote, shops: renderShops, shop: renderShop, done: renderDone, you: renderYou })[id]();
   $(id).scrollTop = push ? 0 : y; // going back returns to the same place
 }
 function back() {
@@ -1217,6 +1315,7 @@ function renderDone() {
       ? `<div class="drow"><span class="ok${ok ? "" : " grey"}">${ok ? "✓" : "–"}</span><div class="tx">${esc(r.word)}<small>${esc(r.pick.b)} · ${esc(r.pick.n)}</small></div><span class="badge"><i class="ring"></i>${score(r.pick)}</span></div>`
       : `<div class="drow"><span class="ok grey">${ok ? "✓" : "–"}</span><div class="tx">${esc(r.word)}</div><span class="yc">your choice</span></div>`;
   }).join("");
+  gameAfterShop(l, items, got, b);
   setTimeout(() => fillRing($("bigRing"), 1400), 250);
 }
 $("closeDone").onclick = () => { hist.length = 1; show("lists", false); };
@@ -1224,6 +1323,295 @@ $("again").onclick = () => {
   const l = curList();
   st.lists.unshift({ id: "n" + Date.now(), t: l.t, w: [...words(l)], when: "Next week" });
   hist.length = 1; show("lists", false);
+};
+
+// ===================== 6 · You: streak, challenge, leaderboards, friends, badges =====================
+// A proof of concept of Point's social side (the investors asked for the fun part). Illustrative data, not measured.
+// Fairness rule: leaderboards rank how much each basket improved on its own usual basket, never spending or household size.
+const FLAME = "M12 2c.9 3.1 5.6 5.4 5.6 10.6A5.6 5.6 0 0 1 6.4 12.6c0-2.6 1.4-4.4 3-5.7.1 2 1 3.4 2.4 4-.4-3.3-.2-6 .2-8.9z";
+const flameSVG = (cls = "g-fl") => `<svg class="${cls}" viewBox="0 0 24 24"><path d="${FLAME}"/></svg>`;
+const GM = {
+  streak: 5,                           // weeks in a row Elisa's basket beat her usual one, before this week
+  weeks: [70, 73, 72, 76, 78, 79, 81], // basket score of the seven weeks before this one, oldest first
+  tab: "friends",
+  chal: { done: 2, goal: 3 },          // Pasta month: a pasta within SAME points of the best on the shelf, three times
+  data: 7,                             // products bought from makers who share their own data (badge at 10)
+  kudos: new Set(),
+  fresh: null,                         // the badge earned with this week's shop, if any
+  friends: [
+    { n: "Sofia", c: "#2A9FD8", gain: 14, b: 86, s: 3, k: 4 },
+    { n: "Luca", c: "#14A38B", gain: 9, b: 81, s: 7, k: 2 },
+    { n: "Marco", c: "#7B5CFF", gain: 7, b: 79, s: 2, k: 1 },
+    { n: "Anna", c: "#D6457A", gain: 5, b: 90, s: 12, k: 9 },
+    { n: "Mia", c: "#8A6D3B", gain: 2, b: 76, s: 1, k: 0 },
+    { n: "Noah", c: "#5F6B7E", gain: -1, b: 70, s: 0, k: 0 },
+  ],
+  teams: [ // Campus Cup: average points gained per shopper this week
+    { k: "HSG", n: "University of St. Gallen", g: 8.9, m: 412, me: true },
+    { k: "UZH", n: "University of Zurich", g: 7.7, m: 388 },
+    { k: "ETH", n: "ETH Zurich", g: 7.4, m: 520 },
+    { k: "UniBE", n: "University of Bern", g: 6.1, m: 201 },
+    { k: "EPFL", n: "EPFL Lausanne", g: 5.8, m: 275 },
+  ],
+  cities: [
+    { k: "SG", n: "St. Gallen", g: 7.1, m: 2140, me: true },
+    { k: "ZH", n: "Zurich", g: 6.8, m: 9870 },
+    { k: "BS", n: "Basel", g: 6.5, m: 3310 },
+    { k: "BE", n: "Bern", g: 6.2, m: 4020 },
+    { k: "LS", n: "Lausanne", g: 5.9, m: 2760 },
+    { k: "GE", n: "Geneva", g: 5.4, m: 3950 },
+  ],
+  posts: [
+    { n: "Sofia", c: "#2A9FD8", t: "2 h ago", txt: "shopped <b>Friday dinner</b> at Migros Neumarkt", b: 86, gain: 12, k: 4 },
+    { n: "Luca", c: "#14A38B", t: "Yesterday", txt: "swapped olive oil for one that scores <b>15 points higher</b>", k: 2 },
+    { n: "Anna", c: "#D6457A", t: "Tuesday", txt: "reached a <b>12-week streak</b>", k: 9 },
+  ],
+};
+const BADGES = [
+  { n: "First switch", d: "Swapped a product for a better one", ok: () => true, i: '<path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/>' },
+  { n: "5-week streak", d: "Five weeks above your usual basket", ok: () => true, i: `<path d="${FLAME}"/>` },
+  { n: "Zero leftovers", d: "Used up a whole recipe", ok: () => true, i: '<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>' },
+  { n: "Pasta pro", d: () => (GM.chal.done >= GM.chal.goal ? "Pasta month done" : `${GM.chal.done} of ${GM.chal.goal} this month`), ok: () => GM.chal.done >= GM.chal.goal, i: '<path d="M3.5 10h17c0 5-3.6 8.5-8.5 8.5S3.5 15 3.5 10z"/><path d="M8 6.5l1 3.5M12 5v5M16 6.5l-1 3.5"/>' },
+  { n: "Data friend", d: () => `${GM.data} of 10 makers who share their own data`, ok: () => GM.data >= 10, i: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>' },
+  { n: "Myth buster", d: "Choose a pack that saves more food than it costs", ok: () => false, i: '<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>' },
+];
+const gVal = (f) => (typeof f === "function" ? f() : f);
+const streakNow = () => GM.streak + (st.weekDone ? 1 : 0);
+const myGain = () => (st.weekDone && st.last ? st.last.gain : null);
+const signed = (v, d = 0) => (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v).toFixed(d);
+function updateMe() { const el = $("meStreak"); if (el) el.textContent = streakNow(); }
+function weekStart(back) { const d = new Date(today); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - ((d.getDay() + 6) % 7) - 7 * back); return d; }
+const dmy = (d) => d.getDate() + "." + (d.getMonth() + 1) + ".";
+const kudoBtn = (key, base) => { const on = GM.kudos.has(key); return `<button class="g-kudo${on ? " on" : ""}" data-kudo="${key}" aria-pressed="${on}" aria-label="Give a Point"><i class="ring"></i>${base + (on ? 1 : 0)}</button>`; };
+
+// called by renderDone: this week's shop counts for the streak, the challenge and the leaderboard
+function gameAfterShop(l, items, got, b) {
+  st.last = { t: l.t, shop: shop().n, b, gain: b - USUAL, n: got.length, of: items.length, picks: got.map((x) => ({ w: x.r.word, s: score(x.r.pick) })), at: Date.now() };
+  if (st.weekDone || !got.length || b < USUAL) return;
+  st.weekDone = true;
+  const best = ranked("pasta").find((p) => p.d);
+  if (best && got.some((x) => x.r.cat === "pasta" && score(x.r.pick) >= score(best) - SAME)) GM.chal.done = Math.min(GM.chal.goal, GM.chal.done + 1);
+  if (GM.chal.done >= GM.chal.goal) GM.fresh = "Pasta pro";
+  updateMe();
+  setTimeout(() => toast(`${flameSVG()}<div><b>${streakNow()}-week streak</b><small>Your basket beat your usual one again</small></div>`), 1600);
+  if (GM.fresh) setTimeout(() => toast(`<i class="ring"></i><div><b>New badge: ${GM.fresh}</b><small>Tap “Share to your story” to show it</small></div>`), 5400);
+}
+
+function lbRows() {
+  if (GM.tab === "friends") {
+    const me = { n: "You", c: FAM.me.c, gain: myGain(), b: st.weekDone && st.last ? st.last.b : null, s: streakNow(), me: true };
+    const all = [...GM.friends, me].sort((a, b) => (b.gain ?? -99) - (a.gain ?? -99) || (b.me ? 1 : 0) - (a.me ? 1 : 0));
+    const rank = (p) => 1 + all.filter((q) => q.gain !== null && q.gain > p.gain).length; // ties share a place
+    return all.map((p) => `<div class="g-row${p.me ? " me" : ""}"><span class="g-rank">${p.gain === null ? "–" : rank(p)}</span><i class="av lg" style="background:${p.c}">${p.me ? "E" : p.n[0]}</i><div class="tx"><b>${p.me ? "You" : esc(p.n)}</b><small>${p.b === null ? "Finish this week’s shop to join" : `basket ${p.b} · ${p.s ? p.s + "-week streak" : "no streak yet"}`}</small></div>${p.me ? "" : kudoBtn("f" + p.n, p.k)}<span class="val">${p.gain === null ? "–" : signed(p.gain)}</span></div>`).join("");
+  }
+  return GM[GM.tab].map((t, i) => `<div class="g-row${t.me ? " me" : ""}"><span class="g-rank">${i + 1}</span><span class="g-team">${t.k}</span><div class="tx"><b>${esc(t.n)}</b><small>${t.m.toLocaleString("en-US").replace(/,/g, "’")} shoppers${t.me ? " · your team" : ""}</small></div><span class="val">${signed(t.g, 1)}</span></div>`).join("");
+}
+
+function renderYou() {
+  updateMe();
+  const s = streakNow(), done = !!st.weekDone;
+  const dots = [];
+  for (let k = 7; k >= 1; k--) dots.push(`<i class="${k <= GM.streak ? "on" : ""}">${k <= GM.streak ? "✓" : ""}</i>`);
+  dots.push(done ? `<i class="on">✓</i>` : `<i class="now">?</i>`);
+  const hero = `<div class="g-hero"><div class="row">${flameSVG()}<div class="num">${s}<small>week streak</small></div></div>`
+    + `<p>${done ? `This week counts: your basket beat your usual one again. Shop next week to make it ${s + 1}.` : `Your basket has beaten your usual one ${s} weeks in a row. Finish this week’s shop to make it ${s + 1}.`}</p>`
+    + `<div class="g-weeks" aria-label="The last eight weeks">${dots.join("")}</div></div>`;
+  const pct = Math.round((100 * GM.chal.done) / GM.chal.goal);
+  const chal = `<div class="g-card g-chal"><span class="k">Challenge from Point · December</span><h3>Pasta month</h3>`
+    + `<p class="sub" style="margin-bottom:0">Pick a pasta within ${SAME} points of the best on the shelf, three times this month.</p>`
+    + `<div class="g-prog"><i style="width:${pct}%"></i></div><small>${GM.chal.done >= GM.chal.goal ? "Done! You earned the Pasta pro badge" : `${GM.chal.done} of ${GM.chal.goal} · reward: the Pasta pro badge`}</small></div>`;
+  const tabs = [["friends", "Friends"], ["teams", "Campus Cup"], ["cities", "Cities"]].map(([k, t]) => `<button role="tab" data-lb="${k}" aria-selected="${GM.tab === k}">${t}</button>`).join("");
+  const lbSub = GM.tab === "friends" ? "Points each of you gained on your own usual basket, this week" : "Average points gained per shopper, this week";
+  const lb = `<div class="g-card"><h3>Leaderboard</h3><p class="sub">${lbSub}</p><div class="g-seg" role="tablist">${tabs}</div>${lbRows()}</div>`;
+  const cur = done && st.last ? st.last.b : null, vals = [...GM.weeks, cur];
+  const bars = vals.map((v, i) => {
+    const last = i === vals.length - 1, h = v === null ? 40 : Math.max(8, Math.round(((v - 55) / 40) * 100));
+    return `<div class="${last ? (v === null ? "wait" : "cur") : ""}"><b>${v === null ? "?" : v}</b><span style="height:${h}%"></span>${last ? "now" : dmy(weekStart(7 - i))}</div>`;
+  }).join("");
+  const latest = cur ?? GM.weeks[GM.weeks.length - 1];
+  const trend = `<div class="g-card"><h3>Basket score</h3><p class="sub">Up ${latest - GM.weeks[0]} points since ${dmy(weekStart(7))} Your usual basket scores ${USUAL}.</p><div class="g-bars">${bars}</div></div>`;
+  const posts = GM.posts.map((p, i) => `<div class="g-post"><i class="av lg" style="background:${p.c}">${p.n[0]}</i><div class="tx"><b>${esc(p.n)}</b> ${p.txt}<small>${p.t}${p.b ? ` · basket ${p.b} · ${signed(p.gain)} on usual` : ""}</small></div>${kudoBtn("p" + i, p.k)}</div>`).join("");
+  const feed = `<div class="g-card"><h3>Friends</h3><p class="sub">Give a Point to cheer someone on</p>${posts}</div>`;
+  const earned = BADGES.filter((b) => b.ok()).length;
+  const badges = `<div class="g-card"><h3>Badges</h3><p class="sub">${earned} of ${BADGES.length} earned</p><div class="g-badges">${BADGES.map((b) => `<div class="g-badge${b.ok() ? "" : " locked"}"><div class="g-medal"><svg viewBox="0 0 24 24">${b.i}</svg></div><b>${b.n}</b>${gVal(b.d)}</div>`).join("")}</div></div>`;
+  $("youBody").innerHTML = hero + chal + lb + trend + feed + badges;
+}
+$("meBtn").onclick = () => show("you");
+$("you").addEventListener("click", (e) => {
+  const t = e.target.closest("[data-lb]");
+  if (t) { GM.tab = t.dataset.lb; renderYou(); return; }
+  const k = e.target.closest("[data-kudo]"); if (!k) return;
+  const key = k.dataset.kudo, on = !GM.kudos.has(key);
+  if (on) GM.kudos.add(key); else GM.kudos.delete(key);
+  renderYou();
+  if (on) { const who = key[0] === "f" ? key.slice(1) : GM.posts[+key.slice(1)].n; toast(`<i class="ring"></i><div><b>You gave ${esc(who)} a Point</b><small>${esc(who)} sees it next time they open Point</small></div>`); }
+});
+
+// ---- The story picture: drawn on a canvas, so what you see is exactly the image you share ----
+const GSTORY = { tpl: "card", photo: null, shelf: null, n: 0 };
+const IRIS3 = ["#1F6BFF", "#7B5CFF", "#5CC8F0"];
+function storyData() {
+  if (st.last && st.last.n) return st.last;
+  const l = st.lists.find((x) => x.id === "w"), rs = words(l).map((w) => resolve(w, l.id)).filter((r) => r.state === "ready");
+  const b = rs.length ? Math.round(rs.reduce((a, r) => a + score(r.pick), 0) / rs.length) : USUAL;
+  return { t: l.t, shop: shop().n, b, gain: b - USUAL, n: rs.length, of: words(l).length, picks: rs.map((r) => ({ w: r.word, s: score(r.pick) })), at: Date.now() };
+}
+const friendRank = (gain) => 1 + GM.friends.filter((f) => f.gain > gain).length;
+function gLin(x, x0, x1) { const g = x.createLinearGradient(x0, 0, x1, 0); IRIS3.forEach((c, i) => g.addColorStop(i / 2, c)); return g; }
+function gIris(x, cx, cy) {
+  if (!x.createConicGradient) return gLin(x, cx - 250, cx + 250);
+  const g = x.createConicGradient(-Math.PI / 2, cx, cy);
+  [...IRIS3, IRIS3[0]].forEach((c, i) => g.addColorStop(i / 3, c));
+  return g;
+}
+function gDots(x, cx, cy, R, r, a) { // the Point mark: 31 dots in a ring, blue through violet to sky
+  const cols = ["#0A6CFF", "#2F67FF", "#6060FF", "#7B5CFF", "#7B5DFF", "#727AFB", "#61B7F4", "#5CC8F2", "#3DA6F7", "#0C6EFF"];
+  x.save(); x.globalAlpha = a;
+  for (let i = 0; i < 31; i++) {
+    const t = -Math.PI / 2 + (i / 31) * 2 * Math.PI;
+    x.fillStyle = cols[Math.floor((i / 31) * cols.length)];
+    x.beginPath(); x.arc(cx + R * Math.cos(t), cy + R * Math.sin(t), r, 0, 2 * Math.PI); x.fill();
+  }
+  x.restore();
+}
+function gNight(x, W, H) {
+  const g = x.createRadialGradient(260, 180, 0, 260, 180, 1900);
+  g.addColorStop(0, "#1A2C6E"); g.addColorStop(0.42, "#0A1236"); g.addColorStop(1, "#04071A");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  gDots(x, 930, 300, 250, 105, 0.09);
+}
+const gFont = (x, w, px) => { x.font = `${w} ${px}px "DM Sans", system-ui, sans-serif`; };
+function gWm(x, X, Y, px) { // the wordmark: P, the ring, int
+  x.save(); x.fillStyle = "#fff"; gFont(x, 700, px); x.textAlign = "left"; x.textBaseline = "alphabetic";
+  x.fillText("P", X, Y);
+  const d = px * 0.62, cx = X + x.measureText("P").width + px * 0.03 + d / 2, cy = Y - d / 2;
+  x.fillStyle = gIris(x, cx, cy); x.beginPath(); x.arc(cx, cy, d / 2, 0, 2 * Math.PI); x.moveTo(cx + d * 0.22, cy); x.arc(cx, cy, d * 0.22, 0, 2 * Math.PI, true); x.fill();
+  x.fillStyle = "#fff"; x.fillText("int", cx + d / 2 + px * 0.03, Y);
+  x.restore();
+}
+function gRR(x, X, Y, w, h, r) { x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, r); else x.rect(X, Y, w, h); }
+function gFit(x, t, max) { t = String(t); if (x.measureText(t).width <= max) return t; while (t.length > 1 && x.measureText(t + "…").width > max) t = t.slice(0, -1); return t + "…"; }
+const gCap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+function gRing(x, cx, cy, R, lw, v) {
+  x.save(); x.lineWidth = lw; x.lineCap = "round";
+  x.strokeStyle = "rgba(255,255,255,.13)"; x.beginPath(); x.arc(cx, cy, R, 0, 2 * Math.PI); x.stroke();
+  x.strokeStyle = gIris(x, cx, cy); x.beginPath(); x.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * Math.min(1, Math.max(0.02, v / 100))); x.stroke();
+  x.restore();
+}
+function gFlame(x, X, Y, px) { x.save(); x.translate(X, Y); x.scale(px / 24, px / 24); x.fillStyle = "#FF7A1A"; x.fill(new Path2D(FLAME)); x.restore(); }
+function gFoot(x, W, H) { x.save(); x.fillStyle = "rgba(201,214,255,.75)"; gFont(x, 500, 30); x.textAlign = "center"; x.fillText("Scored with Point · open formulas, checked data", W / 2, H - 64); x.restore(); }
+const gDate = (t) => new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+
+function storyCard(x, d, W, H) { // "My shop": like a run summary, for a shop
+  gNight(x, W, H); gWm(x, 80, 170, 78);
+  x.fillStyle = "#A9C3FF"; gFont(x, 500, 38); x.textAlign = "right"; x.fillText(gDate(d.at), W - 80, 160); x.textAlign = "left";
+  x.fillStyle = "#fff"; gFont(x, 700, 86); x.fillText(gFit(x, d.t, W - 160), 80, 345);
+  x.fillStyle = "#A9C3FF"; gFont(x, 500, 38); x.fillText(gFit(x, `${d.shop} · ${d.n} of ${d.of} picks verified`, W - 160), 80, 405);
+  gRing(x, W / 2, 790, 250, 46, d.b);
+  x.textAlign = "center"; x.textBaseline = "middle";
+  x.fillStyle = "#fff"; gFont(x, 700, 210); x.fillText(String(d.b), W / 2, 772);
+  x.fillStyle = "#A9C3FF"; gFont(x, 500, 40); x.fillText("basket score", W / 2, 892);
+  const pill = `${signed(d.gain)} points on my usual basket`;
+  gFont(x, 700, 40); const pw = x.measureText(pill).width + 76;
+  x.fillStyle = "rgba(31,107,255,.28)"; gRR(x, W / 2 - pw / 2, 1094, pw, 90, 45); x.fill();
+  x.fillStyle = "#D6E3FF"; x.fillText(pill, W / 2, 1141);
+  x.textBaseline = "alphabetic";
+  [[String(streakNow()), "week streak"], ["#" + friendRank(d.gain), "among friends"], [`${GM.chal.done}/${GM.chal.goal}`, "pasta challenge"]].forEach(([v, l], i) => {
+    const cx = (W / 6) * (2 * i + 1);
+    x.fillStyle = "#fff"; gFont(x, 700, 76); x.fillText(v, cx, 1330);
+    x.fillStyle = "#A9C3FF"; gFont(x, 500, 32); x.fillText(l, cx, 1384);
+  });
+  x.strokeStyle = "rgba(255,255,255,.14)"; x.lineWidth = 2;
+  [1, 2].forEach((k) => { x.beginPath(); x.moveTo((W / 3) * k, 1262); x.lineTo((W / 3) * k, 1398); x.stroke(); });
+  x.textAlign = "left";
+  x.fillStyle = "rgba(201,214,255,.7)"; gFont(x, 700, 28); x.fillText("MY PICKS", 80, 1488);
+  d.picks.slice(0, 3).forEach((p, i) => {
+    const Y = 1560 + i * 88;
+    x.fillStyle = "#fff"; gFont(x, 600, 42); x.fillText(gFit(x, gCap(p.w), 300), 80, Y);
+    x.fillStyle = "rgba(255,255,255,.1)"; gRR(x, 410, Y - 24, 480, 18, 9); x.fill();
+    x.fillStyle = gLin(x, 410, 890); gRR(x, 410, Y - 24, (480 * p.s) / 100, 18, 9); x.fill();
+    x.fillStyle = "#fff"; gFont(x, 700, 42); x.textAlign = "right"; x.fillText(String(p.s), W - 80, Y); x.textAlign = "left";
+  });
+  if (d.picks.length > 3) { x.fillStyle = "#A9C3FF"; gFont(x, 500, 32); x.fillText(`+${d.picks.length - 3} more`, 80, 1806); }
+  gFoot(x, W, H);
+}
+function storyPhoto(x, d, W, H) { // "On a photo": the numbers as a sticker on your own picture
+  const img = GSTORY.photo || GSTORY.shelf;
+  if (img) { const k = Math.max(W / img.width, H / img.height), w = img.width * k, h = img.height * k; x.drawImage(img, (W - w) / 2, (H - h) / 2, w, h); } else gNight(x, W, H);
+  let g = x.createLinearGradient(0, 0, 0, 460); g.addColorStop(0, "rgba(4,7,26,.62)"); g.addColorStop(1, "rgba(4,7,26,0)"); x.fillStyle = g; x.fillRect(0, 0, W, 460);
+  g = x.createLinearGradient(0, H * 0.36, 0, H); g.addColorStop(0, "rgba(4,7,26,0)"); g.addColorStop(0.4, "rgba(4,7,26,.72)"); g.addColorStop(1, "rgba(4,7,26,.94)"); x.fillStyle = g; x.fillRect(0, H * 0.36, W, H * 0.64);
+  gWm(x, 80, 170, 78);
+  x.save(); x.shadowColor = "rgba(0,0,0,.35)"; x.shadowBlur = 16;
+  [["Basket score", String(d.b)], ["On my usual basket", signed(d.gain)], ["Week streak", String(streakNow())]].forEach(([l, v], i) => {
+    const y = 1150 + i * 222;
+    x.fillStyle = "#D6E3FF"; gFont(x, 600, 36); x.fillText(l, 80, y);
+    x.fillStyle = "#fff"; gFont(x, 700, 136); x.fillText(v, 80, y + 132);
+  });
+  x.restore();
+  gRing(x, W - 220, 1505, 120, 26, d.b);
+  x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#fff"; gFont(x, 700, 92); x.fillText(String(d.b), W - 220, 1500);
+  x.textAlign = "left"; x.textBaseline = "alphabetic";
+  x.fillStyle = "#fff"; gFont(x, 600, 34); x.fillText(gFit(x, `${d.t} · ${d.shop}`, W - 160), 80, H - 64);
+}
+function storyWeek(x, d, W, H) { // "My week": the streak, eight weeks of basket scores, the rank among friends
+  gNight(x, W, H); gWm(x, 80, 170, 78);
+  const a = weekStart(0), z = new Date(a); z.setDate(a.getDate() + 6);
+  x.fillStyle = "#fff"; gFont(x, 700, 86); x.fillText("My week with Point", 80, 345);
+  x.fillStyle = "#A9C3FF"; gFont(x, 500, 38); x.fillText(`${a.getDate()}–${z.toLocaleDateString("en-GB", { day: "numeric", month: "long" })}`, 80, 405);
+  const s = streakNow(); gFlame(x, 60, 468, 250);
+  x.fillStyle = "#fff"; gFont(x, 700, 230); x.fillText(String(s), 340, 690);
+  const sw = x.measureText(String(s)).width;
+  x.fillStyle = "#C9D6FF"; gFont(x, 600, 46); x.fillText("week", 340 + sw + 26, 622); x.fillText("streak", 340 + sw + 26, 682);
+  const cur = st.weekDone && st.last ? st.last.b : null, vals = [...GM.weeks, cur], bw = 92, gap = 26, base = 1290, top = 900;
+  vals.forEach((v, i) => {
+    const X = 80 + i * (bw + gap), last = i === vals.length - 1, h = v === null ? 120 : Math.max(24, ((v - 55) / 40) * (base - top));
+    if (v === null) { x.strokeStyle = "rgba(255,255,255,.5)"; x.setLineDash([10, 8]); x.lineWidth = 3; gRR(x, X, base - h, bw, h, 14); x.stroke(); x.setLineDash([]); }
+    else { x.fillStyle = last ? gLin(x, X, X + bw) : "rgba(255,255,255,.16)"; gRR(x, X, base - h, bw, h, 14); x.fill(); }
+    x.textAlign = "center"; x.fillStyle = last ? "#fff" : "#A9C3FF"; gFont(x, 700, 34); x.fillText(v === null ? "?" : String(v), X + bw / 2, base - h - 16);
+    x.fillStyle = "rgba(201,214,255,.7)"; gFont(x, 500, 26); x.fillText(last ? "now" : dmy(weekStart(7 - i)), X + bw / 2, base + 40);
+    x.textAlign = "left";
+  });
+  x.fillStyle = "#fff"; gFont(x, 700, 64); x.fillText(cur === null ? "Shop this week to rank" : `#${friendRank(d.gain)} among friends`, 80, 1470);
+  x.fillStyle = "#A9C3FF"; gFont(x, 500, 38); x.fillText(cur === null ? `Last week: basket ${GM.weeks[GM.weeks.length - 1]}` : `${signed(d.gain)} points on my usual basket`, 80, 1530);
+  if (GM.fresh) {
+    const cx = 135, cy = 1675;
+    x.fillStyle = gIris(x, cx, cy); x.beginPath(); x.arc(cx, cy, 55, 0, 2 * Math.PI); x.moveTo(cx + 44, cy); x.arc(cx, cy, 44, 0, 2 * Math.PI, true); x.fill();
+    x.fillStyle = "#fff"; gFont(x, 700, 44); x.fillText(`New badge: ${GM.fresh}`, 220, 1668);
+    x.fillStyle = "#A9C3FF"; gFont(x, 500, 32); x.fillText("Pasta month, done", 220, 1716);
+  }
+  gFoot(x, W, H);
+}
+const gLoad = (src) => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+async function drawStory() {
+  const n = ++GSTORY.n, cv = $("storyCv"), x = cv.getContext("2d"), W = cv.width, H = cv.height;
+  try { await Promise.all(["400", "500", "600", "700"].map((w) => document.fonts.load(`${w} 60px "DM Sans"`))); } catch (e) {}
+  if (GSTORY.tpl === "photo" && !GSTORY.photo && !GSTORY.shelf) GSTORY.shelf = await gLoad("img/shelf.jpg").catch(() => null);
+  if (n !== GSTORY.n) return; // a newer drawing has started
+  const d = storyData();
+  x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.setLineDash([]); x.clearRect(0, 0, W, H); x.textAlign = "left"; x.textBaseline = "alphabetic";
+  (GSTORY.tpl === "photo" ? storyPhoto : GSTORY.tpl === "week" ? storyWeek : storyCard)(x, d, W, H);
+}
+function syncTpl() {
+  document.querySelectorAll("#story [data-tpl]").forEach((b) => b.setAttribute("aria-selected", b.dataset.tpl === GSTORY.tpl));
+  $("storyPick").hidden = GSTORY.tpl !== "photo";
+}
+function openStory(tpl) { GSTORY.tpl = tpl || "card"; syncTpl(); $("story").classList.add("on"); drawStory(); }
+$("story").addEventListener("click", (e) => { const b = e.target.closest("[data-tpl]"); if (!b) return; GSTORY.tpl = b.dataset.tpl; syncTpl(); drawStory(); });
+$("storyClose").onclick = () => $("story").classList.remove("on");
+$("storyPick").onclick = () => $("storyPhoto").click();
+$("storyPhoto").onchange = (e) => { const f = e.target.files && e.target.files[0]; if (f) gLoad(URL.createObjectURL(f)).then((img) => { GSTORY.photo = img; drawStory(); }); };
+$("shareBtn").onclick = () => openStory("card");
+$("youShare").onclick = () => openStory("week");
+const storyBlob = () => new Promise((r) => $("storyCv").toBlob(r, "image/png"));
+function saveBlob(blob) { const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "point-story.png"; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); }
+$("storySave").onclick = async () => { const blob = await storyBlob(); if (!blob) return; saveBlob(blob); toast(`<i class="ring"></i><div><b>Saved</b><small>Post it from your photos to your Instagram story</small></div>`); };
+$("storyShare").onclick = async () => {
+  const blob = await storyBlob(); if (!blob) return;
+  const file = new File([blob], "point-story.png", { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try { await navigator.share({ files: [file] }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+  }
+  saveBlob(blob); toast(`<i class="ring"></i><div><b>Image saved</b><small>On a phone, Share opens Instagram, WhatsApp and the rest</small></div>`);
 };
 
 // ===================== Demo =====================
@@ -1353,6 +1741,8 @@ if (document.documentElement.classList.contains("video")) {
   const h = location.hash.slice(1); if (!h) return;
   if (h === "demo") { setTimeout(demo, 800); return; }
   if (h === "recipe") { openList("r"); return; }
+  if (h === "you") { show("you"); return; }
+  if (h === "story") { openList("w", "done"); startShopping(); words(curList()).forEach((w, i) => st.ticked.add(i)); finish(); setTimeout(() => openStory("card"), 700); return; }
   if (!["list", "write", "card", "others", "proof", "shops", "shop", "done", "family", "scan", "scanned"].includes(h)) return;
   openList("w", h === "write" ? "write" : "done");
   if (h === "family") openFamily();
