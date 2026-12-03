@@ -7,7 +7,7 @@
   // id | english / german / italian / french (first = shown; "!" = understood, never suggested) | section | pack:drawing:argument |
   // size | price | origin (c = Switzerland, e = Europe, f = overseas, with a place) | diet | kinds (name~taste~drawing:argument) | portion | extras (d = days fresh, t = typical score)
   const CAT = `
-apples|apples,apple,!pink lady,!golden delicious,!gala,!jonagold,!elstar,!boskoop/Äpfel,Apfel,!öpfel/mele,mela/pommes,pomme|fv|loose:apple|1 kg|3.40|c:Thurgau|fruit|Gala~sweet and crisp;Granny Smith~tart~apple:#8DBB47;Braeburn~more aromatic~apple:#B8433A|1 apple|d28
+apples|apples,apple,!pink lady,!golden delicious,!gala,!jonagold,!elstar,!boskoop,!granny smith,!braeburn,!fuji,!cox orange/Äpfel,Apfel,!öpfel/mele,mela/pommes,pomme|fv|loose:apple|1 kg|3.40|c:Thurgau|fruit|Gala~sweet and crisp;Granny Smith~tart~apple:#8DBB47;Braeburn~more aromatic~apple:#B8433A|1 apple|d28
 pears|pears,pear/Birnen,Birne/pere,pera/poires,poire|fv|loose:pear|1 kg|3.90|c:Thurgau|fruit|Conference~sweet, firm;Williams~juicy, soft~pear:#D8CF55;Kaiser~spicy~pear:#A98A4A|1 pear|d7
 bananas|bananas,banana/Bananen,Banane/banane,!banana/bananes,banane|fv|loose:banana|1 kg|2.90|f:Ecuador|fruit|Fair-trade bananas~sweet;Mini bananas~sweeter;Ripe bananas~for baking|1 banana|d5
 oranges|oranges,orange,blood oranges/Orangen,Orange/arance,arancia/oranges|fv|loose:orange|1 kg|3.95|e:Sicily|fruit|Blood oranges~tart and sweet~orange:#D9502E;Navel oranges~sweet, no pips;Juice oranges~more juice|1 orange|d14
@@ -29,7 +29,7 @@ kiwis|kiwis,kiwi/Kiwi/kiwi/kiwis|fv|punnet:kiwi|6 pcs|2.95|e:Lazio|fruit|Green k
 mangoes|mangoes,mango,mangos/Mango/mango,manghi/mangues,mangue|fv|loose:mango|1 pc|2.90|f:Peru|fruit|Kent mango~sweet, no fibre;Palmer mango~firm;Alphonso mango~very aromatic|half a mango|d5 t72
 pineapple|pineapple,pineapples/Ananas/ananas/ananas|fv|loose:pineapple|1 pc|3.50|f:Costa Rica|fruit|Pineapple~sweet;Baby pineapple~intense;Pineapple, very ripe~eat today|2 slices|d4 t73
 watermelon|watermelon/Wassermelone/anguria,cocomero/pastèque|fv|loose:watermelon|1 pc|5.90|e:Puglia|fruit|Watermelon~fresh;Seedless watermelon~no pips;Mini watermelon~for two|1 slice|d5
-melon|melon,melons/Melone,Melonen/melone,meloni/melons|fv|loose:melon|1 pc|3.90|e:Provence|fruit|Cantaloupe~very sweet;Galia~fresh;Honeydew~mild|1 slice|d4
+melon|melon,melons,!cantaloupe,!honeydew/Melone,Melonen/melone,meloni/melons|fv|loose:melon|1 pc|3.90|e:Provence|fruit|Cantaloupe~very sweet;Galia~fresh;Honeydew~mild|1 slice|d4
 avocados|avocados,avocado/Avocado/avocado/avocats,avocat|fv|loose:avocado|2 pcs|3.20|f:Peru|veg|Hass avocados~creamy;Fuerte avocados~lighter;Ready-to-eat avocados~soft today|half an avocado|d3 t69
 figs|figs,fig/Feigen/fichi,fico/figues|fv|punnet:fig|250 g|3.90|e:Puglia|fruit|Purple figs~sweet;Green figs~fresher;Dried figs~keep for months|2 figs|d3
 pomegranates|pomegranates,pomegranate/Granatapfel,Granatäpfel/melograno,melagrana/grenades,grenade|fv|loose:pomegranate|1 pc|2.50|e:Spain|fruit|Pomegranate~sweet and tart;Large pomegranate~more juice;Ready seeds~no peeling|half a pomegranate|d14
@@ -60,7 +60,7 @@ peppers|peppers,pepper,bell peppers,red peppers/Peperoni,Paprika frisch/peperoni
 chillies|chillies,chilli,chili,chilies/Chili,Peperoncini/peperoncini,peperoncino/piments,piment|fv|loose:chilli|100 g|1.80|e:Calabria|taste|Red chillies~hot;Green chillies~fresh, hot;Mild chillies~for the pan||d10
 aubergine|aubergine,aubergines,eggplant/Auberginen,Aubergine/melanzane,melanzana/aubergines|fv|loose:aubergine|1 pc|1.80|e:Sicily|veg|Aubergine~classic;Striped aubergine~milder;Mini aubergines~for the grill|half an aubergine|d5
 courgettes|courgettes,courgette,zucchini/Zucchetti,Zucchini/zucchine,zucchina/courgettes|fv|loose:courgette|500 g|2.40|c:Rheintal|veg|Courgettes~mild;Yellow courgettes~sweeter;Round courgettes~to fill|half a courgette|d6
-mushrooms|mushrooms,mushroom,champignons/Champignons,Pilze/funghi,champignon/champignons|fv|punnet:mushroom|250 g|2.60|c:Wauwil|veg|White mushrooms~mild;Brown mushrooms~nuttier~mushroom:#B88A5E;Portobello~meaty~mushroom:#8F6746|a handful|d4
+mushrooms|mushrooms,mushroom,champignons,!porcini,!shiitake,!chanterelles/Champignons,Pilze/funghi,champignon/champignons|fv|punnet:mushroom|250 g|2.60|c:Wauwil|veg|White mushrooms~mild;Brown mushrooms~nuttier~mushroom:#B88A5E;Portobello~meaty~mushroom:#8F6746|a handful|d4
 leek|leek,leeks/Lauch/porri,porro/poireaux,poireau|fv|bunch:leek|1 pc|1.60|c:Seeland|veg|Leek~mild;Young leek~tender;Green leek~stronger|half a leek|d10
 celery|celery/Stangensellerie,Sellerie/sedano/céleri|fv|bunch:celery|1 pc|2.20|c:Seeland|veg|Celery~crunchy;Celery hearts~tender;Celeriac~for soup|2 stalks|d10
 fennel|fennel/Fenchel/finocchi,finocchio/fenouil|fv|loose:fennel|2 pcs|2.80|c:Ticino|veg|Fennel~fresh, aniseed;Mini fennel~tender;Wild fennel~strong|half a fennel|d7
@@ -84,7 +84,7 @@ vegbox|vegetables,vegetable,veggies,veg/Gemüse/verdura,verdure/légumes|fv|punn
 fruitbox|fruit,fruits,fruit salad/Früchte,Obst/frutta/fruits|fv|punnet:apple|2 kg|8.90|c:Thurgau|fruit|Seasonal fruit box~what is ripe now;Fruit for juicing~ripe;Small fruit for children~easy to hold|1 piece|d7
 bread|bread,sourdough,loaf,wholemeal bread/Brot,Ruchbrot,Vollkornbrot/pane/pain|br|sleeve:loaf|500 g|3.40|c:Seeland|bread|Sourdough~tangy crust;Dark bread~hearty~loaf:#9A6232;Seeded bread~nutty|2 slices|d4
 zopf|zopf,plaited loaf,butter plait/Zopf,Butterzopf,Grittibänz/treccia/tresse|br|sleeve:zopf|500 g|4.20|c:Emmental|bread|Butter plait~soft, buttery;Wholemeal plait~nuttier;Small plait~for two|2 slices|d3
-baguette|baguette,baguettes/Baguette,Pariserbrot/baguette/baguettes|br|sleeve:baguette|250 g|2.20|c:Seeland|bread|Baguette~crisp;Wholemeal baguette~nutty;Part-baked baguette~finish at home|a hand’s length|d1
+baguette|baguette,baguettes,!ciabatta/Baguette,Pariserbrot/baguette/baguettes|br|sleeve:baguette|250 g|2.20|c:Seeland|bread|Baguette~crisp;Wholemeal baguette~nutty;Part-baked baguette~finish at home|a hand’s length|d1
 toastbread|toast,sliced bread,sandwich bread/Toastbrot/pane in cassetta,pancarré/pain de mie|br|bag:toast|400 g|2.60|c:Seeland|bread|Wholemeal toast~nutty;White toast~soft;Butter toast~richer|2 slices|d7
 rolls|bread rolls,rolls,buns,burger buns/Brötli,Brötchen,Weggli,Bürli/panini,panino/petits pains|br|sleeve:roll|4 pcs|2.60|c:Seeland|bread|Dark rolls~crusty;Milk rolls~soft;Seeded rolls~nutty|2 rolls|d2
 croissants|croissants,croissant,pain au chocolat/Gipfeli,Croissants/cornetti,cornetto,brioche/croissant|br|sleeve:croissant|4 pcs|4.40|c:Seeland|sweet|Butter croissants~flaky;Wholemeal croissants~nuttier;Almond croissants~sweeter|half a croissant|d2
@@ -102,7 +102,7 @@ greekyoghurt|greek yoghurt,greek yogurt,skyr,!fage/griechischer Joghurt,Skyr/yog
 quark|quark,fromage frais/Quark/quark/séré,fromage blanc|da|tub:swirl|250 g|1.60|c:Emmental|yog|Quark~fresh;Berry quark~sweeter;Half-fat quark~creamier|half a tub|d10
 eggs|eggs,egg/Eier,Ei/uova,uovo/œufs,œuf|da|eggbox:egg|6 pcs|4.80|c:Thurgau|egg|Free-range eggs~classic;Organic eggs~from small flocks;Large eggs~for baking|2 eggs|d28
 gruyere|gruyère,gruyere,cheese,hard cheese/Gruyère,Greyerzer,Käse,Appenzeller,Tête de Moine/gruviera,formaggio/fromage|da|cheese:gruyere|250 g|5.90|c:Fribourg|hard|Gruyère, 12 months~spicy;Gruyère, mild~softer;Mountain cheese~herbal|a slice|d21 t73
-emmental|emmental,emmentaler,swiss cheese/Emmentaler/emmental,emmentaler/emmental|da|cheese:emmental|250 g|4.60|c:Emmental|hard|Emmental~nutty;Aged Emmental~stronger;Emmental slices~for bread~slicecheese|a slice|d21 t73
+emmental|emmental,emmentaler,swiss cheese,!tilsiter/Emmentaler/emmental,emmentaler/emmental|da|cheese:emmental|250 g|4.60|c:Emmental|hard|Emmental~nutty;Aged Emmental~stronger;Emmental slices~for bread~slicecheese|a slice|d21 t73
 parmesan|parmesan,parmigiano,grana/Parmesan,Sbrinz/parmigiano,parmigiano reggiano,grana padano/parmesan|da|cheese:parmesan|200 g|5.80|e:Emilia|hard|Parmesan, 24 months~savoury;Grana~milder;Sbrinz~fruity~parmesan~c:Lucerne|a small piece|d60 t72
 mozzarella|mozzarella/Mozzarella/mozzarella/mozzarella|da|tray:mozzarella|150 g|1.95|c:Ticino|softc|Mozzarella~fresh;Buffalo mozzarella~creamier;Mini mozzarella~for salad|half a ball|d5 t76
 burrata|burrata/Burrata/burrata/burrata|da|tray:burrata|125 g|3.60|e:Puglia|softc|Burrata~creamy heart;Smoked burrata~smoky;Mini burrata~for two|half a burrata|d3 t73
@@ -113,7 +113,7 @@ raclette|raclette,raclette cheese/Raclette,Raclettekäse/raclette/fromage à rac
 fondue|fondue,fondue cheese,cheese fondue/Fondue/fonduta/fondue|da|pouch:fondue|600 g|12.90|c:Fribourg|hard|Moitié-moitié~creamy;Gruyère fondue~stronger;Herb fondue~savoury|once in a while|d30 t73
 ricotta|ricotta/Ricotta/ricotta/ricotta|da|tub:swirl|250 g|2.40|c:Ticino|softc|Ricotta~light;Sheep’s ricotta~richer;Smoked ricotta~savoury|2 spoons|d7 t76
 tofu|tofu,tempeh,seitan/Tofu,Tempeh/tofu/tofu|da|tray:tofu|200 g|3.20|c:Zurich|tofu|Tofu, plain~neutral;Smoked tofu~smoky;Tempeh~nutty|half a block|d14
-hummus|hummus,houmous/Hummus/hummus/houmous|da|tub:hummus|200 g|2.90|c:Zurich|pulse|Hummus~creamy;Hummus with chilli~hot;Beetroot hummus~sweeter|3 spoons|d7
+hummus|hummus,houmous,!falafel,!falafels/Hummus/hummus/houmous|da|tub:hummus|200 g|2.90|c:Zurich|pulse|Hummus~creamy;Hummus with chilli~hot;Beetroot hummus~sweeter|3 spoons|d7
 chocmilk|chocolate milk,iced coffee/Schoggimilch,Eiskaffee/latte al cioccolato/lait au chocolat|da|carton:choc|500 ml|1.60|c:Appenzell|soft|Chocolate milk~sweet;Dark chocolate milk~less sweet;Iced coffee~with caffeine|1 small glass|d7 t74
 chickenbreast|chicken breast,chicken fillet/Pouletbrust/petto di pollo/blanc de poulet|mf|tray:chicken|300 g|7.90|c:Fribourg|meat|Chicken breast~mild;Free-range chicken~firmer;Chicken strips~quick|1 small fillet|d2 t67
 chicken|chicken,drumsticks,chicken wings,whole chicken/Poulet,Hähnchen,Güggeli/pollo/poulet|mf|tray:drumstick|600 g|8.50|c:Fribourg|meat|Drumsticks~juicy;Wings~for the oven;Whole chicken~also makes soup|1 drumstick|d2 t68
@@ -153,7 +153,7 @@ macaroni|macaroni,elbow pasta,hörnli/Hörnli,Makkaroni,Älplermagronen/macchero
 gnocchi|gnocchi/Gnocchi,Spätzli,Knöpfli/gnocchi/gnocchis|pr|tray:gnocchi|500 g|2.90|c:Ticino|potato|Potato gnocchi~soft;Spinach gnocchi~greener;Wholegrain gnocchi~firmer|1 small plate|d20
 ravioli|ravioli,tortellini,fresh pasta/Ravioli,Tortellini/ravioli,tortellini,tortelli/raviolis|pr|tray:ravioli|250 g|4.60|c:Ticino|starch|Spinach and ricotta~mild;Mushroom ravioli~savoury;Meat ravioli~hearty|1 small plate|d20
 orecchiette|orecchiette/Orecchiette/orecchiette/orecchiette|pr|bag:orecchiette|500 g|2.90|e:Puglia|starch|Orecchiette~for broccoli;Wholegrain orecchiette~nutty;Fresh orecchiette~softer|1 small plate|d500
-noodles|noodles,ramen,asian noodles,rice noodles/Asia-Nudeln,Ramen,Reisnudeln/noodles,spaghetti di riso/nouilles|pr|bag:noodles|250 g|2.40|e:Germany|starch|Wheat noodles~for the wok;Rice noodles~no wheat;Udon~thick, soft|1 small bowl|d500
+noodles|noodles,ramen,asian noodles,rice noodles,!udon,!soba/Asia-Nudeln,Ramen,Reisnudeln/noodles,spaghetti di riso/nouilles|pr|bag:noodles|250 g|2.40|e:Germany|starch|Wheat noodles~for the wok;Rice noodles~no wheat;Udon~thick, soft|1 small bowl|d500
 rice|rice,white rice,long grain rice/Reis,Langkornreis/riso/riz|pr|bag:rice|1 kg|3.20|e:Piedmont|starch|Long-grain rice~loose;Wholegrain rice~nuttier;Parboiled rice~never sticky|1 small cup|d700
 basmati|basmati rice,basmati,jasmine rice/Basmatireis,Jasminreis/riso basmati/riz basmati|pr|bag:basmati|1 kg|4.20|f:India|starch|Basmati~fragrant;Jasmine rice~softer;Wholegrain basmati~nuttier|1 small cup|d700 t70
 risotto|risotto rice,risotto,arborio,carnaroli/Risottoreis,Risotto/riso per risotti,carnaroli,arborio/riz à risotto|pr|box:risotto|1 kg|4.40|c:Ticino|starch|Ticino rice~creamy;Carnaroli~firmer;Arborio~softer|1 small cup|d700
@@ -168,7 +168,7 @@ breadcrumbs|breadcrumbs/Paniermehl/pangrattato/chapelure|pr|paper:breadcrumbs|35
 oliveoil|olive oil,oil,extra virgin olive oil/Olivenöl,Öl/olio d’oliva,olio,olio extravergine/huile d’olive,huile|ti|bottle:olive|500 ml|9.80|c:Ticino|oil|Extra virgin~fruity;Mild olive oil~softer;Strong olive oil~peppery|1 tablespoon|d365
 sunfloweroil|sunflower oil,frying oil/Sonnenblumenöl,Frittieröl/olio di semi,olio di girasole/huile de tournesol|ti|plastic:sunflower|1 l|3.90|e:France|oil|Sunflower oil~neutral;High-oleic oil~for hot pans;Cold-pressed~nutty|1 tablespoon|d365
 rapeseedoil|rapeseed oil,canola oil/Rapsöl/olio di colza/huile de colza|ti|bottle:rapeseed|500 ml|4.90|c:Thurgau|oil|Cold-pressed rapeseed oil~nutty;Rapeseed oil~neutral;Holl rapeseed oil~for hot pans|1 tablespoon|d300
-vinegar|vinegar,balsamic vinegar,balsamic/Essig,Balsamico/aceto,aceto balsamico/vinaigre,balsamique|ti|bottle:grapes|500 ml|3.40|e:Emilia|taste|Balsamic~sweet;Apple vinegar~fruity~apple;Wine vinegar~sharper||d900
+vinegar|vinegar,balsamic vinegar,balsamic,!salad dressing,!vinaigrette/Essig,Balsamico/aceto,aceto balsamico/vinaigre,balsamique|ti|bottle:grapes|500 ml|3.40|e:Emilia|taste|Balsamic~sweet;Apple vinegar~fruity~apple;Wine vinegar~sharper||d900
 tinnedtomatoes|tinned tomatoes,canned tomatoes,chopped tomatoes,diced tomatoes,peeled tomatoes,passata,pelati/Pelati,Dosentomaten,Passata/pelati,passata,polpa di pomodoro/tomates pelées,passata|ti|can:plumtomato|400 g|1.60|e:Campania|veg|Whole tomatoes~for slow sauces;Chopped tomatoes~quick;Passata~smooth|a third of a tin|d700
 tomatopaste|tomato paste,tomato puree/Tomatenpüree,Tomatenmark/concentrato di pomodoro/concentré de tomates|ti|tube:tomato|200 g|1.80|e:Emilia|taste|Tomato paste~intense;Double concentrate~stronger;With herbs~savoury||d300
 tomatosauce|tomato sauce,pasta sauce,sugo/Tomatensauce,Pastasauce/sugo,sugo di pomodoro,ragù/sauce tomate|ti|jar:tomato::#C23A2E|350 g|3.20|e:Emilia|veg|Basil sauce~fresh;Arrabbiata~hot;Vegetable sauce~sweeter|a third of a jar|d500
@@ -177,7 +177,7 @@ ketchup|ketchup,bbq sauce,hot sauce,sriracha,!heinz,!tabasco/Ketchup/ketchup/ket
 mayonnaise|mayonnaise,mayo,!thomy/Mayonnaise/maionese/mayonnaise|ti|tube:egg|265 g|2.60|c:Basel area|butter|Mayonnaise~classic;Egg-free mayo~lighter;Lemon mayo~fresher|1 small spoon|d120
 mustard|mustard/Senf/senape/moutarde|ti|tube:rapeseed|200 g|1.80|c:Basel area|taste|Mild mustard~for sausages;Dijon~sharp;Grain mustard~crunchy||d300
 soysauce|soy sauce,soya sauce,fish sauce/Sojasauce/salsa di soia/sauce soja|ti|bottle:greenbeans::#33241E|250 ml|3.40|e:Netherlands|taste|Soy sauce~salty;Less salt~milder;Tamari~no wheat||d500
-olives|olives,olive,green olives,black olives/Oliven/olive,olive verdi,olive nere/olives|ti|jar:olive::#8C9B52|290 g|3.60|e:Greece|snack||5 olives|d300
+olives|olives,olive,green olives,black olives/Oliven/olive,olive verdi,olive nere/olives|ti|jar:olive::#8C9B52|290 g|3.60|e:Greece|snack|Taggiasca olives~small, nutty~olive:#7B6A45~e:Liguria;Kalamata olives~fruity, strong~olive:#5C3B4C~e:Greece;Sardinian olives~fresh, firm~~e:Sardinia;Olives with herbs~aromatic~~e:Provence;Green olives in brine~classic~~e:Puglia;Black olives~mild~olive:#3B3442~e:Spain;Stuffed olives~with pepper~~e:Spain;Pitted olives~easy to eat~~e:Spain;Sliced olives~for pizza~~e:Spain|5 olives|d300
 tunatin|tuna,tinned tuna,canned tuna,sardines/Thunfisch,Thon,Sardinen/tonno,sardine/thon,sardines|ti|flatcan:fish|155 g|2.60|e:Spain|fish|Pole-caught tuna~mild;Sardines~stronger;Tuna in water~lighter|half a tin|d900 t66
 corntin|tinned corn,canned corn/Dosenmais,Maiskörner/mais in scatola/maïs en boîte|ti|can:corn|340 g|1.60|e:France|veg|Sweetcorn~sweet;No added sugar~plain;Mixed with peas~colourful|a third of a tin|d900
 coconutmilk|coconut milk,coconut cream/Kokosmilch/latte di cocco/lait de coco|ti|can:coconut|400 ml|2.40|f:Sri Lanka|butter|Coconut milk~creamy;Light coconut milk~lighter;Coconut cream~thicker|2 spoons|d500 t68
@@ -205,7 +205,7 @@ proteinpowder|protein powder,vanilla protein powder,protein,whey protein,whey/Pr
 vanilla|vanilla,vanilla sugar,vanilla extract/Vanille,Vanillezucker/vaniglia/vanille|bb|box:vanilla|2 pcs|5.90|f:Madagascar|taste|Vanilla pods~intense;Vanilla extract~easy;Vanilla sugar~sweeter||d500 t68
 chocolate|chocolate,!ragusa,milk chocolate,chocolate bar,!toblerone,!lindt,!kinder/Schokolade,Schoggi/cioccolato,cioccolata/chocolat|sw|bar:choc|100 g|2.60|f:Ghana|sweet|Milk chocolate~creamy;Dark chocolate~less sweet;Hazelnut chocolate~crunchy|1 row|d250 t71
 darkchocolate|dark chocolate/dunkle Schokolade,dunkle Schoggi/cioccolato fondente/chocolat noir|sw|bar:choc|100 g|2.90|f:Peru|sweet|Dark, 70%~intense;Dark, 85%~stronger;Dark with orange~fruitier|1 row|d300 t73
-biscuits|biscuits,butter biscuits,gingerbread,christmas cookies/Guetzli,Biscuits,Lebkuchen,Biberli,Mailänderli/biscotti/biscuits,sablés|sw|box:biscuit|250 g|3.60|c:Bern|sweet|Butter biscuits~crumbly;Spelt biscuits~nuttier;Lemon biscuits~fresh|2 biscuits|d150
+biscuits|biscuits,butter biscuits,gingerbread,christmas cookies,!zimtsterne,!shortbread/Guetzli,Biscuits,Lebkuchen,Biberli,Mailänderli/biscotti/biscuits,sablés|sw|box:biscuit|250 g|3.60|c:Bern|sweet|Butter biscuits~crumbly;Spelt biscuits~nuttier;Lemon biscuits~fresh|2 biscuits|d150
 cookies|cookies,!oreo/Cookies/cookies,biscotti al cioccolato/cookies|sw|bag:cookie|200 g|3.90|c:Bern|sweet|Chocolate cookies~soft;Oat cookies~hearty;Nut cookies~crunchy|1 cookie|d120
 crackers|crackers,crispbread,rice cakes/Cracker,Knäckebrot,Darvida/cracker,gallette/crackers,biscottes|sw|box:cracker|200 g|2.90|c:Basel area|bread|Wholegrain crackers~nutty;Sesame crackers~toasted;Rice cakes~light|5 crackers|d200
 crisps|crisps,potato chips,chips,nachos,snacks,!zweifel,!pringles/Pommes Chips,Nachos,Apéro/patatine,patatine in busta/chips|sw|bag:crisps|175 g|3.60|c:Seeland|snack|Salted crisps~classic;Paprika crisps~spicy;Less fat~lighter|a small handful|d90
@@ -264,7 +264,7 @@ papaya|papaya/Papaya/papaya/papaye|fv|loose:papaya|1 pc|4.20|f:Brazil|fruit|Papa
 lychees|lychees,lychee,litchi/Litschi,Litchi/litchi/litchis|fv|punnet:lychee|250 g|4.20|f:Madagascar|fruit|Lychees~sweet, floral;Rambutan~milder;Longan~like melon|5 lychees|d7 t71
 rhubarb|rhubarb/Rhabarber/rabarbaro/rhubarbe|fv|bunch:rhubarb|500 g|2.90|c:Seeland|fruit|Red rhubarb~milder;Green rhubarb~more tart;Young rhubarb~tender|1 stalk|d6
 quinces|quinces,quince/Quitten,Quitte/cotogne,mele cotogne/coings,coing|fv|loose:pear:#E0BE3A|1 kg|4.60|c:Thurgau|fruit|Pear quinces~milder;Apple quinces~aromatic;Small quinces~for jelly|half a quince|d30
-currants|redcurrants,currants,blackcurrants,gooseberries/Johannisbeeren,Cassis,Stachelbeeren/ribes,uva spina/groseilles,cassis|fv|punnet:grapes:#C7313B|250 g|4.50|c:Thurgau|berry|Redcurrants~tart;Blackcurrants~strong~grapes:#3F2F52;Gooseberries~sweet and tart~grapes:#A9B950|a handful|d3
+currants|redcurrants,currants,blackcurrants,gooseberries,!cranberries,!cranberry/Johannisbeeren,Cassis,Stachelbeeren/ribes,uva spina/groseilles,cassis|fv|punnet:grapes:#C7313B|250 g|4.50|c:Thurgau|berry|Redcurrants~tart;Blackcurrants~strong~grapes:#3F2F52;Gooseberries~sweet and tart~grapes:#A9B950|a handful|d3
 chard|chard,swiss chard/Krautstiel,Mangold/coste,bietole/bettes,côtes de bette|fv|bunch:chard|500 g|2.60|c:Seeland|veg|White chard~mild;Rainbow chard~earthy;Baby chard~tender|2 handfuls|d5
 radicchio|radicchio,red chicory,trevisano/Radicchio,Cicorino,Trevisano/radicchio,trevisana/trévise|fv|loose:cabbage:#93375C,#6A2142|1 pc|2.80|e:Veneto|veg|Chioggia~bitter;Trevisano~milder;Castelfranco~delicate|a quarter|d10
 endive|endives,endive,chicory/Chicorée,Chicoree/indivia,cicoria belga/endives,endive|fv|loose:endive|500 g|2.95|c:Vaud|veg|White endives~mildly bitter;Red endives~softer;Small endives~for salad|1 endive|d10
@@ -288,9 +288,9 @@ halloumi|halloumi,grilling cheese/Halloumi,Grillkäse/halloumi,formaggio da grig
 goatcheese|goat cheese,goat’s cheese/Ziegenkäse/caprino,formaggio di capra/fromage de chèvre,chèvre|da|tray:goatlog|150 g|4.90|c:Ticino|softc|Fresh goat cheese~mild;Aged goat cheese~stronger;Goat cheese with herbs~savoury|a small piece|d14 t76
 mascarpone|mascarpone/Mascarpone/mascarpone/mascarpone|da|tub:swirl|250 g|2.90|c:Ticino|butter|Mascarpone~creamy;Light mascarpone~lighter;Lemon mascarpone~fresh|1 spoon|d14 t70
 cottagecheese|cottage cheese/Hüttenkäse/fiocchi di latte/cottage cheese|da|tub:swirl|200 g|1.80|c:Emmental|yog|Cottage cheese~mild;With chives~savoury;Low-fat cottage cheese~lighter|half a tub|d10
-kefir|kefir/Kefir/kefir/kéfir|da|bottle:cow::#F6F3EA|500 ml|1.95|c:Appenzell|yog|Kefir~fresh;Berry kefir~sweeter;Goat kefir~stronger|1 glass|d14
+kefir|kefir,!ayran,!lassi/Kefir/kefir/kéfir|da|bottle:cow::#F6F3EA|500 ml|1.95|c:Appenzell|yog|Kefir~fresh;Berry kefir~sweeter;Goat kefir~stronger|1 glass|d14
 tiramisu|tiramisu,tiramisù/Tiramisu/tiramisù/tiramisu|da|tray:tiramisu|250 g|4.90|c:Ticino|sweet|Classic tiramisu~coffee;Berry tiramisu~fruity;Lemon tiramisu~fresh|a small piece|d5 t70
-pudding|pudding,flan,panna cotta/Pudding,Flan,Caramelköpfli,Panna cotta/budino,panna cotta/flan,crème caramel|da|pot:pudding|150 g|1.40|c:Appenzell|sweet|Caramel flan~classic;Vanilla pudding~mild;Chocolate pudding~richer|1 small pot|d14 t70
+pudding|pudding,flan,panna cotta,!custard/Pudding,Flan,Caramelköpfli,Panna cotta/budino,panna cotta/flan,crème caramel|da|pot:pudding|150 g|1.40|c:Appenzell|sweet|Caramel flan~classic;Vanilla pudding~mild;Chocolate pudding~richer|1 small pot|d14 t70
 lamb|lamb,lamb chops/Lamm,Lammkoteletts,Gigot/agnello/agneau,gigot|mf|tray:chop|400 g|13.90|c:Graubünden|meat|Lamb chops~tender;Leg of lamb~for Sunday;Lamb mince~for meatballs|1 chop|d2 t61
 veal|veal,escalopes,schnitzel/Kalbfleisch,Kalbsschnitzel,Schnitzel,Plätzli/vitello,scaloppine/veau,escalopes|mf|tray:steak|300 g|15.90|c:Bern|meat|Veal escalopes~tender;Breaded schnitzel~crisp;Veal stew~for slow cooking|1 small escalope|d2 t59
 turkey|turkey,turkey breast/Trutenbrust,Truthahn/tacchino/dinde|mf|tray:chicken|300 g|7.20|c:Fribourg|meat|Turkey breast~lean;Turkey escalopes~quick;Minced turkey~for burgers|1 small fillet|d2 t67
@@ -327,6 +327,7 @@ gelatine|gelatine,gelatin,agar/Gelatine,Agar-Agar/gelatina,colla di pesce/gélat
 raisins|raisins,sultanas,dried fruit/Rosinen,Sultaninen,Dörrobst/uvetta,uva passa,frutta disidratata/raisins secs,fruits secs|sw|bag:grapes:#6B4636|250 g|2.80|e:Greece|snack|Sultanas~mild;Dark raisins~stronger;Dried apricots~tart~apricot|a small handful|d300
 proteinbar|protein bar,protein bars,cereal bar,granola bar/Proteinriegel,Müesliriegel,Riegel/barretta proteica,barrette/barre protéinée,barre de céréales|sw|box:granola|3 pcs|3.90|c:Bern|snack|Oat and nut bar~hearty;Protein bar~filling;Fruit bar~sweeter|1 bar|d150
 kombucha|kombucha/Kombucha/kombucha/kombucha|dr|bottle:tealeaf::#DDAA5C|330 ml|3.60|c:Bern|soft|Green tea kombucha~fresh;Ginger kombucha~spicy~ginger;Berry kombucha~fruity|1 small glass|d60 t78
+smoothie|smoothie,smoothies,fruit smoothie,!true fruits,!innocent/Smoothie,Smoothies,Frucht-Smoothie/frullato,smoothie/smoothie|dr|bottle:mango::#E7A23A|750 ml|6.20|e:Spain|soft|Mango smoothie~sweet;Berry smoothie~tart~raspberry;Green smoothie~fresh~kiwi|two fingers|d7 t74
 icedtea|iced tea,ice tea/Eistee/tè freddo/thé froid|dr|carton:tealeaf|1 l|1.60|c:Zurich|soft|Herbal iced tea~less sweet;Lemon iced tea~fresh;Peach iced tea~sweeter|1 small glass|d200 t76
 syrup|syrup,cordial/Sirup,Holundersirup/sciroppo,sciroppo di sambuco/sirop|dr|bottle:raspberry::#B8324E|500 ml|4.90|c:Thurgau|soft|Raspberry syrup~fruity;Elderflower syrup~floral;Grenadine~sweeter|1 spoon in water|d400 t80
 tonic|tonic water,tonic,ginger ale,ginger beer/Tonic,Ginger Ale/acqua tonica/eau tonique,ginger ale|dr|slim:lime|4 pcs|4.80|e:Germany|soft|Tonic water~bitter;Ginger ale~spicy~ginger;Light tonic~less sugar|1 small glass|d400 t68
@@ -345,7 +346,7 @@ charcoal|charcoal,barbecue coal/Grillkohle,Holzkohle/carbonella,carbone/charbon 
 lightbulbs|light bulbs,light bulb,bulb/Glühbirnen,Glühbirne,LED-Lampe/lampadine,lampadina/ampoules,ampoule|hh|box:bulb|2 pcs|7.90|e:Germany|none|LED, warm white~15 years;LED, daylight~brighter;Small socket~for lamps||
 magazine|newspaper,magazine/Zeitung,Zeitschrift/giornale,rivista/journal,magazine|hh|sleeve:paper|1 pc|3.90|c:Zurich|none|Newspaper~recycled paper;Magazine~thicker paper;Crosswords~for the train||
 plants|plant,plants,houseplant,orchid/Pflanze,Topfpflanze,Orchidee/pianta,orchidea/plante,orchidée|hh|sleeve:plant|1 pc|8.90|c:Seeland|none|House plant~easy care;Orchid~flowers for months;Kitchen herbs~to eat||
-plasters|plasters,band aids/Pflaster/cerotti,cerotto/pansements|hh|box:plaster|20 pcs|3.60|e:Germany|none|Cotton plasters~breathe;Waterproof~for swimming;For children~colourful||
+plasters|plasters,band aids,!vitamins,!first aid kit/Pflaster/cerotti,cerotto/pansements|hh|box:plaster|20 pcs|3.60|e:Germany|none|Cotton plasters~breathe;Waterproof~for swimming;For children~colourful||
 toothbrush|toothbrush,toothbrushes/Zahnbürste/spazzolino/brosse à dents|hh|box:toothbrush|1 pc|3.40|c:Basel area|none|Wooden toothbrush~no plastic;Soft toothbrush~gentler;Children’s toothbrush~small head||
 matches|matches/Streichhölzer,Zündhölzer/fiammiferi/allumettes|hh|box:matches|3 boxes|1.80|c:Bern|none|Matches~Swiss wood;Long matches~for candles;Storm matches~for outside||
 babyfood|baby food,baby puree/Babynahrung,Babybrei/omogeneizzato,omogeneizzati,pappa/petit pot,nourriture pour bébé|bb|jar:carrot::#E79A4B|125 g|1.90|c:Thurgau|none|Carrot puree~mild;Apple puree~sweet~apple;Pumpkin puree~soft~pumpkin||d400
@@ -433,12 +434,15 @@ vegancheese|vegan cheese,plant-based cheese/veganer Käse/formaggio vegano/froma
   // The shelf for one food: the same word always gives the same products.
   // 0 = Point's pick · 1 = another taste, just as good · 2 = the same thing, cheaper · 3 = one more taste
   const SHELVES = {};
+  // A few shelves are longer, so that a scanned product has a real place among many (points below the best one)
+  const WIDE = { olives: [88, 0, 5, 9, 16, 24, 30, 37, 43, 49], penne: [86, 0, 4, 9, 13, 19, 24, 31], groundcoffee: [79, 0, 3, 6, 12, 17, 21, 27, 33] };
   function shelf(f) {
     if (SHELVES[f.id]) return SHELVES[f.id];
-    const pin = PIN[f.id], r = rng("point" + f.id), br = BRANDS[f.sect === "mf" && f.diet === "fish" ? "fish" : f.sect].slice().sort(() => r() - 0.5).filter((b) => !pin || b !== pin.b);
-    const top = pin ? Math.round(pin.d.reduce((a, b) => a + b, 0) / 4) : clamp((f.t || 85) + r() * 7 - 2, 55, 94);
+    const pin = PIN[f.id], wide = WIDE[f.id], r = rng("point" + f.id), br = BRANDS[f.sect === "mf" && f.diet === "fish" ? "fish" : f.sect].slice().sort(() => r() - 0.5).filter((b) => !pin || b !== pin.b);
+    const top = wide ? wide[0] : pin ? Math.round(pin.d.reduce((a, b) => a + b, 0) / 4) : clamp((f.t || 85) + r() * 7 - 2, 55, 94);
     const kinds = f.kinds.length ? f.kinds : [{ n: f.name.charAt(0).toUpperCase() + f.name.slice(1), taste: "classic" }];
     const plan = [[kinds[0], 0, 1.06, f.art.k], [kinds[1] || kinds[0], -(2 + Math.floor(r() * 3)), 1.02 + r() * 0.2, f.art.k], [kinds[0], -(14 + Math.floor(r() * 9)), 0.62 + r() * 0.12, CHEAPPACK[f.art.k] || f.art.k], [kinds[2] || kinds[0], -(8 + Math.floor(r() * 7)), 1.1 + r() * 0.3, f.art.k]];
+    if (wide) plan.splice(0, 4, ...wide.slice(1).map((off, i) => [kinds[i % kinds.length], -off, 1.55 - i * 0.11, i > 5 ? CHEAPPACK[f.art.k] || f.art.k : f.art.k]));
     const cols = COLORS.slice().sort(() => r() - 0.5), pl = rng("place" + f.id), num = Math.floor(pl() * 80), lv = Math.floor(pl() * 2), at = Math.floor(pl() * 6), maxE = 76 + Math.floor(pl() * 21), maxW = 74 + Math.floor(pl() * 23); let base = top, first = null;
     const list = plan.map(([kind, off, pf, k], i) => {
       const org = kind.org || f.org, avg = clamp(base + off, 38, 95), place = i === 2 && org[0] === "c" && f.sect !== "hh" ? (["da", "mf"].includes(f.sect) ? "Austria" : "Germany") : org[1] || "Seeland";
@@ -446,7 +450,8 @@ vegancheese|vegan cheese,plant-based cheese/veganer Käse/formaggio vegano/froma
       const pack = clamp((PACKTXT[k] || ["", 70])[1] + r() * 6 - 3, 30, 99);
       const left = avg * 4 - transport - pack; let energy = clamp(left / 2 + (r() - 0.5) * 14, 26, maxE); const water = clamp(left - energy, 22, maxW); energy = clamp(left - water, 26, maxE);
       const d = pin && !i ? { energy: pin.d[0], water: pin.d[1], pack: pin.d[2], transport: pin.d[3] } : { energy, water, pack, transport };
-      if (!i) base = Math.min(top, Math.round(avg4(d))); else while (Math.round(avg4(d)) >= Math.round(avg4(first))) d.energy -= 2; // nothing ever stands above Point’s pick
+      if (wide) for (let n = 0; n < 900 && Math.round(avg4(d) * 4) !== avg * 4; n++) { const x = ["energy", "water", "pack", "transport"][n % 4], v = d[x] + Math.sign(avg * 4 - avg4(d) * 4); if (v >= 12 && v <= 97) d[x] = v; } // exactly the points above
+      else if (!i) base = Math.min(top, Math.round(avg4(d))); else while (Math.round(avg4(d)) >= Math.round(avg4(first))) d.energy -= 2; // nothing ever stands above Point’s pick
       if (!i) first = d;
       const why = [["transport", "Transport", dist < 400 ? `${km(dist)}, from ${place}` : dist < 2100 ? `${km(dist)} ${dist > 700 && r() > 0.5 ? "by rail" : "by truck"}, from ${place}` : `${km(dist)} by ship, from ${place}`],
         ["pack", "Packaging", (PACKTXT[k] || ["recyclable"])[0]], ["energy", "Energy", `${d.energy}% renewable`], ["water", "Water", waterText(f, d.water, kind)]]
@@ -454,7 +459,7 @@ vegancheese|vegan cheese,plant-based cheese/veganer Käse/formaggio vegano/froma
       const g = kind.g ? parseArt("x:" + kind.g) : { g: f.art.g, a: f.art.a }, b = pin && !i ? pin.b : br[i % br.length];
       const art = { k, g: g.g, a: g.a, c: pin && !i ? pin.c : cols[i] === (pin && pin.c) ? cols[5] : cols[i], b, o: inside(f, g.g), choc: /dark|85|70%/i.test(kind.n) ? "#3E261A" : undefined };
       return { id: f.id + i, b, n: kind.n, taste: kind.taste || "", pk: f.size + (k === "loose" ? ", loose" : ""), pr: pin && !i ? pin.pr : Math.max(0.5, Math.round((pin ? pin.pr : f.price) * pf * 20) / 20), qty: pin && pin.qty, d, why, art,
-        h: f.sect === "fv" && k === "loose" ? "number " + (11 + ((num + i * 7) % 80)) : LEVELS[i === 2 ? 2 : (lv + i) % 3], col: 1 + ((at + [1, 4, 3, 5][i]) % 6) };
+        h: f.sect === "fv" && k === "loose" ? "number " + (11 + ((num + i * 7) % 80)) : LEVELS[wide ? (lv + i + Math.floor(i / 6)) % 3 : i === 2 ? 2 : (lv + i) % 3], col: 1 + ((at + [1, 4, 3, 5, 0, 2][i % 6]) % 6) };
     });
     return (SHELVES[f.id] = list);
   }
@@ -572,8 +577,8 @@ vegancheese|vegan cheese,plant-based cheese/veganer Käse/formaggio vegano/froma
     ALIAS.filter((a) => !a.hidden).map((a) => [rank(a), a]).filter(([k]) => k < 90).sort((x, y) => x[0] - y[0] || (pop.get(x[1].f.id) ?? 99) - (pop.get(y[1].f.id) ?? 99) || x[1].n.length - y[1].n.length).forEach(([, a]) => out.length < n && push(a.f, a.label));
     return out;
   }
-  const PACKICON = new Set(["carton", "bottle", "wine", "plastic", "jug", "can", "flatcan", "slim", "jar", "pot", "tub", "tube", "rolls", "plain", "block"]);
-  const icon = (id, label) => { const f = FOODS[id]; if (!f) return ""; return PACKICON.has(f.art.k) || !root.FoodArt.has(f.art.g) ? root.FoodArt.pack({ ...f.art, c: COLORS[rng(id)() * COLORS.length | 0], b: "" }, label) : root.FoodArt.food(f.art.g, f.art.a, label); };
+  const PACKICON = new Set(["carton", "bottle", "wine", "plastic", "jug", "can", "flatcan", "slim", "jar", "pot", "tub", "tube", "rolls", "plain", "block"]), INPACK = new Set(["bakingsoda", "bakingpowder", "proteinpowder", "stock", "proteinbar", "catlitter", "cocoa"]); // known by their pack
+  const icon = (id, label) => { const f = FOODS[id]; if (!f) return ""; return PACKICON.has(f.art.k) || INPACK.has(id) || !root.FoodArt.has(f.art.g) ? root.FoodArt.pack({ ...f.art, c: COLORS[rng(id)() * COLORS.length | 0], b: "" }, label) : root.FoodArt.food(f.art.g, f.art.a, label); };
 
   const known = (w) => INDEX.has(norm(w));
   root.Food = { FOODS, ORDERED, known, SECTIONS, DIET, COLORS, find, unknown, shelf, suggest, icon, norm, rng, get };

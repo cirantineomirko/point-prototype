@@ -1,6 +1,6 @@
 # Photo credits
 
-All photos from Wikimedia Commons, used under their Creative Commons licences. Click through for author and licence.
+All photos except the last one are from Wikimedia Commons, used under their Creative Commons licences. Click through for author and licence.
 
 - pasta-a: https://commons.wikimedia.org/wiki/File:Spaghettoni.jpg
 - pasta-b: https://commons.wikimedia.org/wiki/File:Pennelisce_closeup.png
@@ -21,3 +21,4 @@ All photos from Wikimedia Commons, used under their Creative Commons licences. C
 - oranges-c: https://commons.wikimedia.org/wiki/File:Navel_orange.jpg
 - shelf: https://commons.wikimedia.org/wiki/File:-2019-08-14_Fruit_and_vegtable_display,_Coop_supermarket,_Cromer.JPG
 - story-pancakes: https://commons.wikimedia.org/wiki/File:Pancakes_with_Berries_(Unsplash).jpg (Herson Rodriguez, public domain CC0; dark space added above the photo)
+- plate, plate-s, story-plate (the pancakes in the app and in the story): provided by the Point team
