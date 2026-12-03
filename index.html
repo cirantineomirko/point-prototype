@@ -4,9 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#01031A">
-<script>window.BARE_Q = "(max-width: 520px), (pointer: coarse) and (max-height: 520px)";</script>
+<script>
+  window.BARE_Q = "(max-width: 520px), (pointer: coarse) and (max-height: 520px)";
+  // On a phone there is no drawn phone around the app: the app opens as a page of its own.
+  if (matchMedia(window.BARE_Q).matches) location.replace("app.html?v=" + Date.now() + location.hash);
+</script>
 <title>Point · Right to the point</title>
-<meta name="description" content="Point: a shopping list with a verified sustainability score under every word. Clickable prototype.">
+<meta name="description" content="Point: write your shopping list as always. Point chooses the most sustainable product for every word and leads you through the shop. Clickable prototype.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
@@ -15,20 +19,20 @@
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
   body { background: radial-gradient(ellipse at 50% 45%, #0B1550 0%, var(--bg) 60%); color: var(--fg); font: 400 16px/1.45 "DM Sans", sans-serif; overflow: hidden; }
-  .top { position: fixed; top: 24px; left: 36px; right: 36px; display: flex; justify-content: space-between; align-items: center; z-index: 3; }
+  .top { position: fixed; top: 24px; left: 36px; right: 36px; display: flex; justify-content: space-between; align-items: flex-start; z-index: 3; pointer-events: none; }
   .mark { display: flex; align-items: center; gap: 12px; letter-spacing: .5em; font-size: 15px; }
   .mark i { width: 18px; height: 18px; border-radius: 50%; background: conic-gradient(from 90deg, #6E5BFF, #1F6BFF, #8FD8FF, #6E5BFF); -webkit-mask: radial-gradient(circle, transparent 52%, #000 55%); mask: radial-gradient(circle, transparent 52%, #000 55%); }
-  .ctrls { display: flex; gap: 10px; }
+  .ctrls { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: auto; }
   .ctrls button { font: 500 13px "DM Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #fff; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.45); border-radius: 18px; padding: 8px 16px; cursor: pointer; }
   .ctrls button:hover { background: rgba(255,255,255,.14); border-color: #fff; }
   .ctrls kbd { font: inherit; opacity: .6; margin-left: 6px; }
-  .side { position: fixed; left: 36px; bottom: 34px; max-width: 320px; z-index: 3; }
+  .side { position: fixed; left: 36px; bottom: 34px; max-width: min(320px, 27vw); z-index: 3; }
   .side h1 { font-weight: 700; font-size: 34px; letter-spacing: -.01em; line-height: 1.15; margin: 0 0 12px; }
   .side p { color: var(--dim); margin: 0; }
-  .foot { position: fixed; right: 36px; bottom: 34px; color: var(--dim); font-size: 12px; letter-spacing: .06em; text-align: right; z-index: 3; line-height: 1.6; }
+  .foot { position: fixed; right: 36px; bottom: 34px; color: var(--dim); font-size: 12px; letter-spacing: .06em; text-align: right; z-index: 3; line-height: 1.6; max-width: min(300px, 26vw); }
   .foot a { color: var(--dim); }
 
-  .stage { height: 100%; display: grid; place-items: center; }
+  .stage { height: 100%; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; } /* stays centred when the window is lower than the phone */
   .scaler { width: 430px; height: 884px; transform-origin: center; transition: transform .3s ease; }
   .iphone { position: relative; width: 430px; height: 884px; border-radius: 68px; padding: 18px;
     background: linear-gradient(145deg, #3A3D45, #15161A 40%, #2B2D33 70%, #0E0F12);
@@ -45,6 +49,15 @@
   /* presentation mode: only the phone, as large as the screen allows */
   body.present .side, body.present .foot, body.present .mark, body.present #play, body.present #next { display: none; }
   body.present .top { justify-content: flex-end; }
+
+  /* "Your turn": the people in the room open the app on their own phones */
+  .turn { position: fixed; inset: 0; z-index: 2; display: grid; grid-template-columns: auto auto; place-content: center; align-items: center; gap: 7vw; background: radial-gradient(ellipse at 50% 45%, #0B1550 0%, var(--bg) 60%); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
+  .turn.on { opacity: 1; visibility: visible; } body.turning .side, body.turning .foot, body.turning #play, body.turning #next, body.turning #fs { display: none; }
+  .turn h2 { font-weight: 700; font-size: clamp(40px, 6vw, 92px); letter-spacing: -.02em; line-height: 1.05; margin: 0 0 .35em; }
+  .turn p { font-size: clamp(18px, 1.9vw, 30px); line-height: 1.4; color: var(--dim); margin: 0; max-width: 15em; }
+  .turn p + p { margin-top: 1.4em; font-size: clamp(13px, 1.15vw, 18px); max-width: none; }
+  .turn svg { display: block; width: min(66vh, 40vw); height: auto; background: #fff; border-radius: 4%; }
+  @media (max-width: 760px) { .turn { grid-template-columns: auto; gap: 28px; text-align: center; } .turn svg { width: min(46vh, 80vw); margin: 0 auto; } .turn p { margin: 0 auto; } }
 
   @media (max-width: 900px) { .side, .foot { display: none; } }
   /* phones (portrait) and phones held sideways: the app itself, full screen, no drawn frame */
@@ -65,8 +78,9 @@
   <div class="top">
     <div class="mark"><i></i>POINT</div>
     <div class="ctrls">
-      <button id="play" title="Plays the demo by itself, about 120 s (key D)">▶ Play demo<kbd>D</kbd></button>
+      <button id="play" title="Plays the demo by itself, about 110 s (key D)">▶ Play demo<kbd>D</kbd></button>
       <button id="next" title="One step at a time (→, PageDown or a presentation clicker)">Next step<kbd>→</kbd></button>
+      <button id="turnBtn" title="A QR code to open the app on your own phone (key Q)">Your turn<kbd>Q</kbd></button>
       <button id="fs" title="Presentation mode (key F, Esc to leave)">⤢ Present<kbd>F</kbd></button>
     </div>
   </div>
@@ -85,10 +99,15 @@
 
   <div class="side">
     <h1>Right to<br><span style="color:#A9B8FF">the point.</span></h1>
-    <p>Write your shopping list as always. Point puts the best-scoring verified product under every word, and shows you where it is in the shop. Share the list with your family, shop a sustainable recipe Point suggests (next time it reminds you only of what runs out), and scan anything you spot on the shelf to see where it ranks.</p>
-    <p>New: a weekly streak, leaderboards with friends, campuses and cities, a challenge from Point, and a Point sticker for Instagram stories, like Strava’s: on your meal photo, or on its own to paste on any story. Tap your streak at the top left, or finish a shop.</p>
+    <p>Write what you need. Point chooses the product for you, leads you through the shop and tells you how much of it is good for you.</p>
+    <p style="margin-top:12px">Try it with your own list.</p>
   </div>
-  <div class="foot">Prototype · HSG Fintech 2026 · Illustrative data, not measured · Not affiliated with Migros<br>Photos: Wikimedia Commons (<a href="https://github.com/steinerchristof/point-prototype/blob/main/CREDITS.md">credits</a>) · Map: © OpenStreetMap contributors</div>
+  <div class="foot">Prototype · HSG Fintech 2026 · Products and scores are made up, not measured · Not affiliated with Migros · Photos: Wikimedia Commons (<a href="https://github.com/cirantineomirko/point-prototype/blob/family-list-and-scan/CREDITS.md">credits</a>) · Map: © OpenStreetMap contributors</div>
+
+  <div class="turn" id="turn" aria-hidden="true">
+    <div><h2>Your turn.</h2><p>Scan it, and write your own shopping list.</p><p>cirantineomirko.github.io/point-prototype</p></div>
+    <svg viewBox="-3 -3 39 39" shape-rendering="crispEdges" role="img" aria-label="QR code: cirantineomirko.github.io/point-prototype"><path d="M0 0h7v1h-7zM9 0h2v1h-2zM12 0h2v1h-2zM16 0h5v1h-5zM22 0h2v1h-2zM26 0h7v1h-7zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM13 1h5v1h-5zM22 1h1v1h-1zM24 1h1v1h-1zM26 1h1v1h-1zM32 1h1v1h-1zM0 2h1v1h-1zM2 2h3v1h-3zM6 2h1v1h-1zM8 2h2v1h-2zM11 2h1v1h-1zM13 2h1v1h-1zM15 2h5v1h-5zM21 2h3v1h-3zM26 2h1v1h-1zM28 2h3v1h-3zM32 2h1v1h-1zM0 3h1v1h-1zM2 3h3v1h-3zM6 3h1v1h-1zM8 3h1v1h-1zM14 3h3v1h-3zM20 3h1v1h-1zM22 3h3v1h-3zM26 3h1v1h-1zM28 3h3v1h-3zM32 3h1v1h-1zM0 4h1v1h-1zM2 4h3v1h-3zM6 4h1v1h-1zM8 4h2v1h-2zM11 4h2v1h-2zM15 4h1v1h-1zM17 4h2v1h-2zM21 4h3v1h-3zM26 4h1v1h-1zM28 4h3v1h-3zM32 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM10 5h4v1h-4zM15 5h4v1h-4zM20 5h3v1h-3zM24 5h1v1h-1zM26 5h1v1h-1zM32 5h1v1h-1zM0 6h7v1h-7zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h7v1h-7zM8 7h1v1h-1zM12 7h1v1h-1zM15 7h1v1h-1zM21 7h1v1h-1zM0 8h1v1h-1zM2 8h5v1h-5zM9 8h2v1h-2zM13 8h1v1h-1zM15 8h3v1h-3zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h5v1h-5zM0 9h2v1h-2zM3 9h2v1h-2zM7 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM16 9h1v1h-1zM18 9h4v1h-4zM23 9h1v1h-1zM26 9h2v1h-2zM29 9h2v1h-2zM32 9h1v1h-1zM1 10h7v1h-7zM11 10h2v1h-2zM15 10h1v1h-1zM18 10h1v1h-1zM20 10h3v1h-3zM25 10h1v1h-1zM28 10h1v1h-1zM30 10h1v1h-1zM0 11h2v1h-2zM3 11h1v1h-1zM7 11h6v1h-6zM14 11h2v1h-2zM21 11h1v1h-1zM24 11h1v1h-1zM28 11h5v1h-5zM0 12h1v1h-1zM3 12h4v1h-4zM8 12h1v1h-1zM10 12h1v1h-1zM18 12h2v1h-2zM22 12h1v1h-1zM28 12h2v1h-2zM31 12h2v1h-2zM0 13h1v1h-1zM2 13h1v1h-1zM4 13h1v1h-1zM7 13h1v1h-1zM12 13h6v1h-6zM20 13h1v1h-1zM22 13h2v1h-2zM26 13h1v1h-1zM29 13h1v1h-1zM31 13h2v1h-2zM0 14h1v1h-1zM3 14h1v1h-1zM5 14h2v1h-2zM8 14h6v1h-6zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM25 14h5v1h-5zM31 14h1v1h-1zM0 15h6v1h-6zM8 15h1v1h-1zM10 15h1v1h-1zM12 15h1v1h-1zM16 15h1v1h-1zM19 15h5v1h-5zM25 15h2v1h-2zM28 15h3v1h-3zM1 16h2v1h-2zM6 16h1v1h-1zM8 16h2v1h-2zM11 16h1v1h-1zM17 16h3v1h-3zM22 16h4v1h-4zM27 16h3v1h-3zM32 16h1v1h-1zM1 17h5v1h-5zM8 17h1v1h-1zM12 17h2v1h-2zM16 17h5v1h-5zM23 17h1v1h-1zM26 17h2v1h-2zM29 17h2v1h-2zM32 17h1v1h-1zM2 18h1v1h-1zM4 18h3v1h-3zM9 18h5v1h-5zM15 18h1v1h-1zM17 18h1v1h-1zM20 18h2v1h-2zM24 18h5v1h-5zM30 18h2v1h-2zM3 19h3v1h-3zM7 19h1v1h-1zM9 19h2v1h-2zM14 19h5v1h-5zM20 19h6v1h-6zM27 19h5v1h-5zM0 20h1v1h-1zM2 20h1v1h-1zM4 20h1v1h-1zM6 20h5v1h-5zM13 20h1v1h-1zM15 20h2v1h-2zM19 20h1v1h-1zM22 20h1v1h-1zM24 20h2v1h-2zM27 20h3v1h-3zM32 20h1v1h-1zM0 21h1v1h-1zM2 21h2v1h-2zM5 21h1v1h-1zM7 21h2v1h-2zM10 21h4v1h-4zM15 21h1v1h-1zM17 21h2v1h-2zM22 21h2v1h-2zM25 21h2v1h-2zM30 21h1v1h-1zM32 21h1v1h-1zM0 22h1v1h-1zM5 22h2v1h-2zM8 22h1v1h-1zM11 22h7v1h-7zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM30 22h2v1h-2zM0 23h1v1h-1zM2 23h4v1h-4zM7 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM15 23h1v1h-1zM18 23h4v1h-4zM23 23h8v1h-8zM32 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM6 24h1v1h-1zM8 24h2v1h-2zM11 24h3v1h-3zM15 24h3v1h-3zM19 24h1v1h-1zM22 24h1v1h-1zM24 24h5v1h-5zM8 25h1v1h-1zM10 25h3v1h-3zM14 25h1v1h-1zM16 25h1v1h-1zM18 25h4v1h-4zM23 25h2v1h-2zM28 25h1v1h-1zM30 25h1v1h-1zM32 25h1v1h-1zM0 26h7v1h-7zM9 26h2v1h-2zM13 26h1v1h-1zM15 26h2v1h-2zM18 26h1v1h-1zM20 26h2v1h-2zM23 26h2v1h-2zM26 26h1v1h-1zM28 26h1v1h-1zM30 26h2v1h-2zM0 27h1v1h-1zM6 27h1v1h-1zM8 27h1v1h-1zM12 27h1v1h-1zM15 27h1v1h-1zM19 27h3v1h-3zM23 27h2v1h-2zM28 27h3v1h-3zM32 27h1v1h-1zM0 28h1v1h-1zM2 28h3v1h-3zM6 28h1v1h-1zM8 28h1v1h-1zM10 28h3v1h-3zM14 28h1v1h-1zM18 28h2v1h-2zM22 28h1v1h-1zM24 28h6v1h-6zM31 28h2v1h-2zM0 29h1v1h-1zM2 29h3v1h-3zM6 29h1v1h-1zM8 29h1v1h-1zM10 29h2v1h-2zM13 29h4v1h-4zM19 29h1v1h-1zM21 29h1v1h-1zM23 29h3v1h-3zM28 29h2v1h-2zM31 29h2v1h-2zM0 30h1v1h-1zM2 30h3v1h-3zM6 30h1v1h-1zM8 30h3v1h-3zM14 30h1v1h-1zM17 30h1v1h-1zM20 30h3v1h-3zM26 30h2v1h-2zM29 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM12 31h3v1h-3zM16 31h1v1h-1zM20 31h4v1h-4zM28 31h3v1h-3zM0 32h7v1h-7zM8 32h2v1h-2zM11 32h4v1h-4zM17 32h1v1h-1zM22 32h3v1h-3zM27 32h1v1h-1zM31 32h1v1h-1z"/></svg>
+  </div>
 
 <script>
   const frame = document.getElementById("app");
@@ -115,15 +134,21 @@
   fsBtn.addEventListener("click", () => setPresent(!document.body.classList.contains("present")));
   document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && document.body.classList.contains("present")) setPresent(false); else setTimeout(fit, 80); });
 
-  const play = () => { frame.contentWindow.postMessage("demo", "*"); };
-  const next = () => { frame.contentWindow.postMessage("step", "*"); };
+  const turn = document.getElementById("turn");
+  function setTurn(on) { turn.classList.toggle("on", on); document.body.classList.toggle("turning", on); turn.setAttribute("aria-hidden", !on); document.getElementById("turnBtn").innerHTML = on ? "✕ Back<kbd>Q</kbd>" : "Your turn<kbd>Q</kbd>"; }
+  const flipTurn = () => setTurn(!turn.classList.contains("on"));
+  document.getElementById("turnBtn").addEventListener("click", flipTurn);
+
+  const play = () => { setTurn(false); frame.contentWindow.postMessage("demo", "*"); };
+  const next = () => { setTurn(false); frame.contentWindow.postMessage("step", "*"); };
   document.getElementById("play").addEventListener("click", play);
   document.getElementById("next").addEventListener("click", next);
   addEventListener("keydown", (e) => {
     if (e.key === "d" || e.key === "D") play();
     if (e.key === "ArrowRight" || e.key === "PageDown" || e.key === "n" || e.key === "N") { e.preventDefault(); next(); }
     if (e.key === "f" || e.key === "F") setPresent(!document.body.classList.contains("present"));
-    if (e.key === "Escape" && document.body.classList.contains("present")) setPresent(false);
+    if (e.key === "q" || e.key === "Q") flipTurn();
+    if (e.key === "Escape") { if (turn.classList.contains("on")) setTurn(false); else if (document.body.classList.contains("present")) setPresent(false); }
   });
   // Keys also work while the phone has focus.
   frame.addEventListener("load", () => {
@@ -132,6 +157,7 @@
         const typing = e.target && e.target.tagName === "INPUT";
         if (typing) return;
         if (e.key === "f" || e.key === "F") setPresent(!document.body.classList.contains("present"));
+        if (e.key === "q" || e.key === "Q") flipTurn();
         if (e.key === "Escape" && document.body.classList.contains("present")) setPresent(false);
       });
     } catch (err) {}
