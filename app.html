@@ -118,7 +118,7 @@
   .lrow { --in: 85px; }
   .art { width: 60px; height: 60px; border-radius: 16px; flex: none; overflow: hidden; display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 1px; padding: 5px; background: linear-gradient(150deg, #F4F6FD, #E9EDFA); }
   .art svg { width: 100%; height: 100%; display: block; } .art.n1, .art.pic { grid-template: 1fr / 1fr; padding: 8px; } .art.n2 { grid-template: 1fr / 1fr 1fr; align-items: center; }
-  .art.pic { padding: 0; background: #DDD center/cover; }
+  .art.pic { padding: 0; }
   .lrow .tx { flex: 1; min-width: 0; }
   .lrow b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lrow small { display: block; font-size: 14px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
@@ -261,7 +261,7 @@
   .gi svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
   /* a recipe, as a list */
-  .rhead { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 16px 10px 10px; border-radius: 26px; background: var(--card); margin-bottom: 10px; } .rhead .rpic { width: 78px; height: 78px; border-radius: 18px; background: #DDD center/cover; flex: none; } .rhead .tx { flex: 1; min-width: 0; } .rhead em { display: block; font-style: normal; font-size: 13px; font-weight: 600; color: var(--violet); } .rhead b { display: block; font-size: 19px; font-weight: 700; letter-spacing: -.015em; } .rhead small { display: block; font-size: 14px; color: var(--ink2); }
+  .rhead { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 16px 10px 10px; border-radius: 26px; background: var(--card); margin-bottom: 10px; } .rhead .rpic { width: 78px; height: 78px; border-radius: 18px; overflow: hidden; flex: none; } .rpic svg { display: block; width: 100%; height: 100%; } .rhead .tx { flex: 1; min-width: 0; } .rhead em { display: block; font-style: normal; font-size: 13px; font-weight: 600; color: var(--violet); } .rhead b { display: block; font-size: 19px; font-weight: 700; letter-spacing: -.015em; } .rhead small { display: block; font-size: 14px; color: var(--ink2); }
   .swaps { gap: 8px; margin-bottom: 12px; } .swap { flex: none; height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 13px; border-radius: 17px; background: var(--fill); font-size: 14px; font-weight: 500; white-space: nowrap; } .swap s { color: var(--ink2); }
 
   /* 6 · diet */
@@ -270,11 +270,11 @@
   .hm b { display: block; font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 3px; letter-spacing: 0; } .hm small { display: block; font-size: 12px; font-weight: 600; color: #C46A00; letter-spacing: 0; } .hm.am .ic { box-shadow: 0 0 0 2.5px var(--bg), 0 0 0 5px var(--amber); }
   #diet .h2 { margin: 26px 2px 12px; }
   .cards { gap: 12px; scroll-snap-type: x mandatory; scroll-padding: 0 var(--pad); padding-bottom: 4px; } .mcard { position: relative; flex: none; width: 284px; scroll-snap-align: start; background: var(--card); border-radius: 26px; overflow: hidden; transition: transform .3s var(--pop); } .mcard:active { transform: scale(.97); }
-  .mpic { display: block; height: 172px; overflow: hidden; } .mpic svg, .mpic .ph, .mini svg, .mini .ph, .mhero svg, .mhero .ph { display: block; width: 100%; height: 100%; } .ph { background: #8F8C86 center 46%/cover; }
+  .mpic { display: block; height: 172px; overflow: hidden; } .mpic svg, .mini svg, .mhero svg { display: block; width: 100%; height: 100%; }
   .mcard { display: flex; flex-direction: column; } .mcard > .bd { position: absolute; top: 12px; right: 12px; height: 30px; border-radius: 15px; padding: 0 11px 0 8px; font-size: 15px; background: rgba(255,255,255,.94); box-shadow: 0 3px 12px rgba(20,24,50,.14); } .ml { display: block; padding: 12px 15px 14px; } .ml b { display: block; font-size: 17px; font-weight: 600; line-height: 1.2; } .ml small { display: block; font-size: 14px; color: var(--ink2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ml small svg { width: 12px; height: 12px; margin: 0 4px -1px 0; stroke: currentColor; stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; } .ml small.ok { color: var(--blue); } .ml small.am, .by.amt, .reason .am { color: #C46A00; font-weight: 500; }
 
   /* 7 · one recipe */
-  #meal .scroll { padding-top: 0; } .mhero { height: calc(var(--top) + 250px); margin: 0 calc(-1 * var(--pad)) 0; overflow: hidden; border-radius: 0 0 34px 34px; } .mhero svg { transform: translateY(calc(var(--top) * .3)) scale(1.02); }
+  #meal .scroll { padding-top: 0; } .mhero { height: calc(var(--top) + 250px); margin: 0 calc(-1 * var(--pad)) 0; overflow: hidden; border-radius: 0 0 34px 34px; } .mhero svg { overflow: visible; transform: translateY(calc(var(--top) * .1)); }
   .mtop { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 18px 2px 16px; } .mtop h1 { font-size: 28px; margin: 0 0 2px; text-wrap: balance; } .mtop p { color: var(--ink2); } .mtop .sring { width: 64px; height: 64px; } .mtop .sring b { font-size: 22px; }
   .step2 { display: flex; align-items: center; justify-content: space-between; margin: 0 2px 10px; font-size: 20px; font-weight: 700; letter-spacing: -.018em; } .stepper { display: inline-flex; background: var(--fill); border-radius: 18px; } .stepper button { width: 48px; height: 36px; text-align: center; font-size: 22px; font-weight: 500; line-height: 1; } .stepper button + button { border-left: .5px solid rgba(60,60,67,.24); } .stepper button:disabled { opacity: .3; }
   .it.ing { min-height: 56px; } .it.ing .q { font: 600 16px/1 var(--num); letter-spacing: 0; white-space: nowrap; } .have { width: 24px; height: 24px; display: grid; place-items: center; flex: none; } .have svg { width: 16px; height: 16px; stroke: var(--blue); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; } .have.no svg { stroke: var(--ink3); } .it.ing .plus { width: 28px; height: 28px; margin-right: -2px; }
@@ -599,7 +599,7 @@ $("famBtn").onclick = openFamily;
 // ===================== 1 · Lists =====================
 const autoTitle = () => today.toLocaleDateString("en-GB", { weekday: "long" }) + "’s list", titleOf = (l) => l.t || autoTitle();
 function artOf(l) { // the cover of a list: what is on it
-  if (l.recipe) return `<span class="art pic" style="background-image:url(img/plate-s.jpg)"></span>`;
+  if (l.recipe) return `<span class="art pic">${pancakes(1)}</span>`;
   const ids = [...new Set(words(l).map((w) => Food.get(w).id))].slice(0, 4), n = ids.length; return `<span class="art n${n < 3 ? n : 4}">${ids.map((i) => Food.icon(i)).join("")}</span>`;
 }
 const find = $("find");
@@ -644,7 +644,7 @@ function renderHead(l) {
   const ws = words(l), busy = st.trip === l.id && st.ticked.size && !l.shopped, c = coverage(l); let h = "";
   if (l.recipe) { // a recipe is a list of its own: shop it on its own, again whenever you like
     const R = RECIPES[l.recipe], bt = batches(l);
-    h = `<button class="rhead" data-meal="${l.recipe}"><span class="rpic" style="background-image:url(img/plate-s.jpg)"></span><span class="tx"><em>Suggested by Point</em><b>How to make it</b><small>${R.serves} · ${R.makes} ${R.unit}</small></span>${chev}</button>
+    h = `<button class="rhead" data-meal="${l.recipe}"><span class="rpic">${pancakes(1)}</span><span class="tx"><em>Suggested by Point</em><b>How to make it</b><small>${R.serves} · ${R.makes} ${R.unit}</small></span>${chev}</button>
       <div class="hs swaps">${R.swaps.map(([a, b]) => `<span class="swap"><s>${a}</s> ${b}</span>`).join("")}${bt ? `<span class="swap">One shop makes it ${bt.m} times</span>` : ""}</div>`;
   }
   if (ws.length && (!l.shopped || l.recipe)) h += `<button class="place" data-shopbtn aria-label="Choose another shop">${pin}<span class="shopname">${esc(shop().n)}</span><em class="${c.have === c.n ? "all" : ""}">${covTx(c)}</em>${chev}</button>`;
@@ -1079,6 +1079,7 @@ const heart = (c) => (c.first.length && !c.miss.length && !c.list.length ? `<sma
 const TINT = { y: ["#FFEBBE", "#FFD480"], g: ["#E0F3D4", "#AFDDA0"], r: ["#FFDFD6", "#FFB8A4"], b: ["#DBE9FF", "#AECBFF"], o: ["#FFE5C8", "#FFC38A"], v: ["#EBE3FF", "#C9BAFF"] };
 let dishNo = 0;
 function dish(c, v = c.m.v) {
+  if (c.m.id === "pancakes") return pancakes();
   const [a, b] = TINT[c.m.c], id = "d" + dishNo++, ids = c.rows.filter((r) => !["taste", "oil", "flour"].includes(r.f.diet) || c.rows.length < 3).slice(0, 4).map((r) => r.f.id), up = v === "board" ? 16 : 0;
   const P = [[0, 100, 112, 0], [-66, 116, 88, -15], [66, 114, 70, 13], [32, 66, 64, 10]], one = (i) => { const [x, y, s, t] = P[i]; return `<g transform="translate(${180 + x} ${y + up}) rotate(${t})">${Food.icon(ids[i]).replace("<svg ", `<svg x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}" `)}</g>`; };
   const food = [3, 2, 1, 0].filter((i) => ids[i]).map(one).join(""), bg = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${v === "pan" ? "#4B5063" : "#fff"}"/><stop offset="1" stop-color="${v === "pan" ? "#2B2E3C" : "#E6E7EF"}"/></linearGradient></defs><rect x="-400" y="-300" width="1160" height="900" fill="url(#${id})"/>`;
@@ -1087,13 +1088,22 @@ function dish(c, v = c.m.v) {
     : `<ellipse cx="180" cy="210" rx="88" ry="8" fill="#4A2E08" opacity=".13"/><ellipse cx="180" cy="124" rx="126" ry="26" fill="#D5D7E2"/>${food}<path d="M54 124A126 26 0 0 0 306 124C306 182 252 208 180 208C108 208 54 182 54 124Z" fill="url(#${id}w)"/><path d="M54 124A126 26 0 0 0 306 124" fill="none" stroke="#fff" stroke-width="3"/>`;
   return `<svg viewBox="0 0 360 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${in2}</svg>`;
 }
-const photoOf = (m) => (m.id === "pancakes" ? "img/plate.jpg" : ""), picture = (c) => (photoOf(c.m) ? `<span class="ph" style="background-image:url(${photoOf(c.m)})"></span>` : dish(c));
+// The pancakes have a drawing of their own, the same one from the list to the recipe. The photo is only for the story.
+function pancakes(small) {
+  const box = small ? "52 11 256 256" : "0 0 360 230", r = small ? 114 : 138, id = "d" + dishNo++, [a, b] = TINT.b, yog = "M104 113C108 98 140 94 180 94S254 98 258 112C260 121 249 122 246 127C243 133 246 146 236 146S230 131 222 129C212 126 200 132 186 132C176 132 176 152 165 152S156 134 148 129C138 124 102 124 104 113Z";
+  const edge = (l, r, y, c) => `<path d="M${l} ${y}C${l - 5} ${y + 5} ${l - 4} ${y + 12} ${l + 5} ${y + 15}A97 17 0 0 0 ${r - 5} ${y + 15}C${r + 4} ${y + 12} ${r + 5} ${y + 5} ${r} ${y}z" fill="${c}"/>`;
+  const cake = ([x, y, w]) => edge(x - w + 2, x + w - 2, y + 3, "#C47F3A") + edge(x - w, x + w, y, "#F9DFAE") + `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="17" fill="#D9964C"/>`;
+  const slice = (x, y, t, k = 1) => `<g transform="translate(${x} ${y}) rotate(${t}) scale(${k})"><ellipse cy="6" rx="22" ry="14" fill="#DDBB62"/><ellipse rx="22" ry="14" fill="#FFF5D4"/><ellipse rx="15" ry="9" fill="#FBE6A4"/><path d="M0-5v3M-5 3l3-1.6M5 3l-3-1.6" stroke="#C99A4E" stroke-width="2.4" stroke-linecap="round"/></g>`;
+  return `<svg viewBox="${box}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect x="-400" y="-300" width="1160" height="900" fill="url(#${id})"/>
+    <ellipse cx="180" cy="206" rx="${r * 0.8}" ry="7" fill="#1E2A55" opacity=".13"/><ellipse cx="180" cy="190" rx="${r}" ry="20" fill="#BFC6DA"/><ellipse cx="180" cy="186" rx="${r}" ry="20" fill="#fff"/><ellipse cx="180" cy="187" rx="${r * 0.81}" ry="14" fill="#E3E7F1"/>
+    <g transform="translate(-14.4 -17.4) scale(1.08)">${[[180, 168, 97], [184, 150, 95], [177, 132, 96], [181, 114, 94]].map(cake).join("")}<ellipse cx="181" cy="113" rx="85" ry="13.5" fill="#E9AD64"/><path d="${yog}" fill="#A8641F" opacity=".35" transform="translate(0 3.5)"/><path d="${yog}" fill="#fff"/><path d="M165 147q-4.5 0-5.5-6M236 141.5q-4 0-4.5-5" fill="none" stroke="#DCE1EE" stroke-width="3" stroke-linecap="round"/>${slice(143, 105, -9) + slice(217, 105, 9) + slice(180, 92, 0, 1.1)}</g></svg>`;
+}
 
 function renderDiet() {
   const home = pantry(), all = MEALS.map((m) => cook(m, home)), show1 = home.filter((x) => !["taste", "oil", "hot", "water", "protein"].includes(x.f.diet));
   const sect = (k, t) => { // pancakes are Point's suggestion: they stay in view even if something is missing
     const a = all.filter((c) => c.m.m === k && (c.miss.length < 2 || c.m.id === "pancakes")).sort((x, y) => (y.m.id === "pancakes") - (x.m.id === "pancakes") || x.rank - y.rank), seen = new Set(), list = a.filter((c) => !seen.has(c.t) && seen.add(c.t)).slice(0, 6);
-    return list.length ? `<h2 class="h2">${t}</h2><div class="hs cards">${list.map((c) => `<button class="mcard" data-meal="${c.m.id}"><span class="mpic">${picture(c)}</span>${bd(c.s)}<span class="ml"><b>${esc(c.t)}</b>${heart(c)}</span></button>`).join("")}</div>` : "";
+    return list.length ? `<h2 class="h2">${t}</h2><div class="hs cards">${list.map((c) => `<button class="mcard" data-meal="${c.m.id}"><span class="mpic">${dish(c)}</span>${bd(c.s)}<span class="ml"><b>${esc(c.t)}</b>${heart(c)}</span></button>`).join("")}</div>` : "";
   };
   $("dietBody").innerHTML = (show1.length ? `<div class="hs home">${show1.slice(0, 14).map((x) => `<button class="hm${soon(x) ? " am" : ""}" data-food="${esc(x.f.id)}"><span class="ic">${Food.icon(x.f.id)}</span><b>${esc(x.w)}</b>${soon(x) ? `<small>${untilWhen(x.fresh)}</small>` : ""}</button>`).join("")}</div>` : "")
     + sect("b", "Breakfast") + sect("m", "Lunch and dinner") + sect("s", "Something sweet") + `<p class="note">Based on what you bought. Amounts follow the Swiss dietary recommendations (BLV and SGE). Illustrative scores.</p>`;
@@ -1117,7 +1127,7 @@ function sideOf(c, home) { // what else is good with it, and how much
 function renderMeal() {
   const m = mealOf(); if (!m) return show("diet", false, true); const home = pantry(), c = cook(m, home), n = st.eat || (st.eat = 2), w = sideOf(c, home);
   $("mealTt").textContent = c.t;
-  $("mealBody").innerHTML = `<div class="mhero">${picture(c)}</div><div class="mtop"><div><h1>${esc(c.t)}</h1><p>${m.min} minutes</p></div><div class="sring">${sring(c.s, 64)}</div></div>
+  $("mealBody").innerHTML = `<div class="mhero">${dish(c)}</div><div class="mtop"><div><h1>${esc(c.t)}</h1><p>${m.min} minutes</p></div><div class="sring">${sring(c.s, 64)}</div></div>
     <div class="step2"><span>For ${n} ${n === 1 ? "person" : "people"}</span><span class="stepper"><button data-eat="-1" aria-label="One less"${n < 2 ? " disabled" : ""}>−</button><button data-eat="1" aria-label="One more"${n > 7 ? " disabled" : ""}>+</button></span></div>
     <div class="group">${c.rows.map((r) => `<div class="it ing${r.at === "miss" ? " off" : ""}"><span class="ic">${Food.icon(r.f.id)}</span><span class="tx"><b>${esc(low(r.f.name))}</b>${r.at === "home" ? (r.soon ? `<span class="by amt">eat it first</span>` : "") : `<span class="by">${r.at === "list" ? "on your list" : "not at home"}</span>`}</span><span class="q">${amount(r.q * n, r.u)}</span>${r.at === "miss" ? `<button class="plus" data-get="${esc(r.f.name)}" aria-label="Put ${esc(r.f.name)} on your list">${plusI}</button>` : `<i class="have${r.at === "home" ? "" : " no"}">${check}</i>`}</div>`).join("")}</div>
     ${w ? `<h2 class="h2">With it</h2><div class="group side"><span class="gly">${w.d === "soft" ? glassSVG : rowSVG(w.x.f)}</span><div><b>${esc(w.t)}</b><p>${esc(w.p)}</p></div></div>` : ""}
@@ -1140,7 +1150,7 @@ function openFood(id) {
   $("fdBody").innerHTML = `<div class="shead"><h2>${esc(cap(x ? x.w : f.name))}</h2><button class="x" data-close aria-label="Close">${xI}</button></div>
     <div class="fdtop"><span class="ic">${Food.icon(f.id)}</span><div><b>${cap(f.portion || d.p)}</b><p>${cap(d.f)}</p></div></div>
     <div class="reason">${x && soon(x) ? `<i class="am">${check}Eat it ${untilWhen(x.fresh)}</i>` : ""}${left > 1 && left < 40 ? `<i>${check}About ${left} portions left</i>` : ""}${PER100[f.diet] ? `<i>${check}${PER100[f.diet]}</i>` : ""}<i>${check}${d.tip}</i></div>
-    ${with1.length ? `<div class="sec" style="margin:4px 2px 4px">Cook with it</div>${with1.map((c) => `<button class="opt" data-meal="${c.m.id}"><span class="mini">${picture(c)}</span><span class="tx"><b>${esc(c.t)}</b><small>${c.m.min} minutes</small></span>${chev}</button>`).join("")}` : ""}`;
+    ${with1.length ? `<div class="sec" style="margin:4px 2px 4px">Cook with it</div>${with1.map((c) => `<button class="opt" data-meal="${c.m.id}"><span class="mini">${dish(c)}</span><span class="tx"><b>${esc(c.t)}</b><small>${c.m.min} minutes</small></span>${chev}</button>`).join("")}` : ""}`;
   openSheet("food");
 }
 
@@ -1228,8 +1238,7 @@ function openStory() {
   if (document.fonts) Promise.all([500, 600, 700].map((w) => document.fonts.load(`${w} 60px "DM Sans"`))).then(paintSticker, paintSticker); else paintSticker();
 }
 function closeStory() { if (!$("story").classList.contains("on")) return; $("story").classList.remove("on", "posted"); tellBar(); }
-const tellBar = () => { try { parent !== window && parent.postMessage({ point: "bar", black: $("story").classList.contains("on"), dark: $("story").classList.contains("on") || (document.body.dataset.screen === "meal" && !!photoOf(mealOf()) && $("mealBody").scrollTop < 200) }, "*"); } catch (e) {} }; // the drawn iPhone turns its clock white
-$("mealBody").addEventListener("scroll", tellBar, { passive: true });
+const tellBar = () => { try { parent !== window && parent.postMessage({ point: "bar", black: $("story").classList.contains("on"), dark: $("story").classList.contains("on") }, "*"); } catch (e) {} }; // the drawn iPhone turns its clock white
 const KINDS = { flat: ["Straight", "M4 8.5h16M4 15.5h16"], arc: ["Curved", "M3.5 16c2.2-5.8 5-8.7 8.5-8.7s6.3 2.9 8.5 8.7"] };
 function kinds() { $("stKinds").innerHTML = Object.entries(KINDS).map(([k, [t, d]]) => `<button data-kind="${k}" aria-pressed="${k === sy.kind}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${t}</button>`).join(""); }
 $("stKinds").addEventListener("click", (e) => { const b = e.target.closest("[data-kind]"); if (!b || b.dataset.kind === sy.kind) return; sy.kind = b.dataset.kind; kinds(); pickInk(); const c = $("stSticker"); if (!reduced) c.animate([{ opacity: 0 }, { opacity: 1 }], 320); });
