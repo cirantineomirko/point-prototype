@@ -112,13 +112,10 @@
   .search input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--ink); }
   .search input::placeholder { color: var(--ink2); opacity: 1; } .search input::-webkit-search-cancel-button { display: none; }
   .search .clr { width: 20px; height: 20px; border-radius: 50%; background: #B4B4BB; color: #fff; display: grid; place-items: center; } .search .clr svg { width: 9px; height: 9px; stroke-width: 3.4; }
-  .lrow { position: relative; display: flex; align-items: center; gap: 13px; width: 100%; padding: 12px 14px 12px 12px; transition: background .2s; }
+  .lrow { position: relative; display: flex; align-items: center; gap: 13px; width: 100%; padding: 12px 14px 12px 16px; transition: background .2s; }
   .lrow:active, .it:active, .srow:active, .opt:active { background: rgba(60,60,67,.08); }
   .lrow + .lrow::before, .it + .it::before, .srow + .srow::before, .tk + .tk::before, .mrow + .mrow::before, .inl + .inl::before { content: ""; position: absolute; top: 0; right: 0; left: var(--in, 16px); height: .5px; background: rgba(60,60,67,.28); }
-  .lrow { --in: 85px; }
-  .art { width: 60px; height: 60px; border-radius: 16px; flex: none; overflow: hidden; display: grid; grid-template: 1fr 1fr / 1fr 1fr; gap: 1px; padding: 5px; background: linear-gradient(150deg, #F4F6FD, #E9EDFA); }
-  .art svg { width: 100%; height: 100%; display: block; } .art.n1, .art.pic { grid-template: 1fr / 1fr; padding: 8px; } .art.n2 { grid-template: 1fr / 1fr 1fr; align-items: center; }
-  .art.pic { padding: 0; }
+  .lrow .art { width: 60px; height: 60px; margin-left: -4px; border-radius: 16px; flex: none; overflow: hidden; } .art svg { width: 100%; height: 100%; display: block; }
   .lrow .tx { flex: 1; min-width: 0; }
   .lrow b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lrow small { display: block; font-size: 14px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
@@ -593,16 +590,12 @@ $("famBtn").onclick = openFamily;
 
 // ===================== 1 · Lists =====================
 const autoTitle = () => today.toLocaleDateString("en-GB", { weekday: "long" }) + "’s list", titleOf = (l) => l.t || autoTitle();
-function artOf(l) { // the cover of a list: what is on it
-  if (l.recipe) return `<span class="art pic">${pancakes(1)}</span>`;
-  const ids = [...new Set(words(l).map((w) => Food.get(w).id))].slice(0, 4), n = ids.length; return `<span class="art n${n < 3 ? n : 4}">${ids.map((i) => Food.icon(i)).join("")}</span>`;
-}
 const find = $("find");
 function renderLists() {
   st.cur = null; updateMe();
   st.lists = st.lists.filter((l) => words(l).length || l.recipe); // an empty note leaves no trace
   const q = norm(find.value), hit = (l) => !q || norm(titleOf(l)).includes(q) || words(l).some((w) => norm(w).includes(q)); $("findClr").hidden = !find.value;
-  const row = (l) => `<button class="lrow" data-list="${l.id}">${artOf(l)}<span class="tx"><b>${esc(titleOf(l))}</b><small>${st.trip === l.id && !l.shopped ? `<span class="link">In the shop now</span>` : l.recipe ? `${words(l).length} ingredients` : esc(words(l).join(", "))}</small>${fam(l) ? `<span class="fam">${avs(fam(l))}${allFam(l) ? "Family" : ""}</span>` : ""}</span>${bd(basket(l))}${chev}</button>`;
+  const row = (l) => `<button class="lrow" data-list="${l.id}">${l.recipe ? `<span class="art">${pancakes(1)}</span>` : ""}<span class="tx"><b>${esc(titleOf(l))}</b><small>${st.trip === l.id && !l.shopped ? `<span class="link">In the shop now</span>` : l.recipe ? `${words(l).length} ingredients` : esc(words(l).join(", "))}</small>${fam(l) ? `<span class="fam">${avs(fam(l))}${allFam(l) ? "Family" : ""}</span>` : ""}</span>${bd(basket(l))}${chev}</button>`;
   const now = st.lists.filter((l) => open2(l) && hit(l)), recs = st.lists.filter((l) => l.recipe && hit(l)), prev = st.lists.filter((l) => l.shopped && !l.recipe && hit(l)), group = (t, a) => (a.length ? `<div class="sec">${t}</div><div class="group">${a.map(row).join("")}</div>` : "");
   // the search also answers for any product: its score, and a plus
   const to = st.lists.find((l) => open2(l)), found = q.length > 1 ? Food.suggest(find.value, [], 3) : [];
