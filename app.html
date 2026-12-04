@@ -213,7 +213,7 @@
   .pdi { padding: 4px 14px 14px 16px; } .pd .pitem { gap: 14px; margin: 0 0 12px; } .pd .pitem .pk { width: 92px; height: 115px; } .pd .pitem h3 { font-size: 20px; } .two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; } .two .btn { min-height: 44px; font-size: 16px; padding: 0 8px; }
   .bask { margin-top: 22px; } .bask summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--ink2); min-height: 40px; margin: 0 4px; } .bask summary::-webkit-details-marker { display: none; } .bask summary svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 3; transition: transform .2s; } .bask[open] summary svg { transform: rotate(90deg); } .bask .tkh, .bask .w { min-height: 50px; } .bask .tk b { font-size: 17px; font-weight: 500; }
   .allin { text-align: center; padding: 26px 10px 4px; animation: itin .5s var(--spring); } .allin p { color: var(--ink2); margin: 4px 0 22px; }
-  .scanb { display: inline-flex; align-items: center; gap: 7px; padding: 0 17px 0 13px; color: var(--blue); font-size: 17px; font-weight: 600; } .scanb svg { width: 24px; height: 24px; stroke-width: 1.9; }
+  .scanb { color: var(--blue); } .scanb svg { width: 26px; height: 26px; stroke-width: 1.9; }
   .miss .tkh { padding-left: 16px; } .miss b { color: var(--ink2); }
 
   /* scan */
@@ -339,7 +339,7 @@
 <!-- 4 · In the shop -->
 <section class="screen" id="shop">
   <button class="fplan" id="fplan" aria-label="Map of the shop. Tap to see more of it"><svg id="plan" viewBox="0 0 360 250" preserveAspectRatio="xMidYMid slice"><g id="pBase"></g><g id="pDyn"></g><g id="pYou"></g></svg></button>
-  <header class="bar"><button class="gb" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="gb scanb" id="scanBtn" aria-label="Scan a barcode"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>Scan</button></header>
+  <header class="bar"><button class="gb" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="gb scanb" id="scanBtn" aria-label="Scan a barcode"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></button></header>
   <div class="panel"><div class="grab"></div><div class="route" id="route"></div></div>
 </section>
 
