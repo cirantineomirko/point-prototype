@@ -71,18 +71,16 @@
   .capsule { display: inline-flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-radius: 19px; font-size: 15px; font-weight: 600; }
 
   /* the one thing to do next glows in Point's colours */
-  .go, .plusb { position: relative; isolation: isolate; color: #fff; background: var(--glow); background-size: 300% 100%; animation: flow 7s linear infinite; transition: transform .25s var(--pop); }
-  .go::before, .plusb::before { content: ""; position: absolute; inset: -3px; z-index: -1; border-radius: inherit; background: inherit; background-size: 300% 100%; filter: blur(15px); opacity: .75; animation: flow 7s linear infinite, breathe 2.6s ease-in-out infinite; }
-  .go::after, .plusb::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; background-size: 300% 100%; z-index: -1; animation: flow 7s linear infinite; box-shadow: inset 0 1px 1px rgba(255,255,255,.55), inset 0 -1px 1px rgba(255,255,255,.18), inset 0 0 0 .5px rgba(255,255,255,.25); }
+  .go { position: relative; isolation: isolate; color: #fff; background: var(--glow); background-size: 300% 100%; animation: flow 7s linear infinite; transition: transform .25s var(--pop); }
+  .go::before { content: ""; position: absolute; inset: -3px; z-index: -1; border-radius: inherit; background: inherit; background-size: 300% 100%; filter: blur(15px); opacity: .75; animation: flow 7s linear infinite, breathe 2.6s ease-in-out infinite; }
+  .go::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: inherit; background-size: 300% 100%; z-index: -1; animation: flow 7s linear infinite; box-shadow: inset 0 1px 1px rgba(255,255,255,.55), inset 0 -1px 1px rgba(255,255,255,.18), inset 0 0 0 .5px rgba(255,255,255,.25); }
   @keyframes flow { to { background-position: -300% 0; } }
   @keyframes breathe { 50% { opacity: .42; transform: scale(.96); } }
   .go { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 56px; padding: 0 28px; border-radius: 28px; font-size: 18px; font-weight: 600; white-space: nowrap; }
   .go small { font-size: 14px; font-weight: 500; opacity: .85; }
   .go svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-  .go:active, .plusb:active { transform: scale(.95); }
+  .go:active { transform: scale(.95); }
   .go.wide { display: flex; width: 100%; height: 52px; border-radius: 26px; font-size: 17px; }
-  .plusb { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex: none; }
-  .plusb svg { width: 21px; height: 21px; stroke: #fff; stroke-width: 2.7; stroke-linecap: round; fill: none; }
   .dock { position: absolute; left: 0; right: 0; bottom: 0; z-index: 7; padding: 34px var(--pad) calc(var(--bot) + 14px); display: flex; justify-content: center; pointer-events: none; transition: opacity .2s, transform .35s var(--spring); }
   .dock > * { pointer-events: auto; }
   .dock.fade::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(rgba(242,242,247,0), rgba(242,242,247,.92) 62%); }
@@ -103,8 +101,8 @@
   .link { color: var(--blue); }
 
   /* 1 · lists */
-  #lists .bar .wm { position: absolute; left: 50%; transform: translateX(-50%); font-size: 23px; pointer-events: none; }
-  .meb { display: inline-flex; align-items: center; gap: 5px; height: 42px; padding: 0 4px 0 12px; border-radius: 21px; font: 700 15px/1 var(--num); }
+  #lists .bar .wm { font-size: 25px; pointer-events: none; }
+  .meb { display: inline-flex; align-items: center; gap: 5px; height: 42px; padding: 0 14px 0 4px; border-radius: 21px; font: 700 15px/1 var(--num); }
   .meb .av { width: 34px; height: 34px; font-size: 15px; border: 0; }
   .g-fl { width: 17px; height: 17px; fill: #FF7A1A; flex: none; }
   .search { display: flex; align-items: center; gap: 8px; height: 44px; border-radius: 22px; background: var(--fill); padding: 0 14px; color: var(--ink2); margin: 0 0 22px; }
@@ -253,6 +251,8 @@
   .glass::after { content: ""; position: absolute; inset: -.5px; z-index: 1; border-radius: inherit; box-shadow: inset 0 0 0 .75px rgba(30,34,70,.13); }
   .gi { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 7px; height: 100%; font-size: 18px; font-weight: 600; }
   .gi svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .rnd { width: 60px; padding: 0; } .rnd .gi { width: 100%; justify-content: center; } .rnd .gi svg { width: 30px; height: 30px; fill: currentColor; stroke: none; }
+  #lists .dock { display: grid; grid-template-columns: 1fr auto 1fr; } #dietBtn { grid-column: 2; } #compose { justify-self: end; }
 
   /* a recipe, as a list */
   .rhead { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 16px 10px 10px; border-radius: 26px; background: var(--card); margin-bottom: 10px; } .rhead .rpic { width: 78px; height: 78px; border-radius: 18px; overflow: hidden; flex: none; } .rpic svg { display: block; width: 100%; height: 100%; } .rhead .tx { flex: 1; min-width: 0; } .rhead em { display: block; font-style: normal; font-size: 13px; font-weight: 600; color: var(--violet); } .rhead b { display: block; font-size: 19px; font-weight: 700; letter-spacing: -.015em; } .rhead small { display: block; font-size: 14px; color: var(--ink2); }
@@ -305,13 +305,13 @@
 <body data-screen="lists">
 <!-- 1 · Lists -->
 <section class="screen on" id="lists">
-  <header class="bar"><button class="plusb" id="compose" aria-label="New list"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><span class="wm" aria-hidden="true">P<i></i>int</span><button class="gb meb" id="meBtn" aria-label="Your profile: streak, friends and what matters to you"><svg class="g-fl" viewBox="0 0 24 24" style="fill:#FF7A1A;stroke:none;width:17px;height:17px"><path d="M12 2c.9 3.1 5.6 5.4 5.6 10.6A5.6 5.6 0 0 1 6.4 12.6c0-2.6 1.4-4.4 3-5.7.1 2 1 3.4 2.4 4-.4-3.3-.2-6 .2-8.9z"/></svg><span id="meStreak">5</span><i class="av" style="background:#1F6BFF">E</i></button></header>
+  <header class="bar"><button class="gb meb" id="meBtn" aria-label="Your profile: streak, friends and what matters to you"><i class="av" style="background:#1F6BFF">E</i><svg class="g-fl" viewBox="0 0 24 24" style="fill:#FF7A1A;stroke:none;width:17px;height:17px"><path d="M12 2c.9 3.1 5.6 5.4 5.6 10.6A5.6 5.6 0 0 1 6.4 12.6c0-2.6 1.4-4.4 3-5.7.1 2 1 3.4 2.4 4-.4-3.3-.2-6 .2-8.9z"/></svg><span id="meStreak">5</span></button><span class="wm" aria-hidden="true">P<i></i>int</span></header>
   <div class="scroll docked">
     <h1>Lists</h1>
     <label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="find" type="search" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search lists and products"><button class="clr" id="findClr" hidden aria-label="Clear"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></label>
     <div id="listGroups"></div>
   </div>
-  <div class="dock"><button class="glass" id="dietBtn" aria-label="Diet: what do you want to eat today?"><span class="gl"></span><span class="gi"><svg viewBox="0 0 24 24"><path d="M5 3v5.4a2.6 2.6 0 0 0 5.2 0V3M7.6 3v18"/><path d="M15.4 21V3.2c3 1.5 4.2 5 4 10.2h-4z" fill="currentColor"/></svg>Diet</span></button></div>
+  <div class="dock"><button class="glass" id="dietBtn" aria-label="Diet: what do you want to eat today?"><span class="gl"></span><span class="gi"><svg viewBox="0 0 24 24"><path d="M5 3v5.4a2.6 2.6 0 0 0 5.2 0V3M7.6 3v18"/><path d="M15.4 21V3.2c3 1.5 4.2 5 4 10.2h-4z" fill="currentColor"/></svg>Diet</span></button><button class="glass rnd" id="compose" aria-label="New list"><span class="gl"></span><span class="gi"><svg viewBox="0 0 24 24"><path d="M16.45 4.2H6.5a4.3 4.3 0 0 0-4.3 4.3v9a4.3 4.3 0 0 0 4.3 4.3h9a4.3 4.3 0 0 0 4.3-4.3V7.55L18.15 9.2v8.3a2.65 2.65 0 0 1-2.65 2.65h-9a2.65 2.65 0 0 1-2.65-2.65v-9A2.65 2.65 0 0 1 6.5 5.85h8.3z"/><path transform="translate(8.6 15.4) rotate(-45)" d="M.3-.35 2.4-1h12.8v2H2.4L.3.35Q-.2 0 .3-.35zM16.2-1h1.2a1 1 0 0 1 0 2h-1.2z"/></svg></span></button></div>
 </section>
 
 <!-- 2 · One list, at home -->
@@ -1149,28 +1149,34 @@ function openFood(id) {
   openSheet("food");
 }
 
-// ===================== The Diet button: liquid glass =====================
-// Light bends at the edge of the button, so what lies behind it is drawn again inside the glass, through a lens.
-const lens = { el: document.querySelector("#dietBtn .gl"), w: 0, h: 0 };
-function lensMap(w, h, R, rim) { // where each point of the glass looks: straight through in the middle, towards the middle near the edge
+// ===================== Liquid glass: the Diet button and the round one beside it =====================
+// Light bends at the edge of a button, so what lies behind it is drawn again inside the glass, through a lens. The small circle bends it less, or nothing would be left to see.
+const lenses = $$("#lists .glass").map((b) => ({ b, g: b.querySelector(".gl"), w: 0 }));
+function lensMap(w, h, R, rim, bend) { // where each point of the glass looks: straight through in the middle, towards the middle near the edge
   const cv = document.createElement("canvas"); cv.width = w; cv.height = h; const x = cv.getContext("2d"), im = x.createImageData(w, h);
   for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
     const px = i + 0.5 - w / 2, py = j + 0.5 - h / 2, qx = Math.abs(px) - w / 2 + R, qy = Math.abs(py) - h / 2 + R, l = Math.hypot(Math.max(qx, 0), Math.max(qy, 0)), depth = R - l - Math.min(Math.max(qx, qy), 0);
-    const [nx, ny] = qx > 0 && qy > 0 ? [qx / l, qy / l] : qx > qy ? [1, 0] : [0, 1], t = Math.min(1, Math.max(0, 1 - depth / rim)), f = 1 - Math.sqrt(1 - t * t), k = 4 * (j * w + i);
+    const [nx, ny] = qx > 0 && qy > 0 ? [qx / l, qy / l] : qx > qy ? [1, 0] : [0, 1], t = Math.min(1, Math.max(0, 1 - depth / rim)), f = bend * (1 - Math.sqrt(1 - t * t)), k = 4 * (j * w + i);
     im.data[k] = 127.5 - Math.sign(px) * nx * f * 127; im.data[k + 1] = 127.5 - Math.sign(py) * ny * f * 127; im.data[k + 2] = 128; im.data[k + 3] = 255;
   }
   x.putImageData(im, 0, 0); return cv.toDataURL();
 }
 function glass() {
-  const b = $("dietBtn"), g = lens.el, w = Math.round(b.offsetWidth), h = Math.round(b.offsetHeight), sc = document.querySelector("#lists .scroll"); if (!w) return;
-  if (w !== lens.w || h !== lens.h) { // Safari cannot load the map into a filter, so the map travels along below the glass and the filter lifts it up
-    lens.w = w; lens.h = h; let s = $("lensDefs"); if (!s) { document.body.insertAdjacentHTML("beforeend", `<svg id="lensDefs" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>`); s = $("lensDefs"); }
-    s.innerHTML = `<filter id="lens" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feOffset in="SourceGraphic" dx="0" dy="${-h - 20}" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="s"/><feDisplacementMap in="s" in2="m" scale="60" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".6"/></filter>`;
-    g.innerHTML = `<span class="gf" style="height:${2 * h + 20}px"><span class="gw" style="height:${h + 10}px"></span><img src="${lensMap(w, h, h / 2, h * 0.47)}" alt="" style="top:${h + 20}px;width:${w}px;height:${h}px"></span>`;
+  const sc = document.querySelector("#lists .scroll");
+  for (const o of lenses) {
+    const w = Math.round(o.b.offsetWidth), h = Math.round(o.b.offsetHeight); if (!w) return;
+    if (w !== o.w) { // Safari cannot load the map into a filter, so the map travels along below the glass and the filter lifts it up
+      o.w = w; if (!$("lens")) document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="lens" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feOffset in="SourceGraphic" dx="0" dy="${-h - 20}" result="m"/><feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="s"/><feDisplacementMap in="s" in2="m" scale="60" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation=".6"/></filter></svg>`);
+      o.g.innerHTML = `<span class="gf" style="height:${2 * h + 20}px"><span class="gw" style="height:${h + 10}px"></span><img src="${lensMap(w, h, h / 2, ...(w > h ? [h * 0.47, 1] : [h * 0.24, 0.5]))}" alt="" style="top:${h + 20}px;width:${w}px;height:${h}px"></span>`;
+    }
+    const c = sc.cloneNode(true); $$("[id]", c).forEach((n) => n.removeAttribute("id")); $$("input,button,label", c).forEach((n) => (n.tabIndex = -1)); c.className = "glc"; c.setAttribute("aria-hidden", "true"); o.g.querySelector(".gw").replaceChildren(c);
   }
-  const c = sc.cloneNode(true); $$("[id]", c).forEach((n) => n.removeAttribute("id")); $$("input,button,label", c).forEach((n) => (n.tabIndex = -1)); c.className = "glc"; c.setAttribute("aria-hidden", "true"); g.querySelector(".gw").replaceChildren(c); slideGlass();
+  slideGlass();
 }
-function slideGlass() { const c = lens.el.querySelector(".glc"), sc = document.querySelector("#lists .scroll"); if (!c) return; const b = $("dietBtn").getBoundingClientRect(), s = sc.getBoundingClientRect(); c.style.width = sc.clientWidth + "px"; c.style.transform = `translate3d(${s.left - b.left}px,${s.top - b.top - sc.scrollTop}px,0)`; }
+function slideGlass() {
+  const sc = document.querySelector("#lists .scroll"), s = sc.getBoundingClientRect(), at = lenses.map((o) => o.b.getBoundingClientRect());
+  lenses.forEach((o, i) => { const c = o.g.querySelector(".glc"); if (c) { c.style.width = sc.clientWidth + "px"; c.style.transform = `translate3d(${s.left - at[i].left}px,${s.top - at[i].top - sc.scrollTop}px,0)`; } });
+}
 document.querySelector("#lists .scroll").addEventListener("scroll", slideGlass, { passive: true }); addEventListener("resize", () => setTimeout(glass, 60));
 
 // ===================== Your plate, as a story =====================
