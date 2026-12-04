@@ -209,10 +209,17 @@
   .leaflet-tooltip.tag { background: rgba(255,255,255,.94); border: 0; border-radius: 13px; box-shadow: 0 3px 14px rgba(20,24,50,.18); color: var(--ink); font: 600 13px/1.22 var(--ui); padding: 6px 10px; letter-spacing: -.01em; } .leaflet-tooltip.tag::before { display: none; } .leaflet-tooltip.tag small { display: block; font-size: 12px; font-weight: 500; color: var(--ink2); } .leaflet-tooltip.tag small.all { color: var(--blue); font-weight: 600; } .leaflet-tooltip.tag.cur { background: var(--ink); color: #fff; } .leaflet-tooltip.tag.cur small { color: rgba(255,255,255,.72); } .leaflet-tooltip.tag.cur small.all { color: #9CC0FF; }
   .srow { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px 16px; transition: background .2s; } .srow .tx { flex: 1; min-width: 0; } .srow b { display: block; font-weight: 600; } .srow small { display: block; font-size: 14px; color: var(--ink2); } .srow .ct { text-align: right; font-size: 15px; font-weight: 600; white-space: nowrap; } .srow .ct.all { color: var(--blue); } .srow .ct small { font-weight: 400; } .srow .ok { width: 18px; height: 18px; stroke: var(--blue); stroke-width: 2.8; fill: none; stroke-linecap: round; stroke-linejoin: round; visibility: hidden; flex: none; } .srow.cur .ok { visibility: visible; }
 
-  /* 4 · in the shop: the map on top, the list as a card over it */
-  #shop { background: #E8EAF0; } .fplan { position: absolute; top: 0; left: 0; right: 0; height: calc(var(--top) + 226px); display: block; width: 100%; } .fplan svg { width: 100%; height: 100%; display: block; } .fplan::after { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--top) + 64px); background: linear-gradient(rgba(246,247,251,.96) 18%, rgba(246,247,251,.7) 52%, rgba(246,247,251,0)); } .fplan text { font-family: var(--ui); font-weight: 600; }
-  .panel { position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--top) + 204px); border-radius: 30px 30px 0 0; background: var(--bg); box-shadow: 0 -6px 26px rgba(20,24,50,.12); overflow: hidden; transition: top .5s var(--spring); } #shop.whole .panel { top: calc(var(--top) + 340px); } #shop.whole .fplan { height: calc(var(--top) + 362px); }
-  .panel > .grab { position: absolute; top: 7px; left: 50%; margin: 0 0 0 -18px; z-index: 2; } .panel::before { content: ""; position: absolute; inset: 0 0 auto; height: 21px; z-index: 1; pointer-events: none; background: linear-gradient(var(--bg) 56%, rgba(242,242,247,0)); }
+  /* 4 · in the shop: the map fills the screen, the list is a card over it that can be pulled up and down */
+  #shop { background: #E8EAF0; } .fplan { position: absolute; inset: 0; touch-action: none; cursor: grab; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; } .fplan:active { cursor: grabbing; } #plan { width: 100%; height: 100%; display: block; }
+  .mk { transform: scale(var(--m)); } .wd1 { transform: scale(var(--t)); } /* pins and words keep their size while the shop grows */
+  .fplan::after { content: ""; position: absolute; inset: 0 0 auto; height: calc(var(--top) + 64px); pointer-events: none; transition: opacity .35s; background: linear-gradient(rgba(246,247,251,.96) 18%, rgba(246,247,251,.7) 52%, rgba(246,247,251,0)); } .fplan text { font-family: var(--ui); font-weight: 600; }
+  .panel { position: absolute; left: 0; right: 0; bottom: 0; top: calc(var(--top) + 204px); border-radius: 30px 30px 0 0; background: var(--bg); box-shadow: 0 -6px 26px rgba(20,24,50,.12); overflow: hidden; }
+  .fplan.far::after { opacity: 0; } #pNear { opacity: 0; visibility: hidden; transition: opacity .3s, visibility 0s .3s; } .zin #pNear { opacity: 1; visibility: visible; transition: opacity .3s; } /* closer up, what stands on the shelves */
+  .rk { opacity: .42; } .rk.mine { opacity: 1; } .mid { display: none; } .hot .mid { display: inline; } .tag1 { transition: opacity .3s; } .zin .tag1 { opacity: 0; } .pdi { transition: opacity .25s; } .slim .pdi { opacity: 0; }
+  .grip { position: absolute; z-index: 2; left: 0; width: 100%; height: 42px; margin-top: -14px; touch-action: none; cursor: ns-resize; } .grip .grab { display: block; margin: 0 auto; }
+  .zooms { position: absolute; right: var(--pad); width: 44px; height: 84px; margin-top: -94px; } .zooms::after { display: none; } .zooms button { width: 44px; height: 42px; display: grid; place-items: center; transition: opacity .2s; } .zooms button:disabled { opacity: .28; } .zooms svg { width: 20px; height: 20px; }
+  .herb { position: absolute; left: var(--pad); margin-top: -54px; } .herb svg { width: 21px; height: 21px; fill: var(--blue); stroke: var(--blue); } .herb[hidden] { display: grid !important; visibility: hidden; opacity: 0; transform: scale(.6); } .herb { transition: transform .3s var(--pop), opacity .2s, visibility .2s; }
+  .panel::before { content: ""; position: absolute; inset: 0 0 auto; height: 21px; z-index: 1; pointer-events: none; background: linear-gradient(var(--bg) 56%, rgba(242,242,247,0)); }
   .route { position: absolute; inset: 0; overflow: hidden auto; padding: 18px var(--pad) calc(var(--bot) + 28px); scrollbar-width: none; overscroll-behavior: contain; } .route::-webkit-scrollbar { display: none; }
   .gt { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin: 16px 4px 8px; color: var(--ink2); } .gt i { width: 22px; height: 22px; border-radius: 50%; background: #A6A6AE; color: #fff; display: grid; place-items: center; font: 700 13px/1 var(--num); font-style: normal; letter-spacing: 0; } .gt.now { color: var(--ink); } .gt.now i { background: var(--blue); } .gt:first-child { margin-top: 4px; }
   .tk { position: relative; background: var(--card); --in: 58px; transition: opacity .25s; } .tkh { display: flex; align-items: center; min-height: 62px; padding-right: 14px; }
@@ -350,9 +357,12 @@
 
 <!-- 4 · In the shop -->
 <section class="screen" id="shop">
-  <button class="fplan" id="fplan" aria-label="Map of the shop. Tap to see more of it"><svg id="plan" viewBox="0 0 360 250" preserveAspectRatio="xMidYMid slice"><g id="pBase"></g><g id="pDyn"></g><g id="pYou"></g></svg></button>
+  <div class="fplan" id="fplan" role="img" aria-label="Map of the shop"><svg id="plan" viewBox="0 0 360 250"><g id="pBase"></g><g id="pHot"></g><g id="pNear"></g><g id="pTop"><g id="pText"></g><g id="pDyn"></g><g id="pYou"></g></g></svg></div>
   <header class="bar"><button class="gb" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="gb scanb" id="scanBtn" aria-label="Scan a barcode"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></button></header>
-  <div class="panel"><div class="grab"></div><div class="route" id="route"></div></div>
+  <button class="gb herb" id="hereBtn" aria-label="Back to where you are" hidden><svg viewBox="0 0 24 24"><path d="M20.500 3.500L3.500 10.700l7.300 2.500 2.500 7.300z"/></svg></button>
+  <div class="gb zooms" id="zooms"><button data-z="1" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 4.500v15M4.500 12h15"/></svg></button><button data-z="-1" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M4.500 12h15"/></svg></button></div>
+  <div class="panel" id="panel"><div class="route" id="route"></div></div>
+  <button class="grip" id="grip" aria-label="Make the list longer or shorter"><i class="grab"></i></button>
 </section>
 
 <!-- 5 · Well shopped -->
@@ -910,9 +920,15 @@ const FIX = {
   dr: { r: [111, 64, 14, 124], x: 98, t: [118, 126, -90] }, hh: { r: [57, 64, 28, 124], x: 98, t: [71, 126, -90] }, fz: { r: [12, 64, 18, 124], x: 44, t: [21, 126, -90] },
   da: { r: [34, 12, 112, 18], y: BACK, t: [90, 21, 0] }, mf: { r: [150, 12, 92, 18], y: BACK, t: [196, 21, 0] }, br: { r: [246, 12, 98, 18], y: BACK, t: [295, 21, 0] }, se: { r: [214, 218, 60, 18], y: FRONT, t: [244, 227, 0] },
 };
+const roughly = (f) => { const F = FIX[f.sect], u = Food.rng("spot" + f.id)(); return F.x ? F.r[1] + 12 + u * (F.r[3] - 24) : F.r[0] + 12 + u * (F.r[2] - 24); }, RACK = {};
+function rack(k) { // what stands where on a shelf: the foods people buy most, each one close to its own place
+  if (RACK[k]) return RACK[k]; const F = FIX[k], [x, y, w, h] = F.r, v = !!F.x, L = v ? h : w, D = v ? w : h, cols = Math.max(1, Math.floor(D / 20)), s = Math.min(15, D / cols - 3), n = Math.floor((L - 6) / (s + 3)), at = [];
+  for (let i = 0; i < n; i++) for (let c = 0; c < cols; c++) { const a = ((i + 0.5) * L) / n, b = ((c + 0.5) * D) / cols; at.push({ x: v ? x + b : x + a, y: v ? y + a : y + b, s, a: v ? y + a : x + a, c: cols > 1 ? Math.abs(c - (F.x < x ? 0 : cols - 1)) : 0, off: Math.abs(a - L / 2) }); }
+  for (const f of Food.ORDERED) { if (f.sect !== k) continue; const r = roughly(f), free = at.filter((q) => !q.f); if (!free.length) break; free.reduce((m, q) => (Math.abs(q.a - r) + q.c * 9 < Math.abs(m.a - r) + m.c * 9 ? q : m)).f = f; }
+  return (RACK[k] = at.filter((q) => q.f));
+}
 function spot(f) { // every food has its own place along the shelf
-  const F = FIX[f.sect], u = Food.rng("spot" + f.id)();
-  return F.x ? { x: F.x, y: Math.round(F.r[1] + 12 + u * (F.r[3] - 24)) } : { x: Math.round(F.r[0] + 12 + u * (F.r[2] - 24)), y: F.y };
+  const F = FIX[f.sect], q = rack(f.sect).find((q) => q.f === f), a = Math.round(q ? q.a : roughly(f)); return F.x ? { x: F.x, y: a } : { x: a, y: F.y };
 }
 function walk(a, b) { // along the lanes, never through a shelf
   const row = (p) => p.y === BACK || p.y === FRONT;
@@ -952,44 +968,92 @@ let sel = null; // the product you are looking for now: it is open in the list, 
 function startShopping() {
   const l = curList(); if (!l) return;
   if (st.trip !== l.id || l.shopped) { st.trip = l.id; st.ticked = new Set(); st.you = { ...DOOR }; st.sect = null; }
-  l.shopped = l.recipe ? l.shopped : false; cam = null; sel = null; addIn.blur(); show("shop"); awake(true);
+  l.shopped = l.recipe ? l.shopped : false; sel = null; addIn.blur(); show("shop"); awake(true);
 }
 // ---- the map ----
-const planText = ([x, y, a], t, f) => `<text x="${x}" y="${y}" font-size="8.6" text-anchor="middle" dominant-baseline="central" fill="${f}"${a ? ` transform="rotate(${a} ${x} ${y})"` : ""}>${esc(t)}</text>`;
+const planText = ([x, y, a], t) => `<g transform="translate(${x} ${y})${a ? ` rotate(${a})` : ""}"><text class="wd1" font-size="8.6" text-anchor="middle" dominant-baseline="central" fill="#9DA1B1">${esc(t)}</text></g>`;
 function drawBase() {
   const box = (r, f, s = "") => `<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="5" fill="${f}" ${s}/>`;
-  $("pBase").innerHTML = `<rect x="-400" y="-400" width="1160" height="1060" fill="#E8EAF0"/><rect x="4" y="4" width="352" height="240" rx="16" fill="#D9DCE5"/><rect x="4" y="3" width="352" height="239" rx="16" fill="#FDFDFE"/>` +
-    Object.entries(FIX).map(([k, F]) => box([F.r[0], F.r[1] + 2, F.r[2], F.r[3]], "#D5D8E2") + box(F.r, "#ECEEF4") + planText(F.t, Food.SECTIONS[k], "#9DA1B1")).join("") +
-    [0, 1, 2, 3, 4].map((i) => box([62 + i * 24, 222, 14, 14], "#D5D8E2") + box([62 + i * 24, 220, 14, 14], "#ECEEF4")).join("") + planText([36, 227, 0], "Tills", "#9DA1B1") + `<rect x="298" y="239" width="40" height="8" fill="#FDFDFE"/>` + planText([318, 231, 0], "Entrance", "#9DA1B1");
+  $("pBase").innerHTML = `<rect x="4" y="4" width="352" height="240" rx="16" fill="#D9DCE5"/><rect x="4" y="3" width="352" height="239" rx="16" fill="#FDFDFE"/>` +
+    Object.values(FIX).map((F) => box([F.r[0], F.r[1] + 2, F.r[2], F.r[3]], "#D5D8E2") + box(F.r, "#ECEEF4")).join("") +
+    [0, 1, 2, 3, 4].map((i) => box([62 + i * 24, 222, 14, 14], "#D5D8E2") + box([62 + i * 24, 220, 14, 14], "#ECEEF4")).join("") + `<rect x="298" y="239" width="40" height="5.4" fill="#FDFDFE"/>`;
+  $("pText").innerHTML = Object.entries(FIX).map(([k, F]) => `<g data-k="${k}">${planText(F.t, Food.SECTIONS[k])}</g>`).join("") + planText([36, 227, 0], "Tills") + planText([318, 231, 0], "Entrance");
+}
+function drawNear(items, hot) { // closer up, the shelves fill: yours in colour, the rest pale. In the middle of a shelf stands its name
+  const box = $("pNear"); if (!box.innerHTML) box.innerHTML = "<g></g>".repeat(Object.keys(FIX).length);
+  Object.keys(FIX).forEach((k, n) => {
+    const g = box.children[n], mine = items.filter((x) => x.f.sect === k), key = k + mine.map((x) => [x.i, x.f.id, x.at.x, x.at.y]).join(); g.classList.toggle("hot", k === hot); if (g.key === key) return; g.key = key;
+    const at = rack(k).map((q) => ({ ...q })), half = Food.SECTIONS[k].length * 1.55 + 4, c = FIX[k].x ? "y" : "x"; if (!at.length) return;
+    mine.forEach((x) => { const f = x.f, w = (q) => Math.abs(q.a - x.at[c]) + q.c * 30 + (q.me ? 99 : 0), to = at.reduce((m, q) => (w(q) < w(m) ? q : m)), had = at.find((q) => q.f === f && !q.me); if (had) had.f = to.f; to.f = f; to.me = x; });
+    g.innerHTML = at.map((q) => Food.icon(q.f.id).replace("<svg ", `<svg ${q.me ? `data-i="${q.me.i}" ` : ""}class="rk${q.me ? " mine" : ""}${q.off < half + q.s / 2 && Math.abs(c === "y" ? q.x - FIX[k].t[0] : q.y - FIX[k].t[1]) < 10 ? " mid" : ""}" x="${(q.x - q.s / 2).toFixed(1)}" y="${(q.y - q.s / 2).toFixed(1)}" width="${q.s}" height="${q.s}" `)).join("");
+  });
 }
 const dAt = (p) => "M" + p.map((q) => q.x + " " + q.y).join(" L");
-let cam = null, whole = false, camRaf = 0, youRaf = 0;
-function aim(pts, quick) { // the map follows you: it shows where you are and the next stop, clear of the buttons and the list
-  const svg = $("plan"), b = $("fplan").getBoundingClientRect(), W = b.width || 393, H = b.height || 280, top = $("scanBtn").getBoundingClientRect().bottom - b.top + 4 || 60, s0 = Math.min(0.5, top / H), s1 = 1 - 34 / H, pad = whole ? 2 : 26;
-  const x0 = Math.min(...pts.map((p) => p.x)) - pad, x1 = Math.max(...pts.map((p) => p.x)) + pad, y0 = Math.min(...pts.map((p) => p.y)) - pad, y1 = Math.max(...pts.map((p) => p.y)) + pad * 0.8;
-  const k = Math.min(1.6, (W - 20) / (x1 - x0), (H * (s1 - s0)) / (y1 - y0)), w = W / k, h = H / k, cx = whole ? 180 : Math.max(Math.min(180, w / 2 - 8), Math.min(Math.max(180, 368 - w / 2), (x0 + x1) / 2));
-  const to = [cx - w / 2, (y0 + y1) / 2 - (h * (s0 + s1)) / 2, w, h], from = cam || to; cancelAnimationFrame(camRaf);
-  const set = (v) => { cam = v; svg.setAttribute("viewBox", v.map((n) => n.toFixed(2)).join(" ")); };
-  if (quick || !cam || reduced) return set(to);
-  const t0 = performance.now(), D = 850; (function f(t) { const u = Math.min(1, (t - t0) / D), e = u < 0.5 ? 4 * u ** 3 : 1 - (-2 * u + 2) ** 3 / 2; set(from.map((v, i) => v + (to[i] - v) * e)); if (u < 1) camRaf = requestAnimationFrame(f); })(t0);
+let youRaf = 0;
+// The map and the list share the screen, and the edge between them can be pulled. The map has a camera of its own, so it zooms whatever room it has.
+const rt = $("route"), fp = $("fplan"), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), swing = (x, v, to, w, dt) => { const d = x - to, j = (v + w * d) * dt, e = Math.exp(-w * dt); return [to + (d + j) * e, (v - w * j) * e]; }; // a spring without a bounce
+let area = { W: 393, H: 852, T: 54 }, ends = [0], card = { y: 0, v: 0, n: 1 }, held = null, rolling = 0; // the screen, the heights where the list can stop, where it is now, the finger that pulls it
+let look = "me", leg = [], shelf1 = [], goal0 = "", eye = null; // the map shows "all" (the whole shop), "me" (you and the next product), "it" (the shelf it stands on) or "own" (what you moved it to)
+function measure() { // the list takes nearly the whole screen, the usual part of it, what the whole shop leaves free, or only the next product
+  const s = $("shop"), T = s.querySelector(".bar").offsetHeight, H = s.offsetHeight, a = rt.querySelector(".allin"), end = H - parseFloat(getComputedStyle(rt).paddingBottom) + 28 - (a ? a.offsetHeight + 34 : 118);
+  area = { W: s.offsetWidth, H, T }; ends = [T + 4, T + 150, T + 370].filter((y) => y < end - 60).concat(end); card.n = Math.min(card.n, ends.length - 1);
 }
-const youSVG = (p) => `<g transform="translate(${p.x} ${p.y})"><circle r="14" fill="#1F6BFF" opacity=".16"><animate attributeName="r" values="9;16;9" dur="2.4s" repeatCount="indefinite"/></circle><circle r="7.5" fill="#fff"/><circle r="5.4" fill="#1F6BFF"/></g>`;
+const TOP = Math.log(4.5), size = (k) => clamp(k, 0.9, 1.45), lowEnd = () => Math.max(card.y, area.T + 150) - 12, midY = () => (area.T + lowEnd()) / 2; // a very long list covers the map, it does not squeeze it
+function aimAt(m = look) { // the place in the middle of the free part, and how close
+  const { W, T } = area, b = lowEnd(), mid = midY(), it = m === "it", all = it ? (b - T > 250 ? [...shelf1, ...leg.slice(0, -1)] : shelf1) : leg;
+  if (m === "all") { // above the zoom buttons, next to them, or between the two buttons at the top
+    const c = [[W - 14, b - 92 - T, 0, T + b - 92], [W - 72, b - T - 4, 29, T + b], [W - 136, b + 44 - T, 7, T + b - 44]].map(([w, h, x, y]) => ({ k: Math.min(w / 356, h / 244), x, y: y / 2 })).reduce((a, c) => (c.k > a.k + 0.01 ? c : a));
+    return [180 + c.x / c.k, 124 + (mid - c.y) / c.k, Math.log(c.k)];
+  }
+  const see = (R) => { // R: what stays free on the right
+    let k = it ? 3.2 : clamp((b - T) / 260, 1.6, 2.3), f, s; for (;;) { f = size(k); s = all.reduce((a, q) => [Math.min(a[0], q[0] * k - q[2] * f), Math.max(a[1], q[0] * k + q[3] * f), Math.min(a[2], q[1] * k - q[4] * f), Math.max(a[3], q[1] * k + q[5] * f)], [1e9, -1e9, 1e9, -1e9]); if ((s[1] - s[0] <= W - 10 - R && s[3] - s[2] <= b - T) || k < 0.5) break; k *= 0.97; }
+    const w = W / 2 / k, h = (b - T) / 2 / k, x = (s[0] + s[1] + R - 10) / 2 / k, y = (s[2] + s[3]) / 2 / k;
+    return [clamp(x, Math.min(180, w - 8), Math.max(180, 368 + (R - 10) / k - w)), clamp(y, Math.min(124, h - 16), Math.max(124, 262 - h)), Math.log(k)];
+  };
+  const a = see(10), k = Math.exp(a[2]), f = size(k), o = all.some((q) => q[6] && (q[0] - a[0]) * k + W / 2 + q[3] * f > W - 66 && (q[1] - a[1]) * k + mid + q[5] * f > card.y - 100) ? see(66) : a, s = aimAt("all"); // nothing that counts lies under the zoom buttons
+  return o[2] < s[2] + 0.06 ? s : o; // a long way: then the whole shop
+}
+function paint() {
+  ["panel", "grip", "zooms", "hereBtn"].forEach((i) => ($(i).style.top = card.y.toFixed(1) + "px")); if (!eye.to && look !== "own") eye.p = aimAt();
+  const [x, y, z] = eye.p, k = Math.exp(z), w = area.W / k, H = Math.ceil(card.y + 32), [more, less] = $("zooms").children, room = clamp((card.y - area.T - 100) / 40, 0, 1), far = (eye.to || eye.p)[2] < aimAt("all")[2] + (look === "own" ? 0.15 : 0.03), top = $("pTop").style;
+  fp.style.height = H + "px"; $("plan").setAttribute("viewBox", [x - w / 2, y - midY() / k, w, H / k].map((n) => n.toFixed(3)).join(" ")); fp.classList.toggle("zin", k > 1.85); $("panel").classList.toggle("slim", card.y > ends[ends.length - 1] - 30); fp.classList.toggle("far", far); top.setProperty("--m", (size(k) / k).toFixed(4)); top.setProperty("--t", (clamp(k, 0.93, 1.5) / k).toFixed(4));
+  $("zooms").style.opacity = room; $("zooms").style.visibility = room ? "" : "hidden"; less.disabled = far; more.disabled = z > TOP - 0.05; $("hereBtn").hidden = look !== "own" || !room;
+}
+function roll() { // everything that moves, frame by frame
+  if (rolling) return; let t0 = performance.now();
+  rolling = requestAnimationFrame(function f(t) {
+    const dt = clamp((t - t0) / 1000, 0.001, 0.05), to = ends[card.n]; let on = !!held; t0 = t;
+    if (!held) { [card.y, card.v] = reduced ? [to, 0] : swing(card.y, card.v, to, 12.6, dt); if (Math.abs(card.y - to) + Math.abs(card.v) / 20 > 0.4) on = true; else card.y = to; }
+    if (eye.to) {
+      if (look !== "own") eye.to = aimAt(); let far = 0;
+      eye.p = eye.p.map((x, i) => { const s = reduced ? [eye.to[i], 0] : swing(x, eye.v[i], eye.to[i], eye.w, dt); eye.v[i] = s[1]; far = Math.max(far, Math.abs(s[0] - eye.to[i]) * (i < 2 ? 1 : 90)); return s[0]; });
+      if (far > 0.15) on = true; else { eye.p = eye.to; eye.to = null; }
+    }
+    paint(); rolling = on ? requestAnimationFrame(f) : 0;
+  });
+}
+function fly(to, w = 6) { if (to) { eye.to = to; eye.w = w; } roll(); }
+const youSVG = (p) => `<g transform="translate(${p.x} ${p.y})"><g class="mk"><circle r="14" fill="#1F6BFF" opacity=".16"><animate attributeName="r" values="9;16;9" dur="2.4s" repeatCount="indefinite"/></circle><circle r="7.5" fill="#fff"/><circle r="5.4" fill="#1F6BFF"/></g></g>`;
 const ruler = document.createElement("canvas").getContext("2d");
 function goalSVG(g, before, f, t, F) { // a pin with the very thing you are looking for
-  const up = !before || before.y >= g.y, y = g.y + (up ? -25 : 25), x = Math.max(20, Math.min(340, g.x)); ruler.font = "700 10px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
-  const w = ruler.measureText(t).width + 15; let side = F && F.x ? Math.sign(F.r[0] + F.r[2] / 2 - g.x) : 1; if (side > 0 ? x + 20 + w > 354 : x - 20 - w < 6) side = -side; const X = side > 0 ? x + 20 : x - 20 - w;
-  return `<circle cx="${g.x}" cy="${g.y}" r="3.6" fill="#1F6BFF" stroke="#fff" stroke-width="1.6"/><g class="gp"><path d="M${g.x} ${g.y + (up ? -3 : 3)} L${x - 6} ${y + (up ? 12 : -12)} L${x + 6} ${y + (up ? 12 : -12)}Z" fill="#1F6BFF"/><circle cx="${x}" cy="${y}" r="17" fill="#1F6BFF"/><circle cx="${x}" cy="${y}" r="14.6" fill="#fff"/>${f ? Food.icon(f.id).replace("<svg ", `<svg x="${x - 11}" y="${y - 11}" width="22" height="22" `) : `<g transform="translate(${x - 9} ${y - 9}) scale(.75)" fill="none" stroke="#1F6BFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2 11h10.5l2-8H6.2M9 20h.01M17 20h.01"/></g>`}
-    <rect x="${X}" y="${y - 8.4}" width="${w}" height="19" rx="9.5" fill="#1B2350" opacity=".13"/><rect x="${X}" y="${y - 9.5}" width="${w}" height="19" rx="9.5" fill="#fff"/><text x="${X + w / 2}" y="${y + 0.3}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="700" fill="#1F6BFF">${esc(t)}</text></g>`;
+  const up = !before || before.y >= g.y ? -1 : 1, y = 25 * up; ruler.font = "700 10px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
+  const w = ruler.measureText(t).width + 15; let side = F && F.x ? Math.sign(F.r[0] + F.r[2] / 2 - g.x) : 1; if (side > 0 ? g.x + 20 + w > 354 : g.x - 20 - w < 6) side = -side; const X = side > 0 ? 20 : -20 - w;
+  leg.push([g.x, g.y, side < 0 ? 24 + w : 20, side > 0 ? 24 + w : 20, up < 0 ? 48 : 10, up > 0 ? 48 : 10, 1]);
+  const [x, y0, W, H] = F ? F.r : [g.x - 20, g.y, 40, 1]; shelf1 = [[g.x, g.y, 20, 20, up < 0 ? 48 : 12, up > 0 ? 48 : 12, 1], [clamp(g.x, x + Math.min(8, W / 2) - 8, x + W - Math.min(8, W / 2) + 8) + (x > g.x ? 16 : x + W < g.x ? -16 : 0), clamp(g.y, y0, y0 + H), 8, 8, 12, 12]];
+  return `<g transform="translate(${g.x} ${g.y})"><g class="mk"><circle r="3.6" fill="#1F6BFF" stroke="#fff" stroke-width="1.6"/><path d="M0 ${3 * up}L-6 ${13 * up}H6Z" fill="#1F6BFF"/><circle cy="${y}" r="17" fill="#1F6BFF"/><circle cy="${y}" r="14.6" fill="#fff"/>${f ? Food.icon(f.id).replace("<svg ", `<svg x="-11" y="${y - 11}" width="22" height="22" `) : `<g transform="translate(-9 ${y - 9}) scale(.75)" fill="none" stroke="#1F6BFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2 11h10.5l2-8H6.2M9 20h.01M17 20h.01"/></g>`}
+    <g class="tag1"><rect x="${X}" y="${y - 8.4}" width="${w}" height="19" rx="9.5" fill="#1B2350" opacity=".13"/><rect x="${X}" y="${y - 9.5}" width="${w}" height="19" rx="9.5" fill="#fff"/><text x="${X + w / 2}" y="${y + 0.3}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="700" fill="#1F6BFF">${esc(t)}</text></g></g></g>`;
 }
 function drawPlan(order, quick) {
-  const you = st.you || DOOR, next = order.find((x) => x.i === sel) || order[0], goal = next ? next.at : TILL, p = walk(you, goal), F = next && FIX[next.f.sect], after = next ? order.filter((x) => x !== next) : [], rest = [goal, ...after.map((x) => x.at), TILL], secs = [...new Set(order.map((x) => x.f.sect))], n0 = doneSects();
+  const you = st.you || DOOR, next = order.find((x) => x.i === sel) || order[0], goal = next ? next.at : TILL, p = walk(you, goal), F = next && FIX[next.f.sect], after = next ? order.filter((x) => x !== next) : [], rest = [goal, ...after.map((x) => x.at), TILL], secs = [...new Set(order.map((x) => x.f.sect))], n0 = doneSects(), line = (d, c, w, s = "") => `<path d="${d}" fill="none" stroke="${c}" style="stroke-width:calc(${w}px*var(--m))${s}" stroke-linecap="round" stroke-linejoin="round"`, now = [you.x, you.y, sel].join();
+  if (now !== goal0 && look === "own") look = "me"; goal0 = now; leg = [...p.map((q) => [q.x, q.y, 6, 6, 6, 6]), [you.x, you.y, 18, 18, 18, 24, 1]]; // a new way to go, and the map leads you again
   let later = ""; for (let i = 0; i < rest.length - 1; i++) later += dAt(walk(rest[i], rest[i + 1]));
-  $("pDyn").innerHTML = (next ? `<path d="${later}" fill="none" stroke="#BFC3D0" stroke-width="2.6" stroke-dasharray=".5 6" stroke-linecap="round" stroke-linejoin="round"/>` : "") + (F ? `<rect x="${F.r[0]}" y="${F.r[1]}" width="${F.r[2]}" height="${F.r[3]}" rx="5" fill="#CFE0FF"/>` : "") +
-    `<path d="${dAt(p)}" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path id="way" d="${dAt(p)}" fill="none" stroke="#1F6BFF" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>` +
-    secs.filter((s) => !next || s !== next.f.sect).map((s) => { const a = after.find((x) => x.f.sect === s); return `<circle cx="${a.at.x}" cy="${a.at.y}" r="7.6" fill="#A6A9B6" stroke="#fff" stroke-width="1.8"/><text x="${a.at.x}" y="${a.at.y + 0.3}" text-anchor="middle" dominant-baseline="central" font-size="8.6" font-weight="700" fill="#fff">${n0 + secs.indexOf(s) + 1}</text>`; }).join("") + goalSVG(goal, p[p.length - 2], next && next.f, next ? Food.SECTIONS[next.f.sect] : "Tills", F);
-  $("pYou").innerHTML = youSVG(you);
+  $("pDyn").innerHTML = (next ? line(later, "#BFC3D0", 2.6, ";stroke-dasharray:calc(.5px*var(--m)) calc(6px*var(--m))") + "/>" : "") +
+    line(dAt(p), "#fff", 8) + "/>" + line(dAt(p), "#1F6BFF", 4.6) + ' id="way"/>' +
+    secs.filter((s) => !next || s !== next.f.sect).map((s) => { const a = after.find((x) => x.f.sect === s); return `<g transform="translate(${a.at.x} ${a.at.y})" data-i="${a.i}"><g class="mk"><circle r="17" fill="transparent"/><circle r="7.6" fill="#A6A9B6" stroke="#fff" stroke-width="1.8"/><text y=".3" text-anchor="middle" dominant-baseline="central" font-size="8.6" font-weight="700" fill="#fff">${n0 + secs.indexOf(s) + 1}</text></g></g>`; }).join("") + goalSVG(goal, p[p.length - 2], next && next.f, next ? Food.SECTIONS[next.f.sect] : "Tills", F);
+  $("pYou").innerHTML = youSVG(you); $("pHot").innerHTML = F ? `<rect x="${F.r[0]}" y="${F.r[1]}" width="${F.r[2]}" height="${F.r[3]}" rx="5" fill="#CFE0FF"/>` : "";
+  $$("#pText [data-k]").forEach((t) => (t.style.display = next && t.dataset.k === next.f.sect ? "none" : "")); setTimeout(drawNear, 0, order, next && next.f.sect);
   const way = $("way"), L0 = way.getTotalLength(); if (!quick && L0 && !reduced) way.animate([{ strokeDasharray: `${L0} ${L0}`, strokeDashoffset: L0 }, { strokeDasharray: `${L0} ${L0}`, strokeDashoffset: 0 }], { duration: 750, easing: "ease-out" });
-  const up = p.length > 1 && p[p.length - 2].y >= goal.y; aim(whole ? [{ x: 6, y: 6 }, { x: 354, y: 244 }] : [...p, { x: goal.x, y: goal.y + (up ? -20 : 20) }], quick);
+  if (!next && look === "it") look = "me"; if (!eye || (quick && look !== "own")) { eye = { p: aimAt(), v: [0, 0, 0], to: null }; paint(); } else fly(look === "own" ? null : aimAt());
 }
 // You ticked it, so you are standing in front of it. That is all Point needs to know where you are.
 function moveTo(to, then) {
@@ -1004,9 +1068,9 @@ function moveTo(to, then) {
 // ---- the list, aisle by aisle ----
 const doneSects = () => { const a = tripItems().filter((x) => !x.no), open = new Set(a.filter((x) => !st.ticked.has(x.i)).map((x) => x.f.sect)); return new Set(a.map((x) => x.f.sect).filter((s) => !open.has(s))).size; };
 function renderShop(again) {
-  const l = curList(); if (!l) return; if (!$("pBase").innerHTML) drawBase(); if (again !== true) { cam = null; whole = false; $("shop").classList.remove("whole"); sel = null; }
+  const l = curList(); if (!l) return; if (!$("pBase").innerHTML) drawBase(); if (again !== true) { eye = null; look = "me"; card.n = 1; sel = null; }
   const order = leftItems(); if (!order.some((x) => x.i === sel)) sel = order.length ? order[0].i : null;
-  renderRoute(order, again === true); drawPlan(order, true); if (again !== true) setTimeout(() => document.body.dataset.screen === "shop" && drawPlan(leftItems()), 560); // once the screen stands still
+  renderRoute(order, again === true); measure(); if (again !== true) card.y = ends[card.n]; drawPlan(order, true); if (again !== true) setTimeout(() => document.body.dataset.screen === "shop" && drawPlan(leftItems()), 560); // once the screen stands still
 }
 function renderRoute(order, slide) {
   const l = curList(), items = tripItems(), here = items.filter((x) => !x.no), done = here.filter((x) => st.ticked.has(x.i)), no = items.filter((x) => x.no), n0 = doneSects(), spent = done.reduce((s, x) => s + resolve(x.w).pick.pr, 0), open = !!document.querySelector(".bask[open]"), gs = [];
@@ -1021,7 +1085,7 @@ function renderRoute(order, slide) {
       (done.length ? `<details class="bask"${open ? " open" : ""}><summary><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg>In your basket · ${done.length}</summary><div class="group">${done.map(row).join("")}</div>${order.length ? `<button class="quiet" id="finish">Finish without the rest</button>` : ""}</details>` : "");
     if ($("finish")) $("finish").onclick = finish;
   };
-  slide ? flip($("route"), ".tk", draw) : draw();
+  slide ? flip($("route"), ".tk", draw) : draw(); if (eye) { measure(); roll(); } // "That’s everything" needs a little more room
 }
 function detail(x, r) { // what it looks like and where it stands, right under the word
   const p = r.pick, n = numOf(p);
@@ -1030,10 +1094,11 @@ function detail(x, r) { // what it looks like and where it stands, right under t
 }
 $("route").addEventListener("click", (e) => {
   const h = (k) => { const b = e.target.closest(`[data-${k}]`); return b && +b.dataset[k]; }, t = h("t"), o = h("open"), a = h("oth"), w = h("why"), ws = words(curList());
-  if (t !== null) tick(t); else if (a !== null) { cur = ws[a]; openOthers(); } else if (w !== null) { cur = ws[w]; openProof(resolve(cur)); } else if (o !== null && !st.ticked.has(o) && o !== sel) { sel = o; const ord = leftItems(); renderRoute(ord, true); drawPlan(ord); seeSel(); }
+  if (t !== null) tick(t); else if (a !== null) { cur = ws[a]; openOthers(); } else if (w !== null) { cur = ws[w]; openProof(resolve(cur)); } else if (o !== null && !st.ticked.has(o)) { if (card.n === ends.length - 1) { card.n = Math.min(1, card.n); roll(); } if (o !== sel) lead(o); }
 });
+function lead(i) { sel = i; const o = leftItems(); renderRoute(o, true); drawPlan(o); seeSel(); } // the map leads to this one
 const seeSel = (again) => setTimeout(() => { // the open product in full view, with the name of its aisle; once more when it has finished opening
-  const el = document.querySelector(".tk.sel"), b = $("route"); if (!el) return; const d = el.querySelector(".pd > div"), top = el.offsetTop - b.scrollTop, low = top + el.firstElementChild.offsetHeight + (d ? d.scrollHeight : 0) - b.clientHeight + 40, by = top < 8 ? top - 46 : low > 0 ? Math.min(low, top - 46) : 0;
+  const el = document.querySelector(".tk.sel"), b = $("route"); if (!el) return; const d = el.querySelector(".pd > div"), top = el.offsetTop - b.scrollTop, low = top + el.firstElementChild.offsetHeight + (d ? d.scrollHeight : 0) - b.clientHeight + 40, by = top < 8 ? top - 52 : low > 0 ? Math.min(low, top - 52) : 0;
   if (Math.abs(by) > 2) b.scrollBy({ top: by, behavior: "smooth" }); if (!again) seeSel(1);
 }, again ? 460 : 60);
 let settle = 0;
@@ -1045,7 +1110,67 @@ function tick(i) { // only the dot ticks
   st.sect = x.f.sect; moveTo(x.at, () => { const o = leftItems(); sel = o.length ? o[0].i : null; drawPlan(o); });
   settle = setTimeout(() => { const o = leftItems(); sel = o.length ? o[0].i : null; renderRoute(o, true); $("route").scrollTo({ top: 0, behavior: "smooth" }); }, 430); // long enough to see the tick
 }
-$("fplan").onclick = () => { whole = !whole; $("shop").classList.toggle("whole", whole); drawPlan(leftItems()); };
+// ---- pulling the list up and down, as a card in Apple's Maps ----
+const take = (y) => { held = { d: y - card.y, t: 0 }; card.v = 0; };
+function drag(y, t) { // beyond its ends it resists
+  const a = y - held.d, o = a - clamp(a, ends[0], ends[ends.length - 1]), to = a - o * 0.7, dt = Math.max(4, t - held.t) / 1000;
+  card.v = held.t ? 0.35 * card.v + (0.65 * (to - card.y)) / dt : 0; card.y = to; held.t = t; roll();
+}
+function drop(t) { if (t - held.t > 70) card.v = 0; held = null; const end = card.y + card.v * 0.15; card.n = ends.reduce((m, y, i) => (Math.abs(y - end) < Math.abs(ends[m] - end) ? i : m), 0); if (card.n === ends.length - 1) seeSel(); roll(); }
+let gripY = null; // by its handle
+$("grip").addEventListener("pointerdown", (e) => { if (e.button || held) return; $("grip").setPointerCapture(e.pointerId); gripY = { y: e.clientY }; take(e.clientY); });
+$("grip").addEventListener("pointermove", (e) => { if (!gripY || !held) return; if (Math.abs(e.clientY - gripY.y) > 4) gripY.on = true; if (gripY.on) drag(e.clientY, e.timeStamp); });
+["pointerup", "pointercancel"].forEach((k) => $("grip").addEventListener(k, (e) => { if (gripY && held) drop(e.timeStamp); }));
+$("grip").onclick = () => { if (!gripY || !gripY.on) { card.n = (card.n || ends.length) - 1; roll(); } gripY = null; }; // a tap makes it one size longer, the longest one short again
+let fing0 = null; // or anywhere, when it is at its top
+rt.addEventListener("touchstart", (e) => { const f = e.touches[0]; fing0 = e.touches.length === 1 && !held ? { x: f.clientX, y: f.clientY, top: rt.scrollTop <= 0 } : null; }, { passive: true });
+rt.addEventListener("touchmove", (e) => {
+  if (!fing0) return; const f = e.touches[0], dx = f.clientX - fing0.x, dy = f.clientY - fing0.y;
+  if (!fing0.on) { if (Math.abs(dx) < 5 && Math.abs(dy) < 5) return; if (Math.abs(dx) > Math.abs(dy) || !e.cancelable || !(card.n === ends.length - 1 || (fing0.top && dy > 0))) { fing0 = null; return; } fing0.on = true; take(f.clientY); }
+  e.preventDefault(); drag(f.clientY, e.timeStamp);
+}, { passive: false });
+["touchend", "touchcancel"].forEach((k) => rt.addEventListener(k, (e) => { if (fing0 && fing0.on) drop(e.timeStamp); fing0 = null; }));
+// ---- zooming and moving the map: one finger, two fingers, two taps, a wheel, a trackpad, or the button ----
+const tips = new Map(); let hand = null, tap1 = null; // the fingers on the map, what they began with, the first of two taps
+const grasp = () => { const a = [...tips.values()], n = a.length; return { n, x: a.reduce((s, p) => s + p.x, 0) / n, y: a.reduce((s, p) => s + p.y, 0) / n, d: n > 1 ? Math.hypot(a[0].x - a[1].x, a[0].y - a[1].y) : 0 }; };
+function tame([x, y, z]) { // the shop stays in sight
+  z = clamp(z, aimAt("all")[2], TOP); const k = Math.exp(z), w = area.W / 2 / k - 30 / k, h = (lowEnd() - area.T) / 2 / k - 14 / k;
+  return [clamp(x, Math.min(180, w), Math.max(180, 360 - w)), clamp(y, Math.min(124, h), Math.max(124, 248 - h)), z];
+}
+const soft = (p, s) => { const t = tame(p); return p.map((v, i) => t[i] + (v - t[i]) * s); }, regrasp = () => (hand = { ...grasp(), p: soft(eye.p, 1 / 0.35), on: true }); // beyond its edge it resists
+function zoomAt(X, Y, dz) { const [x, y, z] = eye.p, n = clamp(z + dz, aimAt("all")[2], TOP), d = Math.exp(-z) - Math.exp(-n); return tame([x + (X - area.W / 2) * d, y + (Y - midY()) * d, n]); } // what is under the finger stays there
+fp.addEventListener("pointerdown", (e) => {
+  if (e.button) return; fp.setPointerCapture(e.pointerId); tips.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (tips.size > 1) { look = "own"; eye.to = null; regrasp(); } else { hand = { ...grasp(), t: e.timeStamp, i: e.target.closest("[data-i]") }; if (look === "own") { eye.to = null; eye.v = [0, 0, 0]; } }
+});
+fp.addEventListener("pointermove", (e) => {
+  const q = tips.get(e.pointerId); if (!q) return; q.x = e.clientX; q.y = e.clientY; let n = grasp();
+  if (!hand.on) { if (Math.hypot(n.x - hand.x, n.y - hand.y) < 6) return; look = "own"; eye.to = null; regrasp(); }
+  const [x, y, z] = hand.p, z1 = z + (n.d && hand.d ? Math.log(n.d / hand.d) : 0), a = Math.exp(-z), b = Math.exp(-z1), mx = area.W / 2, my = midY(), to = soft([x + (hand.x - mx) * a - (n.x - mx) * b, y + (hand.y - my) * a - (n.y - my) * b, z1], 0.35), dt = Math.max(4, e.timeStamp - (hand.at || 0)) / 1000;
+  eye.v = hand.at && n.n < 2 ? eye.v.map((v, i) => (i < 2 ? 0.4 * v + (0.6 * (to[i] - eye.p[i])) / dt : 0)) : [0, 0, 0]; hand.at = e.timeStamp; eye.p = to; roll();
+});
+["pointerup", "pointercancel"].forEach((k) => fp.addEventListener(k, (e) => {
+  if (!tips.delete(e.pointerId)) return; if (tips.size) return regrasp();
+  if (hand.on) { // it glides on a little
+    if (e.timeStamp - hand.at > 70) eye.v = [0, 0, 0]; const w = 5, to = tame(eye.p.map((x, i) => x + eye.v[i] / w)); if (to[2] < aimAt("all")[2] + 0.06) look = "all"; return fly(look === "all" ? aimAt() : to, look === "all" ? 10 : w);
+  }
+  if (k === "pointercancel") return; if (hand.i) return lead(+hand.i.dataset.i); // a number on the map opens what waits there
+  if (tap1 && hand.t - tap1.t < 350 && Math.hypot(hand.x - tap1.x, hand.y - tap1.y) < 40) { tap1 = null; look = "own"; fly(zoomAt(hand.x, hand.y, 0.8), 10); } else tap1 = hand;
+}));
+fp.addEventListener("wheel", (e) => { // a trackpad moves the map with two fingers and zooms by pinching, a mouse zooms with its wheel
+  e.preventDefault(); const k = Math.exp(eye.p[2]), pad2 = !e.ctrlKey && !e.deltaMode && e.wheelDeltaY === -3 * e.deltaY && e.wheelDeltaX === -3 * e.deltaX; eye.to = null; look = "own";
+  eye.p = pad2 ? tame([eye.p[0] + e.deltaX / k, eye.p[1] + e.deltaY / k, eye.p[2]]) : zoomAt(e.clientX, e.clientY, -clamp(e.deltaY, -60, 60) / (e.ctrlKey ? 90 : 260)); roll();
+}, { passive: false });
+let pinch0 = 0; ["gesturestart", "gesturechange", "gestureend"].forEach((k) => fp.addEventListener(k, (e) => { // pinching in Safari on a Mac
+  e.preventDefault(); if (tips.size) return; if (k === "gesturestart") pinch0 = eye.p[2]; else { eye.to = null; look = "own"; eye.p = zoomAt(e.clientX, e.clientY, pinch0 + Math.log(e.scale) - eye.p[2]); roll(); }
+}));
+$("zooms").onclick = (e) => { // the whole shop, your way, the shelf. Where you moved the map yourself, it simply comes closer or steps back
+  const b = e.target.closest("[data-z]"), L = ["all", "me", "it"]; if (!b) return; const d = +b.dataset.z; let i = L.indexOf(look);
+  if (i >= 0) { do i += d; while (L[i] && L[i + d] && Math.abs(aimAt(L[i])[2] - eye.p[2]) < 0.2); if (L[i]) { look = L[i]; return fly(aimAt(), 8); } }
+  const to = zoomAt(area.W / 2, midY(), d * 0.65); look = to[2] < aimAt("all")[2] + 0.1 ? "all" : "own"; fly(look === "all" ? aimAt() : to, 9);
+};
+$("hereBtn").onclick = () => { look = "me"; fly(aimAt(), 7); };
+addEventListener("resize", () => { if (eye && document.body.dataset.screen === "shop") { measure(); card.y = ends[card.n]; paint(); } });
 function finish() { // what you did not find waits on a new list
   const l = curList(); if (!l || $("done").classList.contains("on")) return; const ws = words(l), rest = st.ticked.size && !l.recipe ? ws.filter((w, i) => !st.ticked.has(i)) : [];
   if (rest.length) { l.w = ws.filter((w, i) => st.ticked.has(i)); st.ticked = new Set(l.w.map((_, i) => i)); st.lists.unshift({ id: "n" + Date.now(), t: "Still to buy", w: rest, ...(l.share ? { share: l.share, by: { ...l.by } } : {}) }); }
