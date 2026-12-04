@@ -111,24 +111,27 @@
   .search .clr { width: 20px; height: 20px; border-radius: 50%; background: #B4B4BB; color: #fff; display: grid; place-items: center; } .search .clr svg { width: 9px; height: 9px; stroke-width: 3.4; }
   .lrow { position: relative; display: flex; align-items: center; gap: 13px; width: 100%; padding: 12px 14px 12px 16px; transition: background .2s; }
   .lrow:active, .it:active, .srow:active, .opt:active { background: rgba(60,60,67,.08); }
-  .it + .it::before, .srow + .srow::before, .tk + .tk::before, .mrow + .mrow::before, .inl + .inl::before { content: ""; position: absolute; top: 0; right: 0; left: var(--in, 16px); height: .5px; background: rgba(60,60,67,.28); }
+  .it + .it::before, .srow + .srow::before, .swp + .swp::before, .mrow + .mrow::before, .inl + .inl::before { content: ""; position: absolute; top: 0; right: 0; left: var(--in, 16px); height: .5px; background: rgba(60,60,67,.28); }
   .lrow .art { width: 60px; height: 60px; margin-left: -4px; border-radius: 16px; flex: none; overflow: hidden; } .art svg { width: 100%; height: 100%; display: block; }
   .lrow .tx { flex: 1; min-width: 0; }
   .lrow b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lrow small { display: block; font-size: 14px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
   .lrow .fam { display: flex; align-items: center; gap: 7px; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--ink2); letter-spacing: 0; }
   .lrow .violet { color: var(--violet); font-weight: 600; }
-  /* a list can be pulled aside: to the left to delete it, to the right to pin it. Each row carries its own piece of the card */
-  .ls { background: none; overflow: visible; } #listGroups { position: relative; }
-  .swp { position: relative; isolation: isolate; overflow: hidden; } .swp:first-child { border-radius: 26px 26px 0 0; } .swp:last-child { border-radius: 0 0 26px 26px; } .swp:only-child { border-radius: 26px; }
-  .swp + .swp { margin-top: -1px; } .swp + .swp .lrow { padding-top: 13px; } /* no hairline between two rows */
-  .swp + .swp::before { content: ""; position: absolute; z-index: 2; top: 1px; right: 0; left: 16px; height: .5px; background: rgba(60,60,67,.28); transition: opacity .2s; } .swp.mv::before, .swp.mv + .swp::before { opacity: 0; }
-  .swp button { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
-  .swp .lrow { z-index: 1; background: var(--card); } .swp .lrow:active { background: #EFEFF0; }
-  .swp.mv .lrow { background: var(--card); border-radius: var(--r); transform: translateX(var(--x)); }
+  /* a row can be pulled aside: a list to the left to delete it and to the right to pin it, a product only to the left */
+  .swp { position: relative; isolation: isolate; overflow: hidden; } .swp, .swp button { touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+  .swp::before { z-index: 2; transition: opacity .2s; } .swp.mv::before, .swp.mv + .swp::before { opacity: 0; } .swp + [inert] + .swp::before { opacity: 1; }
+  .swp > :first-child { position: relative; z-index: 1; background: var(--card); } .swp > button:first-child:active { background: #EFEFF0; }
+  .swp.mv > :first-child { background: var(--card); border-radius: var(--r); transform: translateX(var(--x)); }
+  .ls { background: none; overflow: visible; } #listGroups { position: relative; } /* every list carries its own piece of the card */
+  .ls .swp:first-child { border-radius: 26px 26px 0 0; } .ls .swp:last-child { border-radius: 0 0 26px 26px; } .ls .swp:only-child { border-radius: 26px; }
+  .ls .swp + .swp { margin-top: -1px; } .ls .swp + .swp .lrow { padding-top: 13px; } .ls .swp + .swp::before { top: 1px; } /* no gap between two of them */
+  [inert] { overflow: hidden; pointer-events: none; } [inert], [inert] * { animation: none !important; } /* on its way out */
+  #items { --in: 64px; } #items .mv, .tk.mv { background: var(--bg); overflow: hidden; } .tk.sel .sa { bottom: auto; height: 62px; } /* behind a product, the page */
   .sa { position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--w, 60px) + 20px); display: grid; place-content: center; justify-items: center; gap: 4px; font-size: 13px; line-height: 16px; letter-spacing: 0; color: var(--ink2); --c: #FE8800; visibility: hidden; opacity: var(--o); transform: scale(var(--s)); }
   .sa.del { left: auto; right: 0; --c: #FF3A3D; } .swp.r .pnb, .swp.l .del { visibility: visible; }
   .sa i { width: var(--w, 60px); height: 32px; border-radius: 16px; display: grid; place-items: center; background: var(--c); transition: filter .15s; } .sa:active i { filter: brightness(.86); }
+  #items .sa, .tk .sa { gap: 3px; } #items .sa i, .tk .sa i { height: 30px; } .bask .sa { gap: 1px; } .bask .sa i { height: 28px; } /* in lower rows, a little lower */
   .sa svg { width: 24px; height: 24px; fill: #fff; } .sa .ln, .sa .cut { fill: none; stroke: #fff; stroke-width: 1.7; stroke-linecap: round; } .sa .cut { stroke: var(--c); stroke-width: 1.2; }
 
   /* 2 · one list */
@@ -218,18 +221,18 @@
   .rk { opacity: .42; } .rk.mine { opacity: 1; } .mid { display: none; } .hot .mid { display: inline; } .tag1 { transition: opacity .3s; } .zin .tag1 { opacity: 0; }
   .grip { position: absolute; z-index: 2; left: 0; width: 100%; height: 42px; margin-top: -14px; touch-action: none; cursor: ns-resize; } .grip .grab { display: block; margin: 0 auto; }
   .panel::before { content: ""; position: absolute; inset: 0 0 auto; height: 21px; z-index: 1; pointer-events: none; background: linear-gradient(var(--bg) 56%, rgba(242,242,247,0)); }
-  .route { position: absolute; inset: 0; overflow: hidden auto; padding: 18px var(--pad) calc(var(--bot) + 28px); scrollbar-width: none; overscroll-behavior: contain; } .route::-webkit-scrollbar { display: none; }
-  .gt { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin: 16px 4px 8px; color: var(--ink2); } .gt i { width: 22px; height: 22px; border-radius: 50%; background: #A6A6AE; color: #fff; display: grid; place-items: center; font: 700 13px/1 var(--num); font-style: normal; letter-spacing: 0; } .gt.now { color: var(--ink); } .gt.now i { background: var(--blue); } .gt:first-child { margin-top: 4px; }
-  .tk { position: relative; background: var(--card); --in: 58px; transition: opacity .25s; } .tkh { display: flex; align-items: center; min-height: 62px; padding-right: 14px; }
+  .route { position: absolute; inset: 0; overflow: hidden auto; padding: 6px var(--pad) calc(var(--bot) + 28px); scrollbar-width: none; overscroll-behavior: contain; } .route::-webkit-scrollbar { display: none; }
+  .gt { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; margin: 16px 4px 8px; color: var(--ink2); } .gt i { width: 22px; height: 22px; border-radius: 50%; background: #A6A6AE; color: #fff; display: grid; place-items: center; font: 700 13px/1 var(--num); font-style: normal; letter-spacing: 0; } .gt.now { color: var(--ink); } .gt.now i { background: var(--blue); } .aisle { display: flow-root; }
+  .tk { overflow: visible; background: var(--card); --in: 58px; transition: opacity .25s; } .tkh { display: flex; align-items: center; min-height: 62px; padding-right: 14px; }
   .dot { flex: none; width: 58px; align-self: stretch; display: grid; place-items: center; } .dot i { width: 27px; height: 27px; border-radius: 50%; border: 2px solid #C4C4CB; display: grid; place-items: center; transition: background .16s, border-color .16s, transform .25s var(--pop); } .dot:active i { transform: scale(.82); } .dot svg { width: 15px; height: 15px; stroke: #fff; stroke-width: 3.6; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
   .dot { position: relative; } .pop .dot::before { content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; margin: -15px; border-radius: 50%; background: var(--iris); -webkit-mask: radial-gradient(circle, transparent 56%, #000 60%); mask: radial-gradient(circle, transparent 56%, #000 60%); animation: burst .55s ease-out forwards; } @keyframes burst { from { transform: scale(.8); } to { transform: scale(2.5); opacity: 0; } }
   .tk.sel .dot i { border-color: var(--blue); } .tk.on .dot i { background: var(--blue); border-color: var(--blue); transform: scale(1.08); } .tk.on .dot svg { opacity: 1; }
   .tk .w { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 62px; padding: 8px 0; } .tk .tx { flex: 1; min-width: 0; overflow-wrap: anywhere; } .tk b { display: block; font-size: 18px; font-weight: 600; } .tk small { display: block; font-size: 14px; color: var(--ink2); letter-spacing: -.005em; }
   .tk.sel b { font-size: 22px; letter-spacing: -.018em; } .tk.on b { color: var(--ink3); text-decoration: line-through; } .tk.on .bd, .tk.on small { opacity: .5; }
-  .pd { display: grid; grid-template-rows: 1fr; animation: open .45s var(--spring); } .pd > div { min-height: 0; overflow: hidden; } @keyframes open { from { grid-template-rows: 0fr; opacity: 0; } }
+  .pd { display: grid; grid-template-rows: 1fr; animation: open .45s var(--spring); } .pd.still { animation: none; } .pd > div { min-height: 0; overflow: hidden; } @keyframes open { from { grid-template-rows: 0fr; opacity: 0; } }
   .pdi { padding: 4px 14px 14px 16px; } .pd .pitem { gap: 14px; margin: 0 0 12px; } .pd .pitem .pk { width: 92px; height: 115px; } .pd .pitem h3 { font-size: 20px; } .two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; } .two .btn { min-height: 44px; font-size: 16px; padding: 0 8px; }
   .bask { margin-top: 22px; } .bask summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--ink2); min-height: 40px; margin: 0 4px; } .bask summary::-webkit-details-marker { display: none; } .bask summary svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 3; transition: transform .2s; } .bask[open] summary svg { transform: rotate(90deg); } .bask .tkh, .bask .w { min-height: 50px; } .bask .tk b { font-size: 17px; font-weight: 500; }
-  .allin { text-align: center; padding: 26px 10px 4px; animation: itin .5s var(--spring); } .allin p { color: var(--ink2); margin: 4px 0 22px; }
+  .allin { text-align: center; padding: 38px 10px 4px; animation: itin .5s var(--spring); } .allin p { color: var(--ink2); margin: 4px 0 22px; }
   .scanb svg { width: 26px; height: 26px; stroke-width: 1.9; }
   .miss .tkh { padding-left: 16px; } .miss b { color: var(--ink2); }
 
@@ -610,7 +613,7 @@ const autoTitle = () => today.toLocaleDateString("en-GB", { weekday: "long" }) +
 const find = $("find");
 function renderLists() {
   st.cur = out = grab = land = null; updateMe();
-  st.lists = st.lists.filter((l) => words(l).length || l.recipe); // an empty note leaves no trace
+  st.lists = st.lists.filter((l) => words(l).length); // an empty note leaves no trace
   const q = norm(find.value), hit = (l) => !q || norm(titleOf(l)).includes(q) || words(l).some((w) => norm(w).includes(q)); $("findClr").hidden = !find.value;
   const row = (l) => `<div class="swp" data-k="${l.id}"><button class="lrow" data-list="${l.id}">${l.recipe ? `<span class="art">${pancakes(1)}</span>` : ""}<span class="tx"><b>${esc(titleOf(l))}</b><small>${st.trip === l.id && !l.shopped ? `<span class="link">In the shop now</span>` : l.recipe ? `${words(l).length} ingredients` : esc(words(l).join(", "))}</small>${fam(l) ? `<span class="fam">${avs(fam(l))}${allFam(l) ? "Family" : ""}</span>` : ""}</span>${bd(basket(l))}${chev}</button><button class="sa pnb" data-pin="${l.id}"><i>${tackI(l.pin)}</i>${l.pin ? "Unpin" : "Pin"}</button><button class="sa del" data-del="${l.id}"><i>${binI}</i>Delete</button></div>`;
   const all = st.lists.filter((l) => !l.gone && hit(l)), group = (t, is) => { const a = all.filter((l) => (is ? !l.pin && is(l) : l.pin)); return a.length ? `<div class="sec" data-k="${t}">${t}</div><div class="group ls">${a.map(row).join("")}</div>` : ""; };
@@ -622,8 +625,7 @@ function renderLists() {
 }
 $("listGroups").addEventListener("click", (e) => {
   const on = (k) => { const b = e.target.closest(`[data-${k}]`); return b && b.dataset[k]; }, id = on("list"), side = on("pin") || on("del");
-  if ((eat && e.detail) || Date.now() < busy) return; // that was a pull, a tap that only closed an open row, or the second half of a double tap
-  if (side) aside(st.lists.find((l) => l.id === side), on("del")); else if (id && out) shut(); else if (id) openList(id); else if (on("add")) { putOnList(on("add")); renderLists(); }
+  if (side) aside(st.lists.find((l) => l.id === side), on("del")); else if (id) openList(id); else if (on("add")) { putOnList(on("add")); renderLists(); }
 });
 find.addEventListener("input", renderLists); find.addEventListener("focus", () => document.body.classList.add("typing")); find.addEventListener("blur", () => setTimeout(calm, 130));
 find.addEventListener("keydown", (e) => { if (e.key === "Enter") find.blur(); }); $("findClr").onclick = (e) => { e.preventDefault(); find.value = ""; renderLists(); };
@@ -633,10 +635,11 @@ function openList(id, write) {
 }
 function newList() { const l = { id: "n" + Date.now(), t: "", w: [] }; st.lists.unshift(l); openList(l.id, true); }
 $("compose").onclick = newList; $("meBtn").onclick = () => show("you"); $("dietBtn").onclick = () => show("diet");
-// ===================== A list pulled aside: to the left to delete it, to the right to pin it =====================
+// ===================== A row pulled aside: a list to the left to delete it and to the right to pin it, a product only to the left =====================
 // The movement is the one of Apple's Notes: the row follows the finger and stays 80 px open, its button pops up behind it, and any tap closes it again.
-const REST = 80; let out = null, grab = null, land = null, eat = false, busy = 0; // the open row, the one being pulled, where a finger landed, a tap that counts for nothing else, the time a list needs to move
-const swipe = (box) => (box.sw = box.sw || { box, els: [box], x: 0, v: 0, to: 0, k: 0, kv: 0, o: 0 });
+const REST = 80, ROWS = ["listGroups", "items", "route"].map($), among = (e) => ROWS.some((b) => b.contains(e.target));
+let out = null, grab = null, land = null, eat = false, busy = 0; // the open row, the one being pulled, where a finger landed, a tap that counts for nothing else, the time a row needs to move
+const swipe = (box) => (box.sw = box.sw || { box, els: [box], x: 0, v: 0, to: 0, k: 0, kv: 0, o: 0, one: !box.querySelector(".pnb") }); // one: nothing waits on its other side
 function slide(s) {
   if (s.run) return; s.run = true; let t0 = performance.now();
   requestAnimationFrame(function step(t) {
@@ -654,8 +657,8 @@ function slide(s) {
 }
 function shut() { if (out) { out.to = 0; slide(out); out = null; } }
 function tug(box, dir) { // a row can only be pulled to the side it already opens to
-  const s = swipe(box); if (out !== s) shut(); out = null; s.side = Math.sign(Math.abs(s.x) > 8 ? s.x : dir); s.from = s.x; s.v = 0;
-  s.els = box.getBoundingClientRect().bottom > innerHeight - 150 ? $$(`#lists [data-k="${s.box.dataset.k}"]`) : [box]; // also what the glass shows of it
+  const s = swipe(box); if (s.one && dir > 0 && s.x > -1) return null; if (out !== s) shut(); out = null; s.side = s.one ? -1 : Math.sign(Math.abs(s.x) > 8 ? s.x : dir); s.from = s.x; s.v = 0;
+  s.els = !s.one && box.getBoundingClientRect().bottom > innerHeight - 150 ? $$(`#lists [data-k="${s.box.dataset.k}"]`) : [box]; // also what the glass shows of it
   grab = s; slide(s); return s;
 }
 function pullTo(x, t) { // beyond its place the row resists
@@ -664,30 +667,34 @@ function pullTo(x, t) { // beyond its place the row resists
 }
 function letGo(t) { const s = grab; if (!s) return; grab = null; if (t - s.t > 70) s.v = 0; s.t = 0; s.to = (s.x + s.v * 0.12) * s.side > REST / 2 ? s.side * REST : 0; out = s.to ? s : null; slide(s); }
 document.addEventListener("pointerdown", (e) => {
-  if (!e.isPrimary || e.button) return; if (grab) letGo(1e12); eat = false; land = null; const box = e.target.closest("#listGroups .swp");
-  if (out && out.box !== box) { shut(); eat = !!e.target.closest("#listGroups"); } if (box) land = { box, x: e.clientX, y: e.clientY };
+  if (!e.isPrimary || e.button) return; if (grab) letGo(1e12); eat = false; land = null; const on = among(e), box = on && e.target.closest(".swp");
+  if (out && out.box !== box) { shut(); eat = on; } if (box) land = { box, x: e.clientX, y: e.clientY };
 }, true);
 document.addEventListener("pointermove", (e) => {
   if (!land) return; if (e.pointerType === "mouse" && !e.buttons) { land = null; return letGo(1e12); } // the button was released outside the window
   const dx = e.clientX - land.x, dy = e.clientY - land.y;
-  if (!grab) { if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) land = null; else if (Math.abs(dx) > 8) { tug(land.box, dx); land.x = e.clientX; eat = true; } } else pullTo(grab.from + dx, e.timeStamp);
+  if (grab) pullTo(grab.from + dx, e.timeStamp); else if (held || (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx))) land = null;
+  else if (Math.abs(dx) > 8) { eat = true; if (tug(land.box, dx)) land.x = e.clientX; else land = null; }
 });
 ["pointerup", "pointercancel"].forEach((k) => document.addEventListener(k, (e) => { if (land) { land = null; letGo(e.timeStamp); } }));
 document.addEventListener("touchmove", (e) => { if (grab && e.cancelable) e.preventDefault(); }, { passive: false }); // the page stays still under a pull
-document.querySelector("#lists .scroll").addEventListener("scroll", shut, { passive: true });
+$$("#lists .scroll, #list .scroll, #route").forEach((s) => s.addEventListener("scroll", shut, { passive: true }));
+document.addEventListener("click", (e) => { // a pull is no tap, nor is the second half of a double tap. With a row open, a tap only closes it
+  const no = (eat && e.detail) || Date.now() < busy; if (!among(e) || (!no && (!out || e.target.closest(".sa")))) return; if (!no) shut(); e.stopPropagation(); e.preventDefault();
+}, true);
 const pad = { at: 0, y: 0 }; // two fingers on a trackpad pull a row as well
-$("listGroups").addEventListener("wheel", (e) => {
+ROWS.forEach((b) => b.addEventListener("wheel", (e) => {
   const box = e.target.closest(".swp"), dx = -e.deltaX; if (e.timeStamp - pad.at > 160) pad.y = pad.s = 0; pad.at = e.timeStamp;
-  if (!pad.s) { pad.y += Math.abs(e.deltaY); if (!box || pad.y > 6 || Math.abs(dx) <= Math.abs(e.deltaY)) return; pad.s = tug(box, dx); pad.x = pad.s.x; }
+  if (!pad.s) { pad.y += Math.abs(e.deltaY); if (!box || pad.y > 6 || Math.abs(dx) <= Math.abs(e.deltaY)) return; pad.s = tug(box, dx); if (!pad.s) return; pad.x = pad.s.x; }
   e.preventDefault(); if (grab !== pad.s) return; pad.x = grab.side * Math.min(REST, Math.max(0, (pad.x + dx) * grab.side)); pullTo(pad.x, e.timeStamp);
   clearTimeout(pad.t); pad.t = setTimeout(() => { pad.y = pad.s = 0; letGo(1e12); }, 90);
-}, { passive: false });
+}, { passive: false }));
+function send(box, off) { const s = swipe(box); out = grab = null; busy = Date.now() + 420; s.off = !!off; s.to = off ? -box.offsetWidth - 20 : 0; slide(s); } // out to the left, or back
 function aside(l, del) {
-  const s = swipe(document.querySelector(`#listGroups [data-k="${l.id}"]`)); out = grab = null; busy = Date.now() + 420;
-  if (del) { // out to the left, and the others close up behind it
-    s.to = -s.box.offsetWidth - 20; s.off = true; slide(s);
+  send(document.querySelector(`#listGroups [data-k="${l.id}"]`), del);
+  if (del) { // the others close up behind it
     setTimeout(() => regroup(() => { if (st.trip === l.id) { st.trip = null; st.ticked = new Set(); } if (l.shopped) l.gone = true; else st.lists = st.lists.filter((x) => x !== l); }), 80); // what you bought is still at home, so Diet keeps it
-  } else { s.to = 0; slide(s); setTimeout(() => regroup(() => (l.pin = !l.pin), l.id), 190); }
+  } else setTimeout(() => regroup(() => (l.pin = !l.pin), l.id), 190);
 }
 function regroup(change, lead) { // every list slides to its new place, and the corners of the cards change on the way
   if (document.body.dataset.screen !== "lists") return change(); // you are somewhere else by now
@@ -710,6 +717,27 @@ function regroup(change, lead) { // every list slides to its new place, and the 
     g.animate(title ? [{ opacity: 1 }, { opacity: 0 }] : [{ height: w.h + "px" }, { height: 0 }], title ? 140 : o).onfinish = () => g.remove();
   });
 }
+// ---- a product ----
+const delB = `<button class="sa del"><i>${binI}</i>Delete</button>`;
+function cut(l, i) { // what is ticked is kept as places on the list, so it moves up as well
+  const up = (k) => k - (k > i); l.w = words(l).filter((_, k) => k !== i); sel = sel === null || sel === i ? null : up(sel); if (st.trip === l.id) st.ticked = new Set([...st.ticked].filter((k) => k !== i).map(up));
+}
+function wipe(box) { // it leaves to the left, and all that is below moves up
+  const l = curList(), host = box.closest("#items, #route"), i = words(l).findIndex((w) => norm(w) === box.dataset.k), led = i === sel; if (i < 0) return; cut(l, i); send(box, true);
+  setTimeout(() => {
+    if (!host.contains(box) || !host.closest(".screen.on")) return; // you are somewhere else by now
+    const o = host.id === "route" && leftItems(); if (o) { if (!o.length && !st.ticked.size) return back(); if (sel === null && o.length) sel = o[0].i; }
+    let g = box; while (g.parentNode !== host && $$(".swp", g.parentNode).length < 2) g = g.parentNode; // the last one takes its aisle along
+    const h = g.offsetHeight, near = [g.nextElementSibling, g.previousElementSibling].map((x) => x && x.dataset.k), like = (k) => k && $$("[data-k]", host).find((x) => x.dataset.k === k);
+    flip(host, ":scope > [data-k]", () => {
+      if (o) renderRoute(o, false, !led); else { renderHead(l); renderItems(l); renderFoot(l); }
+      const [a, b] = near.map(like); [g, ...$$("[data-k]", g)].forEach((x) => x.removeAttribute("data-k")); g.setAttribute("inert", ""); a ? a.before(g) : b ? b.after(g) : host.prepend(g);
+    });
+    g.animate([{ height: h + "px" }, { height: 0 }], { duration: reduced ? 1 : 460, easing: SPRING }).onfinish = () => g.remove();
+    if (o) { drawPlan(o); if (led) host.scrollTo({ top: 0, behavior: "smooth" }); }
+  }, 80);
+}
+["items", "route"].forEach((id) => $(id).addEventListener("click", (e) => { const b = e.target.closest(".del"); if (b) wipe(b.parentNode); }));
 function putOnList(word) { // from anywhere in the app to the next shop
   let l = nextList(); if (!l) { l = { id: "n" + Date.now(), t: "", w: [] }; st.lists.unshift(l); }
   if (!words(l).some((w) => base(Food.get(w)) === base(Food.get(word)))) { l.w = [...words(l), word]; (l.by = l.by || {})[norm(word)] = "me"; }
@@ -740,9 +768,9 @@ function renderHead(l) {
 }
 function itRow(l, w, i, fresh) {
   const r = resolve(w);
-  return `<button class="it${fresh ? " new" : ""}" data-it="${i}" data-k="${esc(norm(w))}"><span class="ic">${Food.icon(r.f.id)}</span><span class="tx"><b>${esc(w)}</b>${addedBy(l, w)}</span>${bd(none(l, r.f) ? null : score(r.pick))}</button>`;
+  return `<div class="swp" data-k="${esc(norm(w))}"><button class="it${fresh ? " new" : ""}" data-it="${i}"><span class="ic">${Food.icon(r.f.id)}</span><span class="tx"><b>${esc(w)}</b>${addedBy(l, w)}</span>${bd(none(l, r.f) ? null : score(r.pick))}</button>${delB}</div>`;
 }
-function renderItems(l) { $("items").innerHTML = words(l).map((w, i) => itRow(l, w, i, st.fresh === norm(w))).join(""); }
+function renderItems(l) { out = grab = land = null; $("items").innerHTML = words(l).map((w, i) => itRow(l, w, i, st.fresh === norm(w))).join(""); }
 $("items").addEventListener("click", (e) => { const b = e.target.closest("[data-it]"); if (b) openItem(+b.dataset.it); });
 // A recipe you bought comes back with only what has run out
 function renderFoot(l) {
@@ -751,7 +779,7 @@ function renderFoot(l) {
 }
 $("listFoot").addEventListener("click", (e) => {
   const b = e.target.closest("[data-re]"), l = curList(); if (!b || !l) return; b.classList.add("ok"); b.innerHTML = check;
-  setTimeout(() => { l.w = [...words(l), b.dataset.re]; (l.by = l.by || {})[norm(b.dataset.re)] = "me"; flip($("list"), ".it", () => { renderItems(l); renderHead(l); renderFoot(l); }); }, 260);
+  setTimeout(() => { l.w = [...words(l), b.dataset.re]; (l.by = l.by || {})[norm(b.dataset.re)] = "me"; flip($("list"), "[data-k]", () => { renderItems(l); renderHead(l); renderFoot(l); }); }, 260);
 });
 // What you type is what stays on the list. A started word is completed ("avo" → "avocados"); several at once are split.
 function addText(text, exact) {
@@ -789,10 +817,7 @@ function inView() {
   if (r.bottom > bottom - 10) document.querySelector("#list .scroll").scrollBy({ top: r.bottom - bottom + 14, behavior: "smooth" });
 }
 if (window.visualViewport) visualViewport.addEventListener("resize", inView);
-function removeItem(i) {
-  const l = curList(), ws = words(l), w = ws[i]; ws.splice(i, 1); l.w = ws; closeSheets(); flip($("list"), ".it", () => { renderItems(l); renderHead(l); renderFoot(l); });
-  toast(`<div>Removed <b>${esc(w)}</b></div>`, 2000);
-}
+function removeItem(i) { const w = words(curList())[i]; closeSheets(); wipe(document.querySelector(`#items [data-it="${i}"]`).parentNode); toast(`<div>Removed <b>${esc(w)}</b></div>`, 2000); }
 function reuse(l) { const n = { id: "n" + Date.now(), t: l.prev ? "" : l.t, w: [...words(l)], ...(l.share ? { share: l.share, by: {} } : {}) }; st.lists.unshift(n); hist.length = 1; openList(n.id); }
 
 // ===================== The recipe list: how long one shop lasts =====================
@@ -1061,24 +1086,25 @@ function renderShop(again) {
   const order = leftItems(); if (!order.some((x) => x.i === sel)) sel = order.length ? order[0].i : null;
   renderRoute(order, again === true); measure(); if (again !== true) card.y = ends[card.n]; drawPlan(order, true); if (again !== true) setTimeout(() => document.body.dataset.screen === "shop" && drawPlan(leftItems()), 560); // once the screen stands still
 }
-function renderRoute(order, slide) {
+function renderRoute(order, slide, keep) { // keep: what is open stays open
   const l = curList(), items = tripItems(), here = items.filter((x) => !x.no), done = here.filter((x) => st.ticked.has(x.i)), no = items.filter((x) => x.no), n0 = doneSects(), spent = done.reduce((s, x) => s + resolve(x.w).pick.pr, 0), open = !!document.querySelector(".bask[open]"), gs = [];
   order.forEach((x) => { const g = gs.find((q) => q.s === x.f.sect); g ? g.x.push(x) : gs.push({ s: x.f.sect, x: [x] }); });
   const row = (x) => {
     const r = resolve(x.w), p = r.pick, on = st.ticked.has(x.i), s = !on && x.i === sel;
-    return `<div class="tk${s ? " sel" : ""}${on ? " on" : ""}" data-k="${x.i}" data-w="${esc(norm(x.w))}"><div class="tkh"><button class="dot" data-t="${x.i}" role="checkbox" aria-checked="${on}" aria-label="${esc(x.w)}"><i>${check}</i></button><button class="w" data-open="${x.i}" aria-expanded="${s}"><span class="tx"><b>${esc(x.w)}</b>${s || on ? "" : `<small>${esc(p.b)} · ${esc(p.n)}</small>`}${on ? "" : addedBy(l, x.w)}</span>${bd(score(p))}</button></div>${s ? detail(x, r) : ""}</div>`;
+    return `<div class="tk swp${s ? " sel" : ""}${on ? " on" : ""}" data-k="${esc(norm(x.w))}"><div><div class="tkh"><button class="dot" data-t="${x.i}" role="checkbox" aria-checked="${on}" aria-label="${esc(x.w)}"><i>${check}</i></button><button class="w" data-open="${x.i}" aria-expanded="${s}"><span class="tx"><b>${esc(x.w)}</b>${s || on ? "" : `<small>${esc(p.b)} · ${esc(p.n)}</small>`}${on ? "" : addedBy(l, x.w)}</span>${bd(score(p))}</button></div>${s ? detail(x, r, keep) : ""}</div>${delB}</div>`;
   };
   const draw = () => {
-    $("route").innerHTML = (order.length ? gs.map((g, i) => `<div class="gt${g.x.some((x) => x.i === sel) ? " now" : ""}"><i>${n0 + i + 1}</i>${esc(Food.SECTIONS[g.s])}</div><div class="group">${g.x.map(row).join("")}</div>`).join("") : `<div class="allin"><h2>That’s everything</h2><p>About ${chf(spent)}. Now to the tills.</p><button class="go" id="finish">Done</button></div>`) +
-      (no.length ? `<div class="gt">Not at ${short()}</div><div class="group miss">${no.map((x) => `<div class="tk"><div class="tkh"><span class="tx w"><b>${esc(x.w)}</b></span><small>stays on your next list</small></div></div>`).join("")}</div>` : "") +
+    out = grab = land = null;
+    $("route").innerHTML = (order.length ? gs.map((g, i) => `<div class="aisle" data-k="@${g.s}"><div class="gt${g.x.some((x) => x.i === sel) ? " now" : ""}"><i>${n0 + i + 1}</i>${esc(Food.SECTIONS[g.s])}</div><div class="group">${g.x.map(row).join("")}</div></div>`).join("") : `<div class="allin"><h2>That’s everything</h2><p>About ${chf(spent)}. Now to the tills.</p><button class="go" id="finish">Done</button></div>`) +
+      (no.length ? `<div class="aisle" data-k="@no"><div class="gt">Not at ${short()}</div><div class="group miss">${no.map((x) => `<div class="tk swp" data-k="${esc(norm(x.w))}"><div><div class="tkh"><span class="tx w"><b>${esc(x.w)}</b></span><small>stays on your next list</small></div></div>${delB}</div>`).join("")}</div></div>` : "") +
       (done.length ? `<details class="bask"${open ? " open" : ""}><summary><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg>In your basket · ${done.length}</summary><div class="group">${done.map(row).join("")}</div>${order.length ? `<button class="quiet" id="finish">Finish without the rest</button>` : ""}</details>` : "");
     if ($("finish")) $("finish").onclick = finish;
   };
-  slide ? flip($("route"), ".tk", draw) : draw();
+  slide ? flip($("route"), ".tk[data-k]", draw) : draw();
 }
-function detail(x, r) { // what it looks like and where it stands, right under the word
+function detail(x, r, keep) { // what it looks like and where it stands, right under the word
   const p = r.pick, n = numOf(p);
-  return `<div class="pd"><div><div class="pdi"><div class="pitem">${pack(p)}<div class="tx"><div class="brand">${esc(p.b)}</div><h3>${esc(p.n)}</h3><p>${p.pk} · ${chf(p.pr)}</p><div class="where" style="margin-top:8px">${pin}${n ? `Number ${n}` : cap(p.h)}</div></div></div>
+  return `<div class="pd${keep ? " still" : ""}"><div><div class="pdi"><div class="pitem">${pack(p)}<div class="tx"><div class="brand">${esc(p.b)}</div><h3>${esc(p.n)}</h3><p>${p.pk} · ${chf(p.pr)}</p><div class="where" style="margin-top:8px">${pin}${n ? `Number ${n}` : cap(p.h)}</div></div></div>
     <div class="two"><button class="btn blue" data-oth="${x.i}">Choose another</button><button class="btn" data-why="${x.i}">Why ${score(p)}?</button></div><div class="shelfbox">${shelfSVG(x.f, p)}</div></div></div></div>`;
 }
 $("route").addEventListener("click", (e) => {
@@ -1087,7 +1113,7 @@ $("route").addEventListener("click", (e) => {
 });
 function lead(i) { sel = i; const o = leftItems(); renderRoute(o, true); drawPlan(o); seeSel(); } // the map leads to this one
 const seeSel = (again) => setTimeout(() => { // the open product in full view, with the name of its aisle; once more when it has finished opening
-  const el = document.querySelector(".tk.sel"), b = $("route"); if (!el) return; const d = el.querySelector(".pd > div"), top = el.offsetTop - b.scrollTop, low = top + el.firstElementChild.offsetHeight + (d ? d.scrollHeight : 0) - b.clientHeight + 40, by = top < 8 ? top - 52 : low > 0 ? Math.min(low, top - 52) : 0;
+  const el = document.querySelector(".tk.sel[data-k]"), b = $("route"); if (!el) return; const d = el.querySelector(".pd > div"), top = el.offsetTop - b.scrollTop, low = top + el.querySelector(".tkh").offsetHeight + (d ? d.scrollHeight : 0) - b.clientHeight + 40, by = top < 8 ? top - 52 : low > 0 ? Math.min(low, top - 52) : 0;
   if (Math.abs(by) > 2) b.scrollBy({ top: by, behavior: "smooth" }); if (!again) seeSel(1);
 }, again ? 460 : 60);
 let settle = 0;
@@ -1095,7 +1121,7 @@ function tick(i) { // only the dot ticks
   const x = tripItems()[i]; if (!x) return; clearTimeout(settle);
   if (st.ticked.has(i)) { st.ticked.delete(i); const o = leftItems(); sel = i; renderRoute(o, true); drawPlan(o); return; }
   st.ticked.add(i); if (navigator.vibrate) try { navigator.vibrate(12); } catch (e) {}
-  const el = document.querySelector(`.tk[data-k="${i}"]`); if (el) el.classList.add("on", "pop");
+  const el = document.querySelector(`.tk[data-k] [data-t="${i}"]`); if (el) el.closest(".tk").classList.add("on", "pop");
   st.sect = x.f.sect; moveTo(x.at, () => { const o = leftItems(); sel = o.length ? o[0].i : null; drawPlan(o); });
   settle = setTimeout(() => { const o = leftItems(); sel = o.length ? o[0].i : null; renderRoute(o, true); $("route").scrollTo({ top: 0, behavior: "smooth" }); }, 430); // long enough to see the tick
 }
@@ -1529,7 +1555,7 @@ const STEPS = [
   { t: "Which shop has everything?", dwell: 900, run: async () => { await tap(q("#product [data-close]"), 350); await sleep(500); await tap(q("#listHead [data-shopbtn]")); await sleep(3200); await tap(q('#shopRows [data-pick="nm"]')); await sleep(1100); } },
   { t: "In the shop: aisle by aisle, with the way above", dwell: 3200, run: async () => { await tap($("startBtn")); await sleep(700); } },
   { t: "Tick the dot, and the map moves on", dwell: 900, run: async () => { for (let i = 0; i < 2; i++) { await tap(dot(), 500); await sleep(1700); } } },
-  { t: "Want another one? The whole shelf at a glance", dwell: 1400, run: async () => { await tap(q('#route .tk[data-w="pasta"] .w'), 500); await sleep(1300); await tap(q("#route [data-oth]")); await sleep(3400); await tap(q("#oBody .opt:nth-child(2)")); await sleep(900); } },
+  { t: "Want another one? The whole shelf at a glance", dwell: 1400, run: async () => { await tap(q('#route [data-k="pasta"] .w'), 500); await sleep(1300); await tap(q("#route [data-oth]")); await sleep(3400); await tap(q("#oBody .opt:nth-child(2)")); await sleep(900); } },
   { t: "Saw something? Scan it, and see where it ranks", dwell: 3200, run: async () => { await tap($("scanBtn")); await sleep(1000); await tap(q('[data-scan="0"]')); await sleep(2700); } },
   { t: "The best one goes on your list", dwell: 600, run: async () => { await tap(q("#srBody .sticky .go")); await sleep(1700); while (dot()) { await tap(dot(), 260); await sleep(880); } } },
   { t: "Your basket, against your usual one", dwell: 3400, run: async () => { await tap($("finish")); } },
