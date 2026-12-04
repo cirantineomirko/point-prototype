@@ -91,7 +91,7 @@
   /* cells */
   .group { background: var(--card); border-radius: 26px; overflow: hidden; }
   .sec { font-size: 20px; font-weight: 700; letter-spacing: -.018em; margin: 26px 4px 10px; }
-  .ring { width: 18px; height: 18px; border-radius: 50%; flex: none; background: var(--iris); -webkit-mask: radial-gradient(circle, transparent 32%, #000 36%); mask: radial-gradient(circle, transparent 32%, #000 36%); }
+  .ring { width: 18px; height: 18px; border-radius: 50%; flex: none; background: var(--iris); -webkit-mask: radial-gradient(circle, transparent 32%, #000 36%); mask: radial-gradient(circle, transparent 32%, #000 36%); } .ring.none { background: #C6CAD6; }
   .wm { display: inline-flex; align-items: baseline; font-family: "DM Sans", var(--ui); font-weight: 700; letter-spacing: -.02em; }
   .wm i { display: inline-block; width: .62em; height: .62em; margin: 0 .03em; border-radius: 50%; background: var(--iris); -webkit-mask: radial-gradient(circle, transparent 30%, #000 34%); mask: radial-gradient(circle, transparent 30%, #000 34%); }
   .bd { display: inline-flex; align-items: center; gap: 5px; height: 26px; padding: 0 9px 0 6px; border-radius: 13px; background: var(--soft); color: var(--blue); font: 700 14px/1 var(--num); letter-spacing: 0; font-variant-numeric: tabular-nums; flex: none; }
@@ -128,9 +128,8 @@
   /* 2 · one list */
   .ttl { display: block; width: 100%; border: 0; outline: 0; background: none; padding: 0; text-overflow: ellipsis; border-radius: 0; }
   .ttl::placeholder { color: var(--ink3); } .ttl.auto::placeholder { color: var(--ink); opacity: 1; }
-  .place { display: flex; align-items: center; gap: 9px; width: 100%; height: 50px; padding: 0 16px; border-radius: 25px; background: var(--card); font-size: 16px; font-weight: 500; margin-bottom: 14px; }
-  .place .pn { flex: none; width: 17px; height: 17px; fill: var(--blue); } .place .shopname { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .place em { font-style: normal; color: var(--ink2); font-size: 15px; white-space: nowrap; } .place em.all { color: var(--blue); font-weight: 600; }
+  .place { position: relative; display: flex; align-items: center; gap: 6px; width: fit-content; height: 30px; padding: 0 12px; border: 1px solid #E3E6EF; border-radius: 15px; background: var(--card); font-size: 13px; font-weight: 600; letter-spacing: 0; white-space: nowrap; margin-bottom: 14px; }
+  .place::after { content: ""; position: absolute; inset: -9px; } .place .pn { flex: none; width: 13px; height: 13px; fill: var(--blue); }
   .it { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 7px 14px 7px 12px; transition: background .2s; --in: 64px; }
   .it .ic { width: 40px; height: 40px; flex: none; } .ic svg { width: 100%; height: 100%; display: block; }
   .it .tx { flex: 1; min-width: 0; overflow-wrap: anywhere; } .it .tx > b { display: block; font-weight: 500; font-size: 18px; }
@@ -139,7 +138,6 @@
   @keyframes itin { from { opacity: 0; transform: translateY(-10px); } }
   @keyframes land { from { opacity: 0; transform: scale(.3); } }
   .it.again { animation: nudge .4s; } @keyframes nudge { 25% { transform: translateX(6px); } 60% { transform: translateX(-4px); } }
-  .it.off .tx > b, .it.off .ic { opacity: .42; } .it .gone { font-size: 13px; color: var(--ink2); }
   .add { position: relative; display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 0 14px 0 12px; }
   .add .addp { width: 40px; height: 40px; display: grid; place-items: center; flex: none; } .add .addp svg { width: 24px; height: 24px; stroke: var(--blue); stroke-width: 2.2; fill: none; stroke-linecap: round; }
   .add input { flex: 1; min-width: 0; height: 58px; border: 0; outline: 0; background: none; font-size: 18px; } .add input::placeholder { color: var(--ink3); }
@@ -164,7 +162,7 @@
 
   /* a product */
   .pk svg { width: 100%; height: 100%; display: block; }
-  .pitem { display: flex; gap: 16px; align-items: center; } .pitem .pk { width: 104px; height: 130px; flex: none; } .pitem .tx { flex: 1; min-width: 0; }
+  .pitem { display: flex; gap: 16px; align-items: center; } .pitem.bare { margin-bottom: 18px; } .pitem .ic { width: 64px; height: 64px; flex: none; } .pitem .pk { width: 104px; height: 130px; flex: none; } .pitem .tx { flex: 1; min-width: 0; }
   .brand { font-size: 13px; font-weight: 600; color: var(--ink2); letter-spacing: 0; } .pitem h3 { font: 700 22px/1.15 var(--ui); letter-spacing: -.018em; margin: 1px 0 4px; overflow-wrap: anywhere; } .pitem p { font-size: 15px; color: var(--ink2); }
   .sring { position: relative; width: 58px; height: 58px; flex: none; } .sring svg { width: 100%; height: 100%; transform: rotate(-90deg); display: block; } .sring b { position: absolute; inset: 0; display: grid; place-items: center; font: 700 20px/1 var(--num); letter-spacing: 0; font-variant-numeric: tabular-nums; }
   .reason { font-size: 15px; line-height: 1.45; color: var(--ink2); margin: 14px 2px 16px; } .reason i { font-style: normal; display: flex; gap: 9px; align-items: flex-start; } .reason i + i { margin-top: 5px; } .reason svg { width: 15px; height: 15px; margin-top: 3px; stroke: var(--blue); stroke-width: 2.8; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -479,15 +477,16 @@ function resolve(word) {
   return { word, f, cat: f.id, pick: own || list[0], best: list[0], own: !!own && own !== list[0] };
 }
 const avg = (a) => (a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null);
-const basket = (l) => avg(words(l).map((w) => score(resolve(w).pick)));
-const open2 = (l) => l && !l.shopped && !l.recipe;
+const open2 = (l) => l && !l.shopped && !l.recipe, toBuy = (l) => !l.shopped || !!l.recipe;
+const none = (l, f) => toBuy(l) && !inStock(f); // nothing verified in the chosen shop, so no score
+const basket = (l) => avg(words(l).filter((w) => !none(l, Food.get(w))).map((w) => score(resolve(w).pick)));
 const nextList = () => { const c = curList(); return open2(c) ? c : st.lists.find((l) => open2(l) && words(l).length); };
 
 const pin = `<svg class="pn" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>`;
 const check = `<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`, plusI = `<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>`;
 const chev = `<svg class="chev" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg>`, xI = `<svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg>`;
 const pack = (p) => `<span class="pk">${FoodArt.pack(p.art, p.b + " " + p.n)}</span>`;
-const bd = (v) => `<span class="bd"><i class="ring"></i>${v}</span>`; // the small score, next to every product
+const bd = (v) => (v === null ? `<i class="ring none" role="img" aria-label="Nothing verified here"></i>` : `<span class="bd"><i class="ring"></i>${v}</span>`); // the small score, next to every product
 
 function sring(v, size, track = "#E6E7EE") {
   const sw = size > 100 ? 14 : size > 70 ? 8 : 6, r = size / 2 - sw / 2 - 1, c = 2 * Math.PI * r, id = "g" + Math.random().toString(36).slice(2, 8);
@@ -647,14 +646,14 @@ function renderHead(l) {
     h = `<button class="rhead" data-meal="${l.recipe}"><span class="rpic">${pancakes(1)}</span><span class="tx"><em>Suggested by Point</em><b>How to make it</b><small>${R.serves} · ${R.makes} ${R.unit}</small></span>${chev}</button>
       <div class="hs swaps">${R.swaps.map(([a, b]) => `<span class="swap"><s>${a}</s> ${b}</span>`).join("")}${bt ? `<span class="swap">One shop makes it ${bt.m} times</span>` : ""}</div>`;
   }
-  if (ws.length && (!l.shopped || l.recipe)) h += `<button class="place" data-shopbtn aria-label="Choose another shop">${pin}<span class="shopname">${esc(shop().n)}</span><em class="${c.have === c.n ? "all" : ""}">${covTx(c)}</em>${chev}</button>`;
+  if (ws.length && toBuy(l)) h += `<button class="place" data-shopbtn aria-label="${esc(shop().n)}, choose another shop">${pin}${esc(shop().n)}</button>`;
   $("listHead").innerHTML = h;
   $("listDock").innerHTML = !ws.length ? "" : l.shopped && !l.recipe ? `<button class="go" id="useAgain">Use this list again</button>` : `<button class="go" id="startBtn">${busy ? `Continue<small>${st.ticked.size} of ${c.have}</small>` : "Ready to shop?"}</button>`;
   if ($("startBtn")) $("startBtn").onclick = startShopping; if ($("useAgain")) $("useAgain").onclick = () => reuse(l);
 }
 function itRow(l, w, i, fresh) {
-  const r = resolve(w), off = open2(l) && !inStock(r.f);
-  return `<button class="it${fresh ? " new" : ""}${off ? " off" : ""}" data-it="${i}" data-k="${esc(norm(w))}"><span class="ic">${Food.icon(r.f.id)}</span><span class="tx"><b>${esc(w)}</b>${addedBy(l, w)}${off ? `<span class="gone">Not at ${short()}</span>` : ""}</span>${bd(score(r.pick))}</button>`;
+  const r = resolve(w);
+  return `<button class="it${fresh ? " new" : ""}" data-it="${i}" data-k="${esc(norm(w))}"><span class="ic">${Food.icon(r.f.id)}</span><span class="tx"><b>${esc(w)}</b>${addedBy(l, w)}</span>${bd(none(l, r.f) ? null : score(r.pick))}</button>`;
 }
 function renderItems(l) { $("items").innerHTML = words(l).map((w, i) => itRow(l, w, i, st.fresh === norm(w))).join(""); }
 $("items").addEventListener("click", (e) => { const b = e.target.closest("[data-it]"); if (b) openItem(+b.dataset.it); });
@@ -737,6 +736,13 @@ const wordAt = () => words(curList()).indexOf(cur);
 function openItem(i) { cur = words(curList())[i]; drawItem(); openSheet("product"); setTimeout(() => fillRing($("pBody").querySelector(".sring"), 900), 220); }
 function drawItem() {
   const l = curList(), r = resolve(cur), p = r.pick, f = r.f, m = l.recipe && packTimes(l, r);
+  if (none(l, f)) { // no product and no score, but the way to one
+    const near = SHOPS.filter((s) => inStock(f, s)).sort((a, b) => km(ME, a.ll) - km(ME, b.ll))[0];
+    $("pBody").innerHTML = `<div class="shead"><h2>${esc(cap(cur))}</h2><button class="x" data-close aria-label="Close">${xI}</button></div>
+      <div class="pitem bare"><span class="ic">${Food.icon(f.id)}</span><div class="tx"><p>Nothing verified at ${short()} yet</p></div><div class="sring"><svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="25" fill="none" stroke="#E6E7EE" stroke-width="6"/></svg></div></div>
+      <button class="btn blue" id="nearBtn">${short(near)} has it</button>${open2(l) ? `<div class="links"><span></span><button id="delBtn">Remove from list</button></div>` : ""}`;
+    $("nearBtn").onclick = () => { closeSheets(); show("shops"); }; if ($("delBtn")) $("delBtn").onclick = () => removeItem(wordAt()); return;
+  }
   $("pBody").innerHTML = `<div class="shead"><h2>${esc(cap(cur))}</h2><button class="x" data-close aria-label="Close">${xI}</button></div>
     <div class="pitem">${pack(p)}<div class="tx"><div class="brand">${esc(p.b)}</div><h3>${esc(p.n)}</h3><p>${p.pk}<br>${chf(p.pr)}</p></div><div class="sring">${sring(score(p), 58)}</div></div>
     <div class="reason">${reasons(p, f).map((t) => `<i>${check}${esc(t)}</i>`).join("")}${m ? `<i>${check}${RECIPES[l.recipe].amt[r.cat][1]} each time, so the pack lasts ${m > 12 ? "more than 12" : m} times</i>` : ""}</div>
