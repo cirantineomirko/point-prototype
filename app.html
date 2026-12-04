@@ -661,7 +661,7 @@ $("items").addEventListener("click", (e) => { const b = e.target.closest("[data-
 // A recipe you bought comes back with only what has run out
 function renderFoot(l) {
   const rs = open2(l) && words(l).length ? restock(l) : null;
-  $("listFoot").innerHTML = rs ? `<div class="again"><h3>${esc(rs.rl.t)} again?</h3>${rs.home.length ? `<p class="cap">Still at home: ${esc(joinAnd(rs.home))}. Add these to use them up before they expire.</p>` : ""}<div class="group">${rs.miss.map((x) => `<div class="it" data-k="${esc(norm(x.w))}"><b>${esc(x.w)}</b>${bd(score(x.r.pick))}<button class="plus" data-re="${esc(x.w)}" aria-label="Add ${esc(x.w)}">${plusI}</button></div>`).join("")}</div></div>` : "";
+  $("listFoot").innerHTML = rs ? `<div class="again"><h3>${esc(rs.rl.t)} again?</h3>${rs.home.length ? `<p class="cap">Still at home: ${esc(joinAnd(rs.home))}. Add these to use them up before they expire.</p>` : ""}<div class="group">${rs.miss.map((x) => `<div class="it" data-k="${esc(norm(x.w))}"><b>${esc(x.w)}</b><button class="plus" data-re="${esc(x.w)}" aria-label="Add ${esc(x.w)}">${plusI}</button></div>`).join("")}</div></div>` : "";
 }
 $("listFoot").addEventListener("click", (e) => {
   const b = e.target.closest("[data-re]"), l = curList(); if (!b || !l) return; b.classList.add("ok"); b.innerHTML = check;
