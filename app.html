@@ -191,18 +191,17 @@
   .opt + .opt::before { content: ""; position: absolute; top: 0; left: 67px; right: 10px; height: .5px; background: rgba(60,60,67,.24); }
   .opt .pk { width: 44px; height: 55px; flex: none; } .opt .tx { flex: 1; min-width: 0; } .opt b { display: block; font-size: 16px; font-weight: 600; line-height: 1.22; } .opt small { display: block; font-size: 13px; color: var(--ink2); letter-spacing: 0; margin-top: 2px; } .opt em { display: inline-flex; align-items: center; gap: 4px; font-style: normal; font-size: 13px; color: var(--blue); font-weight: 600; margin-top: 2px; letter-spacing: 0; } .opt em svg { width: 12px; height: 12px; stroke: currentColor; stroke-width: 3.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
   .opt .num { font: 700 21px/1 var(--num); font-variant-numeric: tabular-nums; letter-spacing: 0; } .opt .num.bl { color: var(--blue); } .opt .addb { height: 34px; padding: 0 14px; border-radius: 17px; background: var(--soft); color: var(--blue); font-size: 15px; font-weight: 600; }
-  .mline { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; min-height: 58px; margin-top: 4px; font-weight: 500; border-top: .5px solid rgba(60,60,67,.24); } .mline small { display: block; font-size: 13px; color: var(--ink2); font-weight: 400; letter-spacing: 0; }
-  .wrow { display: grid; grid-template-columns: 132px 1fr 42px; align-items: center; gap: 12px; min-height: 54px; } .wrow b { text-align: right; font: 600 15px/1 var(--num); color: var(--ink2); font-variant-numeric: tabular-nums; }
-  .wrow input { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; margin: 0; background: none; --v: 50%; }
-  .wrow input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--blue) var(--v), #DDDDE3 var(--v)); } .wrow input::-webkit-slider-thumb { -webkit-appearance: none; width: 38px; height: 24px; margin-top: -9px; border-radius: 12px; background: #fff; box-shadow: 0 2px 8px rgba(11,18,32,.2), 0 0 0 .5px rgba(11,18,32,.08); }
-  .wrow input::-moz-range-track { height: 6px; border-radius: 3px; background: #DDDDE3; } .wrow input::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--blue); } .wrow input::-moz-range-thumb { width: 38px; height: 24px; border: 0; border-radius: 12px; background: #fff; box-shadow: 0 2px 8px rgba(11,18,32,.2); }
-  .wres { min-height: 44px; margin: 8px 0 4px; font-size: 15px; line-height: 1.4; color: var(--ink2); } .wres b { color: var(--ink); font-weight: 600; }
+  .wrow { display: grid; grid-template-columns: 132px 1fr 42px; align-items: center; gap: 12px; min-height: 48px; } .wrow b { text-align: right; font: 600 15px/1 var(--num); color: var(--ink2); font-variant-numeric: tabular-nums; }
+  .wrow input { -webkit-appearance: none; appearance: none; width: 100%; height: 34px; margin: 0; background: none; --a: 50%; --b: 50%; }
+  .wrow input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #DDDDE3 var(--a), var(--blue) var(--a), var(--blue) var(--b), #DDDDE3 var(--b)); } /* blue: how far from Point's weight, in the middle */ .wrow input::-webkit-slider-thumb { -webkit-appearance: none; width: 38px; height: 24px; margin-top: -9px; border-radius: 12px; background: #fff; box-shadow: 0 2px 8px rgba(11,18,32,.2), 0 0 0 .5px rgba(11,18,32,.08); }
+  .wrow input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #DDDDE3 var(--a), var(--blue) var(--a), var(--blue) var(--b), #DDDDE3 var(--b)); } .wrow input::-moz-range-thumb { width: 38px; height: 24px; border: 0; border-radius: 12px; background: #fff; box-shadow: 0 2px 8px rgba(11,18,32,.2); }
+  .wlim { margin: 6px 0 0; } @media (max-width: 360px) { .wrow { grid-template-columns: 118px 1fr 38px; gap: 9px; } .wrow span { font-size: 15px; } } /* a longer slider on the smallest phones */ .wres { min-height: 44px; margin: 8px 0 4px; font-size: 15px; line-height: 1.4; color: var(--ink2); } .wres b { color: var(--ink); font-weight: 600; }
 
   /* proof: midnight */
   .sheet.dark { background: radial-gradient(120% 70% at 20% 0%, #16245E 0%, #0A1236 45%, var(--mid) 100%); color: #fff; } .dark .grab { background: rgba(255,255,255,.3); } .dark .x { background: rgba(255,255,255,.16); } .dark .x svg { stroke: #fff; }
   .phero { display: flex; gap: 16px; align-items: center; margin: 0 0 14px; } .phero .sring { width: 84px; height: 84px; } .phero .sring b { font-size: 28px; } .phero > div:last-child { min-width: 0; } .kick { font-size: 13px; color: #8FD8FF; font-weight: 600; } .phero h3 { font-size: 20px; margin: 2px 0; line-height: 1.2; } .phero p { font-size: 14px; color: rgba(255,255,255,.75); }
   .lab { font-size: 15px; font-weight: 600; margin: 18px 0 4px; } .why { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: .5px solid rgba(255,255,255,.16); font-size: 15px; } .why span:first-child { color: rgba(255,255,255,.7); flex: none; } .why span:last-child { text-align: right; }
-  .dimrow { display: grid; grid-template-columns: 92px 1fr 28px; align-items: center; gap: 10px; padding: 6px 0; font-size: 15px; } .dimrow span:first-child { color: rgba(255,255,255,.75); } .dimrow .bar2 { height: 6px; border-radius: 3px; background: rgba(255,255,255,.14); overflow: hidden; } .dimrow .bar2 i { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, #1F6BFF, #7B5CFF); transition: width .9s var(--spring); } .dimrow b { text-align: right; font: 700 15px/1 var(--num); }
+  .dimrow { display: grid; grid-template-columns: 150px 1fr 28px; align-items: center; gap: 10px; padding: 6px 0; font-size: 15px; } .dimrow span:first-child { color: rgba(255,255,255,.75); } .dimrow small { margin-left: 6px; font-size: 12px; color: rgba(255,255,255,.5); font-variant-numeric: tabular-nums; } .dimrow .bar2 { height: 6px; border-radius: 3px; background: rgba(255,255,255,.14); overflow: hidden; } .dimrow .bar2 i { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, #1F6BFF, #7B5CFF); transition: width .9s var(--spring); } .dimrow b { text-align: right; font: 700 15px/1 var(--num); }
   .chk { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 15px; opacity: .3; transition: opacity .35s; } .chk.ok { opacity: 1; } .chk i { width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,.15); display: grid; place-items: center; flex: none; transition: background .3s; } .chk.ok i { background: var(--blue); } .chk i svg { width: 12px; height: 12px; stroke: #fff; fill: none; stroke-width: 3.4; opacity: 0; transition: opacity .3s; } .chk.ok i svg { opacity: 1; } .chk b { font-weight: 600; flex: 1; } .chk small { color: rgba(255,255,255,.72); font-size: 13px; text-align: right; }
   .pnote { font-size: 13px; color: rgba(255,255,255,.75); margin: 10px 0 0; line-height: 1.45; letter-spacing: 0; } .sim { display: inline-block; font-size: 12px; color: rgba(255,255,255,.88); border: .5px solid rgba(255,255,255,.4); border-radius: 10px; padding: 3px 9px; margin: 2px 0 6px; }
 
@@ -434,10 +433,11 @@ const SHOPS = [
 ];
 const ME = [47.4253, 9.3765]; // Marktplatz, St. Gallen
 
-// What every product is scored on, and how a person says it
-const DIMS = [["energy", "Energy"], ["water", "Water"], ["pack", "Packaging"], ["transport", "Transport"]];
-const CARE = [["energy", "Clean energy"], ["water", "Little water"], ["pack", "Little packaging"], ["transport", "Short transport"]];
-const GOALS = [["all", "Point score"], ["transport", "Km 0"], ["pack", "Less packaging"], ["water", "Less water"], ["energy", "Clean energy"]];
+// What every product is scored on: the nine parts of the Leland model with Point's weights, as in Point's open formulas, and how a person says each one
+const PARTS = [["climate", "Climate", "Less CO₂", 22], ["fair", "Fairness", "Fair pay", 14], ["pollut", "Other pollutants", "Less pollution", 12], ["land", "Land", "Less land", 12], ["water", "Water", "Less water", 10],
+  ["bio", "Biodiversity", "Biodiversity", 10], ["soil", "Soil", "Healthy soil", 8], ["energy", "Energy", "Clean energy", 6], ["syn", "Synergy", "Circular farming", 6]];
+// Choose another sorts on Point's weights, on one part alone, or on the distance travelled (Km 0)
+const GOALS = [["all", "Point weights"], ...PARTS.map(([k, , t]) => [k, t]), ["km0", "Km 0"]];
 const SAME = 5;   // points: this close to the best counts as virtually the same (illustrative)
 const USUAL = 74; // illustrative: average score of this user's usual basket
 const PASTA = new Set(["pasta", "spaghetti", "linguine", "penne", "rigatoni", "fusilli", "farfalle", "tagliatelle", "lasagne", "macaroni", "orecchiette"]);
@@ -463,7 +463,7 @@ const joinAnd = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + 
 const base = (f) => f.id.split(".")[0]; // "olives.2" is one kind of olives
 const today = new Date(), DAY = 864e5;
 const ago2 = (d) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - d, 18, 30).getTime(), dayOf = (t) => new Date(t).toLocaleDateString("en-GB", { weekday: "long" });
-const EVEN = () => ({ energy: 50, water: 50, pack: 50, transport: 50 });
+const POINT = () => Object.fromEntries(PARTS.map(([k, , , w]) => [k, w])), PW = POINT(); // Point's weights: where everyone starts
 const START = () => [
   { id: "w", t: "Weekly shop", w: ["pasta", "oranges", "apples", "olive oil"], share: ["ma", "so"], by: { "olive oil": "ma", oranges: "so" } },
   { id: "f", t: "Friday dinner", w: ["spaghetti", "cherry tomatoes", "parmesan"], share: ["ma"], by: { "cherry tomatoes": "ma" } },
@@ -472,18 +472,29 @@ const START = () => [
   { id: "l", t: dayOf(ago2(3)) + "’s list", w: ["bread", "eggs", "milk", "gruyère", "potatoes", "carrots", "smoothie", "chocolate"], shopped: true, prev: true, boughtAt: ago2(3) },
   { id: "e", t: "Raclette evening", w: ["raclette", "potatoes", "gherkins", "white wine"], shopped: true, eaten: true, boughtAt: ago2(5) },
 ];
-const st = { shop: "nm", cur: null, lists: START(), pick: {}, care: EVEN(), ticked: new Set(), trip: null, you: null, last: null, weekDone: false, meal: null };
+const st = { shop: "nm", cur: null, lists: START(), pick: {}, care: POINT(), ticked: new Set(), trip: null, you: null, last: null, weekDone: false, meal: null };
 const hist = ["lists"];
 let playing = false;
 const curList = () => st.lists.find((l) => l.id === st.cur);
 const shop = (id = st.shop) => SHOPS.find((s) => s.id === id), short = (s = shop()) => s.n.replace("Migros ", "");
 const inStock = (f, s = shop()) => Food.rng("cgl" + s.id + base(f))() >= s.gap; // illustrative: the bigger the gap, the more is missing
 
-// The Point score is the plain average of the four dimensions: the same for everyone (open formula).
-const score = (p, g = "all") => (g === "all" ? Math.round(DIMS.reduce((s, [k]) => s + p.d[k], 0) / DIMS.length) : g === "you" ? Math.round(fit(p)) : p.d[g]);
+// A product's nine parts (illustrative). Water and energy are its own facts; the other seven are drawn around them,
+// so that with Point's weights they give the very score the product had before the nine parts came in.
+const mix = (x, c) => { let t = 0, l = 0; PARTS.forEach(([k]) => { t += c[k]; l += c[k] * Math.log(Math.max(10, x[k])); }); return Math.exp(l / t); }; // weighted geometric mean, floor 10, as in the Leland model
+function parts(p) {
+  if (p.nine) return p.nine;
+  const d = p.d, s = Math.round((d.energy + d.water + d.pack + d.transport) / 4), r = Food.rng("nine" + p.id), n = () => (r() - 0.5) * 14, k = (v) => Math.max(12, Math.min(99, Math.round(v)));
+  const x = { climate: k(0.45 * d.transport + 0.3 * d.pack + 0.25 * d.energy + n()), fair: k(s + n()), pollut: k(0.5 * d.pack + 0.5 * s + n()), land: k(s + n()), water: d.water, bio: k(s + n()), soil: k(s + n()), energy: d.energy, syn: k(s + n()) };
+  const free = ["climate", "fair", "pollut", "land", "bio", "soil", "syn"];
+  for (let i = 0; i < 3000 && Math.abs(mix(x, PW) - s) > 0.4; i++) { const f = free[i % free.length], v = x[f] + Math.sign(s - mix(x, PW)); if (v >= 12 && v <= 99) x[f] = v; }
+  return (p.nine = x);
+}
+// The Point score: the nine parts with Point's weights, the same for everyone (open formula).
+const score = (p, g = "all") => (g === "all" ? Math.round(mix(parts(p), PW)) : g === "you" ? Math.round(fit(p)) : g === "km0" ? p.d.transport : parts(p)[g]);
 // What a person cares about decides which product Point picks for them. It never changes a score.
-const fit = (p, c = st.care) => { const t = DIMS.reduce((s, [k]) => s + c[k], 0); return t ? DIMS.reduce((s, [k]) => s + c[k] * p.d[k], 0) / t : DIMS.reduce((s, [k]) => s + p.d[k], 0) / 4; };
-const even = (c = st.care) => new Set(DIMS.map(([k]) => c[k])).size === 1;
+const fit = (p, c = st.care) => mix(parts(p), c);
+const same = (c = st.care) => PARTS.every(([k, , , w]) => c[k] === w); // still Point's weights?
 const ranked = (id, c) => Food.shelf(Food.FOODS[id]).slice().sort((a, b) => fit(b, c) - fit(a, c));
 // What Point answers for one word: one product. A choice you made yourself is remembered.
 function resolve(word) {
@@ -867,8 +878,8 @@ const numOf = (p) => { const m = /number (\d+)/.exec(p.h); return m && +m[1]; };
 // ===================== Choose another: the whole shelf at a glance =====================
 let goal = "all";
 function openOthers() {
-  const f = resolve(cur).f; goal = even() ? "all" : "you"; $("oTitle").textContent = "Other " + low(f.name);
-  $("oGoals").innerHTML = (even() ? [] : [["you", "For you"]]).concat(GOALS).map(([k, t]) => `<button class="goal" data-goal="${k}">${t}</button>`).join(""); $("oGoals").scrollLeft = 0;
+  const f = resolve(cur).f; goal = same() ? "all" : "you"; $("oTitle").textContent = "Other " + low(f.name);
+  $("oGoals").innerHTML = (same() ? [] : [["you", "For you"]]).concat(GOALS).map(([k, t]) => `<button class="goal" data-goal="${k}">${t}</button>`).join(""); $("oGoals").scrollLeft = 0;
   drawOthers(); openSheet("others");
 }
 $("oGoals").addEventListener("click", (e) => { const b = e.target.closest("[data-goal]"); if (b) { goal = b.dataset.goal; flip($("oBody"), ".opt", drawOthers); } });
@@ -878,8 +889,7 @@ function drawOthers() {
   const cells = list.map((p, i) => `<span class="${i ? (i < k ? "near" : "") : "best"}" style="animation-delay:${i * 45}ms">${v[i]}</span>`);
   $("oRank").innerHTML = `<div class="rank"><h3>${k > 1 ? `<em class="blue">Top ${k}</em>: pick the one you like` : `<em class="blue">Clear best</em>${on}`}</h3><p>${k > 1 ? `Within ${SAME} points of each other${on}, so virtually the same for the planet.` : `The next one is more than ${SAME} points lower.`}</p>
     <div class="strip${k > 1 ? " banded" : ""}">${k > 1 ? `<div class="band" style="flex:${k}">${cells.slice(0, k).join("")}</div>${cells.slice(k).join("")}` : cells.join("")}</div><div class="strip-l">${k > 1 ? `<span class="bl">virtually the same</span>` : `<span>best</span>`}<span>${list.length} on this shelf</span></div></div>`;
-  $("oBody").innerHTML = list.map((p, i) => `<button class="opt" data-p="${p.id}" data-k="${p.id}">${pack(p)}<span class="tx"><b>${esc(p.b)} · ${esc(p.n)}</b><small>${p.pk} · ${chf(p.pr)}</small>${p === r.pick ? `<em>${check}${r.own ? "Your pick" : "Point’s pick"}</em>` : ""}</span><span class="num${i < k ? " bl" : ""}">${v[i]}</span></button>`).join("")
-    + `<button class="mline" data-care><span>What matters to you<small>Point follows it for everything you buy</small></span>${chev}</button>`;
+  $("oBody").innerHTML = list.map((p, i) => `<button class="opt" data-p="${p.id}" data-k="${p.id}">${pack(p)}<span class="tx"><b>${esc(p.b)} · ${esc(p.n)}</b><small>${p.pk} · ${chf(p.pr)}</small>${p === r.pick ? `<em>${check}${r.own ? "Your pick" : "Point’s pick"}</em>` : ""}</span><span class="num${i < k ? " bl" : ""}">${v[i]}</span></button>`).join("");
 }
 $("oBody").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b) choose(b.dataset.p); });
 function choose(pid) {
@@ -887,29 +897,35 @@ function choose(pid) {
   drawOthers(); setTimeout(() => { if (document.body.dataset.screen === "shop") { closeSheets(); refresh(); } else { drawItem(); openSheet("product"); fillRing($("pBody").querySelector(".sring"), 500); refresh(); } }, 380);
 }
 
-// ===================== What matters to you: one setting for everything =====================
-let careFrom = false; // came from "Choose another"?
-function openCare() { const o = document.querySelector(".sheet.on"); careFrom = !!o && o.id === "others"; drawCare(); openSheet("care"); }
-$("careDone").onclick = () => { refresh(); if (careFrom) openOthers(); else closeSheets(); if ($("you").classList.contains("on")) renderYou(); };
+// ===================== What matters to you: one setting for everything, in the profile =====================
+// It starts from Point's weights. Each slider goes from half to double one weight, so no single one takes over.
+const shares = (c) => { // in percent, adding up to 100
+  const t = PARTS.reduce((s, [k]) => s + c[k], 0), raw = PARTS.map(([k]) => [k, (100 * c[k]) / t]), out = Object.fromEntries(raw.map(([k, v]) => [k, Math.floor(v + 1e-9)]));
+  let left = 100 - Object.values(out).reduce((a, b) => a + b, 0); raw.sort((a, b) => (b[1] % 1) - (a[1] % 1)).forEach(([k]) => { if (left > 0) { out[k]++; left--; } }); return out;
+};
+function openCare() { drawCare(); openSheet("care"); }
+$("careDone").onclick = () => { refresh(); closeSheets(); if ($("you").classList.contains("on")) renderYou(); };
 function drawCare() {
   const l = nextList(), ws = l ? words(l) : [];
-  $("cBody").innerHTML = CARE.map(([k, t]) => `<label class="wrow"><span>${t}</span><input type="range" min="0" max="100" value="${st.care[k]}" data-c="${k}" style="--v:${st.care[k]}%" aria-label="${t}"><b></b></label>`).join("") + `<p class="wres" id="wres"></p><button class="btn" id="careEven">Back to equal</button>`;
+  $("cBody").innerHTML = PARTS.map(([k, , t, w]) => `<label class="wrow"><span>${t}</span><input type="range" min="-100" max="100" value="${Math.round(100 * Math.log2(st.care[k] / w))}" data-c="${k}" aria-label="${t}"><b></b></label>`).join("")
+    + `<p class="cap wlim">Each can go from half to double Point’s weight, so no single one takes over.</p><p class="wres" id="wres"></p><button class="btn" id="careEven">Back to Point’s weights</button>`;
   const upd = () => {
-    const t = DIMS.reduce((s, [k]) => s + st.care[k], 0) || 1; let left = 100;
-    $$("#cBody [data-c]").forEach((r, i, a) => { const v = st.care[r.dataset.c], pc = i === a.length - 1 ? left : Math.round((100 * v) / t); left -= pc; r.style.setProperty("--v", v + "%"); r.nextElementSibling.textContent = Math.max(0, pc) + "%"; });
-    const ch = ws.filter((w) => { const id = Food.get(w).id; return !st.pick[id] && ranked(id)[0].id !== ranked(id, EVEN())[0].id; });
+    const pc = shares(st.care);
+    $$("#cBody [data-c]").forEach((r) => { const v = +r.value; r.style.setProperty("--a", 50 + Math.min(0, v) / 2 + "%"); r.style.setProperty("--b", 50 + Math.max(0, v) / 2 + "%"); r.nextElementSibling.textContent = pc[r.dataset.c] + "%"; });
+    const ch = ws.filter((w) => { const id = Food.get(w).id; return !st.pick[id] && ranked(id)[0].id !== ranked(id, PW)[0].id; });
     $("wres").innerHTML = !ws.length ? "" : ch.length ? `Point now picks another product for <b>${esc(joinAnd(ch))}</b>.` : `Point picks the same products for you.`;
+    $("careEven").disabled = same();
   };
-  $$("#cBody [data-c]").forEach((r) => (r.oninput = () => { st.care[r.dataset.c] = +r.value; upd(); }));
-  $("careEven").onclick = () => { st.care = EVEN(); drawCare(); }; upd();
+  $$("#cBody [data-c]").forEach((r) => (r.oninput = () => { const k = r.dataset.c; if (Math.abs(+r.value) <= 6) r.value = 0; st.care[k] = +r.value ? PW[k] * 2 ** (+r.value / 100) : PW[k]; upd(); })); // a small catch at Point's own weight
+  $("careEven").onclick = () => { st.care = POINT(); drawCare(); }; upd();
 }
 let proofTok = 0;
 function openProof(r) {
   const p = r.pick, s = score(p), n = Food.shelf(r.f).length;
   $("proofBody").innerHTML = `<div class="phero"><div class="sring">${sring(s, 84, "rgba(255,255,255,.14)")}</div><div><div class="kick">${esc(p.b)}</div><h3>${esc(p.n)}</h3><p>${r.own ? "You chose this one yourself" : `The best of ${n} on this shelf`}</p></div></div>
     ${p.why.map(([a, b]) => `<div class="why"><span>${a}</span><span>${esc(b)}</span></div>`).join("")}
-    <div class="lab">The score</div>${DIMS.map(([k, t]) => `<div class="dimrow"><span>${t}</span><span class="bar2"><i data-w="${p.d[k]}"></i></span><b>${p.d[k]}</b></div>`).join("")}
-    <p class="pnote" style="margin-top:6px">The average of the four, the same for everyone. The formula is open.</p>
+    <div class="lab">The score</div>${PARTS.map(([k, t, , w]) => `<div class="dimrow"><span>${t}<small>${w}%</small></span><span class="bar2"><i data-w="${parts(p)[k]}"></i></span><b>${parts(p)[k]}</b></div>`).join("")}
+    <p class="pnote" style="margin-top:6px">Nine parts with Point’s weights, the same for everyone. The formula is open; the values here are illustrative.</p>
     <div class="lab">Proof</div><span class="sim">Simulated in this prototype · planned design</span>
     <div class="chk"><i>${check}</i><b>Open formula</b><small>anyone can rerun it</small></div><div class="chk"><i>${check}</i><b>Audited data</b><small>independent auditor, at the source</small></div><div class="chk"><i>${check}</i><b>Zero-knowledge proof</b><small id="zkT">checking…</small></div>
     <p class="pnote">The producer’s private data never leaves the audit. Your phone checks the proof, not the data.</p>`;
@@ -1488,10 +1504,10 @@ function lbRows() {
 function renderYou() {
   updateMe(); const s = streakNow(), done = !!st.weekDone, pct = Math.round((100 * GM.chal.done) / GM.chal.goal), cur = done && st.last ? st.last.b : null, vals = [...GM.weeks, cur], latest = cur ?? GM.weeks[GM.weeks.length - 1];
   const dots = Array.from({ length: 7 }, (_, i) => `<i class="${7 - i <= GM.streak ? "on" : ""}">${7 - i <= GM.streak ? check : ""}</i>`).join("") + (done ? `<i class="on">${check}</i>` : `<i class="now"></i>`);
-  const w = DIMS.map(([k]) => st.care[k]), top = CARE.filter(([k]) => st.care[k] === Math.max(...w)).map(([, t]) => low(t));
+  const up = PARTS.filter(([k, , , w]) => st.care[k] > w).sort((a, b) => st.care[b[0]] / b[3] - st.care[a[0]] / a[3]).map(([, , t]) => low(t)).slice(0, 2);
   const bars = vals.map((v, i) => { const last = i === vals.length - 1; return `<div class="${last ? (v === null ? "wait" : "cur") : ""}"><b>${v === null ? "?" : v}</b><span style="height:${v === null ? 40 : Math.max(8, Math.round(((v - 55) / 40) * 100))}%"></span>${last ? "now" : dmy(weekStart(7 - i))}</div>`; }).join("");
   $("youBody").innerHTML = `<div class="g-hero"><div class="row">${flameSVG()}<div class="num">${s}<small>week streak</small></div></div><div class="g-weeks" aria-label="The last eight weeks">${dots}</div><p>${done ? `Shop next week to make it ${s + 1}.` : `Shop this week to make it ${s + 1}.`}</p></div>
-    <div class="group"><button class="srow" data-care><span class="tx"><b>What matters to you</b><small>${top.length === 4 ? "Everything counts the same" : "Most of all " + joinAnd(top)}</small></span>${chev}</button></div>
+    <div class="group"><button class="srow" data-care><span class="tx"><b>What matters to you</b><small>${same() ? "Point’s weights" : up.length ? cap(joinAnd(up)) + (up.length > 1 ? " count more" : " counts more") : "Your own weights"}</small></span>${chev}</button></div>
     <h2 class="h2">Leaderboard</h2><div class="g-seg" role="tablist">${[["friends", "Friends"], ["teams", "Campus Cup"], ["cities", "Cities"]].map(([k, t]) => `<button role="tab" data-lb="${k}" aria-selected="${GM.tab === k}">${t}</button>`).join("")}</div><div class="group g-lb">${lbRows()}</div><p class="cap g-cap">Points gained on your own usual basket this week.</p>
     <div class="group g-lb" style="margin-top:14px">${GM.posts.map((p, i) => `<div class="g-row"><i class="av lg" style="background:${p.c}">${p.n[0]}</i><div class="tx wrap"><b>${p.n}</b> ${p.txt}<small>${p.t}</small></div>${kudoBtn("p" + i, p.k)}</div>`).join("")}</div>
     <h2 class="h2">December challenge</h2><div class="group g-pad g-chal"><h3>Pasta month</h3><p class="cap">Pick one of the best pastas on the shelf, three times.</p><div class="g-prog"><i style="width:${pct}%"></i></div><small>${GM.chal.done >= GM.chal.goal ? "Done. You earned Pasta pro" : `${GM.chal.done} of ${GM.chal.goal}`}</small></div>
@@ -1526,7 +1542,7 @@ const enter = (el) => el.dispatchEvent(new KeyboardEvent("keydown", { key: "Ente
 const scrollTo2 = (el, box) => box.scrollTo({ top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - 120, behavior: "smooth" });
 function fresh() { // everything as it was at the beginning
   closeSheets(); closeStory(); outro.classList.remove("on"); toastEl.classList.remove("on"); scanTok++; find.value = "";
-  Object.assign(st, { shop: "nm", pick: {}, care: EVEN(), ticked: new Set(), trip: null, you: null, sect: null, weekDone: false, last: null, meal: null, eat: 2, lists: START() }); Object.assign(GM, { tab: "friends", chal: { done: 2, goal: 3 }, kudos: new Set(), fresh: null });
+  Object.assign(st, { shop: "nm", pick: {}, care: POINT(), ticked: new Set(), trip: null, you: null, sect: null, weekDone: false, last: null, meal: null, eat: 2, lists: START() }); Object.assign(GM, { tab: "friends", chal: { done: 2, goal: 3 }, kudos: new Set(), fresh: null });
 }
 function resetDemo() { fresh(); st.shop = "si"; st.lists = st.lists.filter((l) => l.id !== "w"); home(true); }
 // Each step ends on a screen worth talking about. The pause after it is the auto-play dwell.
@@ -1601,12 +1617,12 @@ document.fonts && document.fonts.ready.then(() => document.body.dataset.screen =
 (function () { // links to one screen: #list, #shop, #diet …
   const h = location.hash.slice(1), go = {
     demo: () => setTimeout(demo, 800), recipe: () => openList("r"), you: () => show("you"), diet: () => show("diet"), meal: () => openMeal("pancakes"), story: () => { openMeal("pancakes"); openStory(); }, sticker: () => { go.story(); q('[data-kind="arc"]').click(); }, new: newList,
-    list: () => openList("w"), family: () => { go.list(); openFamily(); }, product: () => { go.list(); openItem(0); }, others: () => { go.product(); openOthers(); }, care: () => { go.list(); openCare(); }, proof: () => { go.list(); cur = "pasta"; openProof(resolve(cur)); }, shops: () => { go.list(); show("shops"); },
+    list: () => openList("w"), family: () => { go.list(); openFamily(); }, product: () => { go.list(); openItem(0); }, others: () => { go.product(); openOthers(); }, care: () => { go.you(); openCare(); }, proof: () => { go.list(); cur = "pasta"; openProof(resolve(cur)); }, shops: () => { go.list(); show("shops"); },
     shop: () => { go.list(); startShopping(); }, find: () => go.shop(), scan: () => { go.shop(); openScan(); }, scanned: () => { go.shop(); openScanResult(SCANNABLE[0], Food.shelf(Food.FOODS.olives)[4]); }, done: () => { go.shop(); words(curList()).forEach((_, i) => st.ticked.add(i)); finish(); },
   };
   if (go[h]) return go[h]();
   try { // back on your phone: where you left off
-    const s = PHONE && JSON.parse(sessionStorage.getItem(SAVE)); if (!s || !s.lists) return; KEEP.forEach((k) => (st[k] = s[k])); st.ticked = new Set(s.ticked); home(true);
+    const s = PHONE && JSON.parse(sessionStorage.getItem(SAVE)); if (!s || !s.lists) return; KEEP.forEach((k) => (st[k] = s[k])); if (!st.care || PARTS.some(([k]) => !(st.care[k] > 0))) st.care = POINT(); st.ticked = new Set(s.ticked); home(true);
     if (s.screen === "diet" || s.screen === "meal") { show("diet", true, true); if (s.screen === "meal" && st.meal) show("meal", true, true); } else if (s.cur && st.lists.some((l) => l.id === s.cur) && ["list", "shop"].includes(s.screen)) { openList(s.cur); if (s.screen === "shop" && st.trip === s.cur) startShopping(); }
   } catch (e) {}
 })();
