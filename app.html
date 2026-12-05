@@ -419,9 +419,10 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="food-art.js?v=33"></script>
-<script src="food-data.js?v=33"></script>
-<script src="food-meals.js?v=33"></script>
+<script src="food-art.js?v=34"></script>
+<script src="food-data.js?v=34"></script>
+<script src="food-meals.js?v=34"></script>
+<script src="food-dishes.js?v=34"></script>
 <script>
 // ===================== Shops (real Migros supermarkets in St. Gallen, filialen.migros.ch, checked 6 Nov 2026) =====================
 const SHOPS = [
@@ -1273,34 +1274,15 @@ function cook(m, home = pantry()) {
 }
 const heart = (c) => (c.first.length && !c.miss.length && !c.list.length ? `<small class="am">Uses up the ${esc(low(c.first[0].f.name))}</small>` : !c.miss.length && !c.list.length ? `<small class="ok">${check}You have everything</small>` : c.miss.length ? `<small>You need ${esc(joinAnd(c.miss.map((r) => low(r.f.name))))}</small>` : `<small>${esc(cap(joinAnd(c.list.map((r) => low(r.f.name)))))}: on your list</small>`);
 
-// ---- a drawing of any dish, from its own ingredients ----
-const TINT = { y: ["#FFEBBE", "#FFD480"], g: ["#E0F3D4", "#AFDDA0"], r: ["#FFDFD6", "#FFB8A4"], b: ["#DBE9FF", "#AECBFF"], o: ["#FFE5C8", "#FFC38A"], v: ["#EBE3FF", "#C9BAFF"] };
-let dishNo = 0;
-function dish(c, v = c.m.v) {
-  if (c.m.id === "pancakes") return pancakes();
-  const [a, b] = TINT[c.m.c], id = "d" + dishNo++, ids = c.rows.filter((r) => !["taste", "oil", "flour"].includes(r.f.diet) || c.rows.length < 3).slice(0, 4).map((r) => r.f.id), up = v === "board" ? 16 : 0;
-  const P = [[0, 100, 112, 0], [-66, 116, 88, -15], [66, 114, 70, 13], [32, 66, 64, 10]], one = (i) => { const [x, y, s, t] = P[i]; return `<g transform="translate(${180 + x} ${y + up}) rotate(${t})">${Food.icon(ids[i]).replace("<svg ", `<svg x="${-s / 2}" y="${-s / 2}" width="${s}" height="${s}" `)}</g>`; };
-  const food = [3, 2, 1, 0].filter((i) => ids[i]).map(one).join(""), bg = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient><linearGradient id="${id}w" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${v === "pan" ? "#4B5063" : "#fff"}"/><stop offset="1" stop-color="${v === "pan" ? "#2B2E3C" : "#E6E7EF"}"/></linearGradient></defs><rect x="-400" y="-300" width="1160" height="900" fill="url(#${id})"/>`;
-  const in2 = v === "board" ? `<ellipse cx="180" cy="196" rx="140" ry="10" fill="#4A2E08" opacity=".13"/><path d="M74 138h212q10 0 15 9l20 32q6 12-9 12H48q-15 0-9-12l20-32q5-9 15-9z" fill="#E2B27C"/><path d="M36 183q2 8 12 8h264q10 0 12-8v8q0 8-10 8H46q-10 0-10-8z" fill="#BF8C55"/>${food}`
-    : v === "pan" ? `<ellipse cx="172" cy="200" rx="96" ry="9" fill="#2A1E08" opacity=".15"/><path d="M286 132l66-12q14-2 15 7t-11 11l-68 14z" fill="#3A3E4E"/><ellipse cx="174" cy="132" rx="126" ry="27" fill="#5B6075"/><ellipse cx="174" cy="134" rx="114" ry="22" fill="#3B3F50"/>${food}<path d="M48 132A126 27 0 0 0 300 132C298 168 272 196 222 196H126C76 196 50 168 48 132Z" fill="url(#${id}w)"/><path d="M48 132A126 27 0 0 0 300 132" fill="none" stroke="#6D738A" stroke-width="3"/>`
-    : `<ellipse cx="180" cy="210" rx="88" ry="8" fill="#4A2E08" opacity=".13"/><ellipse cx="180" cy="124" rx="126" ry="26" fill="#D5D7E2"/>${food}<path d="M54 124A126 26 0 0 0 306 124C306 182 252 208 180 208C108 208 54 182 54 124Z" fill="url(#${id}w)"/><path d="M54 124A126 26 0 0 0 306 124" fill="none" stroke="#fff" stroke-width="3"/>`;
-  return `<svg viewBox="0 0 360 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${bg}${in2}</svg>`;
-}
-// The pancakes have a drawing of their own, the same one from the list to the recipe. The photo is only for the story.
-function pancakes(small) {
-  const box = small ? "52 11 256 256" : "0 0 360 230", r = small ? 114 : 138, id = "d" + dishNo++, [a, b] = TINT.b, yog = "M104 113C108 98 140 94 180 94S254 98 258 112C260 121 249 122 246 127C243 133 246 146 236 146S230 131 222 129C212 126 200 132 186 132C176 132 176 152 165 152S156 134 148 129C138 124 102 124 104 113Z";
-  const edge = (l, r, y, c) => `<path d="M${l} ${y}C${l - 5} ${y + 5} ${l - 4} ${y + 12} ${l + 5} ${y + 15}A97 17 0 0 0 ${r - 5} ${y + 15}C${r + 4} ${y + 12} ${r + 5} ${y + 5} ${r} ${y}z" fill="${c}"/>`;
-  const cake = ([x, y, w]) => edge(x - w + 2, x + w - 2, y + 3, "#C47F3A") + edge(x - w, x + w, y, "#F9DFAE") + `<ellipse cx="${x}" cy="${y}" rx="${w}" ry="17" fill="#D9964C"/>`;
-  const slice = (x, y, t, k = 1) => `<g transform="translate(${x} ${y}) rotate(${t}) scale(${k})"><ellipse cy="6" rx="22" ry="14" fill="#DDBB62"/><ellipse rx="22" ry="14" fill="#FFF5D4"/><ellipse rx="15" ry="9" fill="#FBE6A4"/><path d="M0-5v3M-5 3l3-1.6M5 3l-3-1.6" stroke="#C99A4E" stroke-width="2.4" stroke-linecap="round"/></g>`;
-  return `<svg viewBox="${box}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect x="-400" y="-300" width="1160" height="900" fill="url(#${id})"/>
-    <ellipse cx="180" cy="206" rx="${r * 0.8}" ry="7" fill="#1E2A55" opacity=".13"/><ellipse cx="180" cy="190" rx="${r}" ry="20" fill="#BFC6DA"/><ellipse cx="180" cy="186" rx="${r}" ry="20" fill="#fff"/><ellipse cx="180" cy="187" rx="${r * 0.81}" ry="14" fill="#E3E7F1"/>
-    <g transform="translate(-14.4 -17.4) scale(1.08)">${[[180, 168, 97], [184, 150, 95], [177, 132, 96], [181, 114, 94]].map(cake).join("")}<ellipse cx="181" cy="113" rx="85" ry="13.5" fill="#E9AD64"/><path d="${yog}" fill="#A8641F" opacity=".35" transform="translate(0 3.5)"/><path d="${yog}" fill="#fff"/><path d="M165 147q-4.5 0-5.5-6M236 141.5q-4 0-4.5-5" fill="none" stroke="#DCE1EE" stroke-width="3" stroke-linecap="round"/>${slice(143, 105, -9) + slice(217, 105, 9) + slice(180, 92, 0, 1.1)}</g></svg>`;
-}
+// ---- every dish has a drawing of its own (food-dishes.js): the same on the card, in the recipe and in the story ----
+const dish = (c) => Dishes.svg(c.m.id);
+// The pancakes are also the picture of their list, on a smaller plate. The photo is only for the story.
+const pancakes = (small) => Dishes.svg("pancakes", small ? "52 11 256 256" : "0 0 360 230", { small });
 
 function renderDiet() {
   const home = pantry(), all = MEALS.map((m) => cook(m, home)), show1 = home.filter((x) => !["taste", "oil", "hot", "water", "protein"].includes(x.f.diet));
-  const sect = (k, t) => { // pancakes are Point's suggestion: they stay in view even if something is missing
-    const a = all.filter((c) => c.m.m === k && (c.miss.length < 2 || c.m.id === "pancakes")).sort((x, y) => (y.m.id === "pancakes") - (x.m.id === "pancakes") || x.rank - y.rank), seen = new Set(), list = a.filter((c) => !seen.has(c.t) && seen.add(c.t)).slice(0, 6);
+  const sect = (k, t) => { // all six stay in view, with what is missing; Point's pancakes come first
+    const a = all.filter((c) => c.m.m === k).sort((x, y) => (y.m.id === "pancakes") - (x.m.id === "pancakes") || x.rank - y.rank), seen = new Set(), list = a.filter((c) => !seen.has(c.t) && seen.add(c.t)).slice(0, 6);
     return list.length ? `<h2 class="h2">${t}</h2><div class="hs cards">${list.map((c) => `<button class="mcard" data-meal="${c.m.id}"><span class="mpic">${dish(c)}</span>${bd(c.s)}<span class="ml"><b>${esc(c.t)}</b>${heart(c)}</span></button>`).join("")}</div>` : "";
   };
   $("dietBody").innerHTML = (show1.length ? `<div class="hs home">${show1.slice(0, 14).map((x) => `<button class="hm${soon(x) ? " am" : ""}" data-food="${esc(x.f.id)}"><span class="ic">${Food.icon(x.f.id)}</span><b>${esc(x.w)}</b>${soon(x) ? `<small>${untilWhen(x.fresh)}</small>` : ""}</button>`).join("")}</div>` : "")
@@ -1313,7 +1295,8 @@ function openMeal(id) { st.meal = id; closeSheets(); show("meal"); }
 const FRAC = { 0: "", 0.25: "¼", 0.5: "½", 0.75: "¾" };
 function amount(q, u) {
   if (u === "g" || u === "ml") { const v = Math.max(5, Math.round(q / 5) * 5); return v >= 1000 ? v / 1000 + (u === "g" ? " kg" : " l") : v + " " + u; }
-  const r = Math.max(0.25, Math.round(q * 4) / 4), w = Math.floor(r); return `${w || ""}${FRAC[r - w]}${u ? " " + (r > 1 ? u : u.replace(/s$/, "")) : ""}`;
+  const r = Math.max(0.25, Math.round(q * 4) / 4), w = Math.floor(r), many = /s$|^(tsp|tbsp)$/.test(u) ? u : /(ch|sh)$/.test(u) ? u + "es" : u + "s"; // 1 slice, 2 slices, 2 pinches, 2 tsp
+  return `${w || ""}${FRAC[r - w]}${u ? " " + (r > 1 ? many : u.replace(/s$/, "")) : ""}`;
 }
 // two fingers, held against a glass
 const glassSVG = `<svg viewBox="0 0 96 96" aria-hidden="true"><path d="M30 12h40l-5 68q-.5 6-6 6H41q-5.5 0-6-6z" fill="#fff" stroke="#C9CEDD" stroke-width="2.5"/><path d="M32.8 56h34.4l-1.9 23q-.4 5-5 5H39.7q-4.6 0-5-5z" fill="#F0A63C"/><ellipse cx="50" cy="56" rx="17.2" ry="3" fill="#F8C56F"/><g fill="#FFD24D" stroke="#E5AE1F" stroke-width="1.5"><rect x="4" y="55" width="36" height="14.5" rx="7.2"/><rect x="4" y="70" width="33" height="14.5" rx="7.2"/></g></svg>`;
