@@ -177,7 +177,6 @@
   .reason { font-size: 15px; line-height: 1.45; color: var(--ink2); margin: 14px 2px 16px; } .reason i { font-style: normal; display: flex; gap: 9px; align-items: flex-start; } .reason i + i { margin-top: 5px; } .reason svg { width: 15px; height: 15px; margin-top: 3px; stroke: var(--blue); stroke-width: 2.8; fill: none; stroke-linecap: round; stroke-linejoin: round; flex: none; }
   .links { display: flex; justify-content: space-between; gap: 10px; } .links button { font-size: 15px; color: var(--ink2); padding: 14px 2px 4px; }
   .where { display: flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; } .where svg { width: 15px; height: 15px; fill: var(--blue); flex: none; } .where span { font-weight: 400; color: var(--ink2); }
-  .shelfbox { border-radius: 18px; background: #F2F3F8; padding: 8px; margin: 10px 0 0; } .shelfbox svg { width: 100%; height: auto; display: block; }
 
   /* the whole shelf at a glance */
   .goals { gap: 8px; margin: 0 -18px 12px; padding: 0 18px; } .goal { flex: none; height: 34px; padding: 0 14px; border-radius: 17px; background: var(--fill); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .2s, color .2s; display: inline-flex; align-items: center; gap: 6px; } .goal.on { background: var(--ink); color: #fff; }
@@ -230,7 +229,8 @@
   .tk .w { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 62px; padding: 8px 0; } .tk .tx { flex: 1; min-width: 0; overflow-wrap: anywhere; } .tk b { display: block; font-size: 18px; font-weight: 600; } .tk small { display: block; font-size: 14px; color: var(--ink2); letter-spacing: -.005em; }
   .tk.sel b { font-size: 22px; letter-spacing: -.018em; } .tk.on b { color: var(--ink3); text-decoration: line-through; } .tk.on .bd, .tk.on small { opacity: .5; }
   .pd { display: grid; grid-template-rows: 1fr; animation: open .45s var(--spring); } .pd.still { animation: none; } .pd > div { min-height: 0; overflow: hidden; } @keyframes open { from { grid-template-rows: 0fr; opacity: 0; } }
-  .pdi { padding: 4px 14px 14px 16px; } .pd .pitem { gap: 14px; margin: 0 0 12px; } .pd .pitem .pk { width: 92px; height: 115px; } .pd .pitem h3 { font-size: 20px; } .two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px; } .two .btn { min-height: 44px; font-size: 16px; padding: 0 8px; }
+  .pdi { padding: 4px 14px 14px 16px; } .pd .pitem { gap: 14px; margin: 0 0 12px; } .pd .pitem .pk { width: 92px; height: 115px; } .pd .pitem h3 { font-size: 20px; } .pd .where { margin-top: 7px; } .tk .pd .sring b { display: grid; font-size: 20px; font-weight: 700; letter-spacing: 0; color: var(--ink); text-decoration: none; } /* the score, not the word above it */
+  @media (max-width: 360px) { /* the smallest phones: a smaller picture and score, so that a name keeps its words whole */ .pitem, .pd .pitem { gap: 12px; } .pitem .pk { width: 80px; height: 100px; } .pd .pitem .pk { width: 66px; height: 82px; } .pitem .sring { width: 50px; height: 50px; } .pitem .sring b, .tk .pd .sring b { font-size: 18px; } }
   .bask { margin-top: 22px; } .bask summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--ink2); min-height: 40px; margin: 0 4px; } .bask summary::-webkit-details-marker { display: none; } .bask summary svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 3; transition: transform .2s; } .bask[open] summary svg { transform: rotate(90deg); } .bask .tkh, .bask .w { min-height: 50px; } .bask .tk b { font-size: 17px; font-weight: 500; }
   .allin { text-align: center; padding: 38px 10px 4px; animation: itin .5s var(--spring); } .allin p { color: var(--ink2); margin: 4px 0 22px; }
   .scanb svg { width: 26px; height: 26px; stroke-width: 1.9; }
@@ -504,11 +504,11 @@ const tackI = (off) => `<svg viewBox="0 0 24 24"><path d="M8.3 2.4h7.4c.7 0 1.2.
 const pack = (p) => `<span class="pk">${FoodArt.pack(p.art, p.b + " " + p.n)}</span>`;
 const bd = (v) => (v === null ? `<i class="ring none" role="img" aria-label="Nothing verified here"></i>` : `<span class="bd"><i class="ring"></i>${v}</span>`); // the small score, next to every product
 
-function sring(v, size, track = "#E6E7EE") {
+function sring(v, size, track = "#E6E7EE", full) {
   const sw = size > 100 ? 14 : size > 70 ? 8 : 6, r = size / 2 - sw / 2 - 1, c = 2 * Math.PI * r, id = "g" + Math.random().toString(36).slice(2, 8);
   return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1F6BFF"/><stop offset=".6" stop-color="#7B5CFF"/><stop offset="1" stop-color="#5CC8F0"/></linearGradient></defs>
     <circle cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="${track}" stroke-width="${sw}"/>
-    <circle class="arc" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="url(#${id})" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}" data-c="${c}" data-v="${v}" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)"/></svg><b>${v}</b>`;
+    <circle class="arc" cx="${size / 2}" cy="${size / 2}" r="${r}" fill="none" stroke="url(#${id})" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${full ? c * (1 - v / 100) : c}" data-c="${c}" data-v="${v}" style="transition:stroke-dashoffset 1s cubic-bezier(.2,.8,.2,1)"/></svg><b>${v}</b>`;
 }
 function fillRing(el, ms = 1000) {
   const arc = el && el.querySelector(".arc"), b = el && el.querySelector("b"); if (!arc) return;
@@ -861,22 +861,8 @@ function drawItem() {
     <button class="btn blue" id="otherBtn">Choose another</button><div class="links"><button id="whyBtn">Why this one?</button>${open2(l) ? `<button id="delBtn">Remove from list</button>` : ""}</div>`;
   $("otherBtn").onclick = openOthers; $("whyBtn").onclick = () => openProof(resolve(cur)); if ($("delBtn")) $("delBtn").onclick = () => removeItem(wordAt());
 }
-// Where to look: the shelf as you see it when you stand in front of it, with your product in colour.
+// Where to look: the number of the crate, as you also press it on the scale, or the height of the shelf
 const numOf = (p) => { const m = /number (\d+)/.exec(p.h); return m && +m[1]; };
-function shelfSVG(f, p) {
-  const art = (a, x, y, w) => FoodArt.pack(a).replace("<svg ", `<svg x="${x}" y="${y}" width="${w}" height="${w * 1.25}" `), N = numOf(p), r = Food.rng("shelf" + base(f));
-  if (N) { // loose fruit and vegetables: crates with the number you also press on the scale
-    const around = Food.ORDERED.filter((x) => x.sect === "fv" && x.art.k === "loose" && x.id !== base(f)), at = 1 + Math.floor(r() * 2);
-    return `<svg viewBox="0 0 340 88" aria-hidden="true">${Array.from({ length: 4 }, (_, k) => {
-      const x = 4 + k * 84, y = 4, me = k === at, g = me ? p.art : around[Math.floor(r() * around.length)].art, no = N + k - at, fr = (dx, dy, s) => FoodArt.food(g.g, g.a).replace("<svg ", `<svg x="${x + dx}" y="${y + dy}" width="${s}" height="${s}" `);
-      return `<g opacity="${me ? 1 : 0.28}">${fr(6, 0, 34)}${fr(40, 0, 34)}${fr(22, 8, 36)}<path d="M${x} ${y + 34} h80 l-6 42 q-1 4 -5 4 h-58 q-4 0 -5 -4z" fill="${me ? "#C99A5E" : "#B9A88E"}"/></g><rect x="${x + 22}" y="${y + 46}" width="36" height="24" rx="8" fill="${me ? "#1F6BFF" : "#fff"}"/><text x="${x + 40}" y="${y + 63}" text-anchor="middle" font-family="-apple-system, Inter, sans-serif" font-size="15" font-weight="700" fill="${me ? "#fff" : "#9A9AA3"}">${no > 0 ? no : no + 90}</text>`; }).join("")}</svg>`;
-  }
-  const rows = ["top shelf", "eye level", "bottom shelf"], at = {}; Food.shelf(f).forEach((x) => (at[rows.indexOf(x.h) + ":" + x.col] = x)); const me = rows.indexOf(p.h); at[me + ":" + p.col] = p;
-  const H = 52; // all three shelves, with the right one in full size
-  return `<svg viewBox="0 -5 340 ${H * 3 + 13}" aria-hidden="true">${rows.map((_, i) => `<rect x="0" y="${i * H + H - 3}" width="340" height="5" rx="2.5" fill="#CDD3DE"/>` + Array.from({ length: 9 }, (_, c) => {
-    const x = 4 + c * 37.4, q = at[i + ":" + c], h = 24 + Math.floor(r() * 13); return q === p ? "" : q ? `<g opacity=".36">${art(q.art, x + 2, i * H + 9, 31)}</g>` : `<rect x="${x + 6}" y="${i * H + H - 3 - h}" width="23" height="${h}" rx="5" fill="#D9DDE7"/>`;
-  }).join("")).join("")}<rect x="${4 + p.col * 37.4 - 8}" y="${me * H - 1}" width="52" height="${H + 6}" rx="13" fill="#fff" stroke="#1F6BFF" stroke-width="3"/>${art(p.art, 4 + p.col * 37.4 - 1, me * H + 4, 38)}</svg>`;
-}
 
 // ===================== Choose another: the whole shelf at a glance =====================
 let goal = "all";
@@ -1091,7 +1077,7 @@ function renderRoute(order, slide, keep) { // keep: what is open stays open
   order.forEach((x) => { const g = gs.find((q) => q.s === x.f.sect); g ? g.x.push(x) : gs.push({ s: x.f.sect, x: [x] }); });
   const row = (x) => {
     const r = resolve(x.w), p = r.pick, on = st.ticked.has(x.i), s = !on && x.i === sel;
-    return `<div class="tk swp${s ? " sel" : ""}${on ? " on" : ""}" data-k="${esc(norm(x.w))}"><div><div class="tkh"><button class="dot" data-t="${x.i}" role="checkbox" aria-checked="${on}" aria-label="${esc(x.w)}"><i>${check}</i></button><button class="w" data-open="${x.i}" aria-expanded="${s}"><span class="tx"><b>${esc(x.w)}</b>${s || on ? "" : `<small>${esc(p.b)} · ${esc(p.n)}</small>`}${on ? "" : addedBy(l, x.w)}</span>${bd(score(p))}</button></div>${s ? detail(x, r, keep) : ""}</div>${delB}</div>`;
+    return `<div class="tk swp${s ? " sel" : ""}${on ? " on" : ""}" data-k="${esc(norm(x.w))}"><div><div class="tkh"><button class="dot" data-t="${x.i}" role="checkbox" aria-checked="${on}" aria-label="${esc(x.w)}"><i>${check}</i></button><button class="w" data-open="${x.i}" aria-expanded="${s}"><span class="tx"><b>${esc(x.w)}</b>${s || on ? "" : `<small>${esc(p.b)} · ${esc(p.n)}</small>`}${on ? "" : addedBy(l, x.w)}</span>${s ? "" : bd(score(p))}</button></div>${s ? detail(x, r, keep) : ""}</div>${delB}</div>`;
   };
   const draw = () => {
     out = grab = land = null;
@@ -1101,15 +1087,16 @@ function renderRoute(order, slide, keep) { // keep: what is open stays open
     if ($("finish")) $("finish").onclick = finish;
   };
   slide ? flip($("route"), ".tk[data-k]", draw) : draw();
+  if (!keep) fillRing(document.querySelector("#route .tk.sel .sring"), 900); // the score fills up as the product opens
 }
-function detail(x, r, keep) { // what it looks like and where it stands, right under the word
+function detail(x, r, keep) { // the product to take, as in the sheet at home, and where it stands, right under the word
   const p = r.pick, n = numOf(p);
-  return `<div class="pd${keep ? " still" : ""}"><div><div class="pdi"><div class="pitem">${pack(p)}<div class="tx"><div class="brand">${esc(p.b)}</div><h3>${esc(p.n)}</h3><p>${p.pk} · ${chf(p.pr)}</p><div class="where" style="margin-top:8px">${pin}${n ? `Number ${n}` : cap(p.h)}</div></div></div>
-    <div class="two"><button class="btn blue" data-oth="${x.i}">Choose another</button><button class="btn" data-why="${x.i}">Why ${score(p)}?</button></div><div class="shelfbox">${shelfSVG(x.f, p)}</div></div></div></div>`;
+  return `<div class="pd${keep ? " still" : ""}"><div><div class="pdi"><div class="pitem">${pack(p)}<div class="tx"><div class="brand">${esc(p.b)}</div><h3>${esc(p.n)}</h3><p>${p.pk}<br>${chf(p.pr)}</p><div class="where">${pin}${n ? `Number ${n}` : cap(p.h)}</div></div><div class="sring">${sring(score(p), 58, undefined, keep)}</div></div>
+    <button class="btn blue" data-oth="${x.i}">Choose another</button></div></div></div>`;
 }
 $("route").addEventListener("click", (e) => {
-  const h = (k) => { const b = e.target.closest(`[data-${k}]`); return b && +b.dataset[k]; }, t = h("t"), o = h("open"), a = h("oth"), w = h("why"), ws = words(curList());
-  if (t !== null) tick(t); else if (a !== null) { cur = ws[a]; openOthers(); } else if (w !== null) { cur = ws[w]; openProof(resolve(cur)); } else if (o !== null && o !== sel && !st.ticked.has(o)) lead(o);
+  const h = (k) => { const b = e.target.closest(`[data-${k}]`); return b && +b.dataset[k]; }, t = h("t"), o = h("open"), a = h("oth"), ws = words(curList());
+  if (t !== null) tick(t); else if (a !== null) { cur = ws[a]; openOthers(); } else if (o !== null && o !== sel && !st.ticked.has(o)) lead(o);
 });
 function lead(i) { sel = i; const o = leftItems(); renderRoute(o, true); drawPlan(o); seeSel(); } // the map leads to this one
 const seeSel = (again) => setTimeout(() => { // the open product in full view, with the name of its aisle; once more when it has finished opening
