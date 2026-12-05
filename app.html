@@ -372,7 +372,7 @@
     <div class="big"><div class="sring" id="bigRing"></div></div>
     <span class="gain" id="gain"></span>
     <div class="won" id="won"></div>
-    <div class="acts"><button class="go wide" id="eatBtn">What do you want to eat?</button><button class="btn" id="again">Use this list again</button></div>
+    <div class="acts"><button class="go wide" id="eatBtn">What do you want to eat?</button><button class="btn" id="dropList">Delete this list</button></div>
     <p class="note" id="doneNote">Illustrative data, not measured.</p>
   </div>
 </section>
@@ -472,7 +472,7 @@ const START = () => [
   { id: "f", t: "Friday dinner", w: ["spaghetti", "cherry tomatoes", "parmesan"], share: ["ma"], by: { "cherry tomatoes": "ma" } },
   // Suggested by Point: a sustainable recipe, written as a list like any other
   { id: "r", t: "Oat pancakes", w: ["oat milk", "oat flour", "bananas", "baking soda", "baking powder", "yoghurt", "vanilla protein powder"], recipe: "pancakes", shopped: true, boughtAt: ago2(7) },
-  { id: "l", t: dayOf(ago2(3)) + "’s list", w: ["bread", "eggs", "milk", "gruyère", "potatoes", "carrots", "smoothie", "chocolate"], shopped: true, prev: true, boughtAt: ago2(3) },
+  { id: "l", t: dayOf(ago2(3)) + "’s list", w: ["bread", "eggs", "milk", "gruyère", "potatoes", "carrots", "smoothie", "chocolate"], shopped: true, boughtAt: ago2(3) },
   { id: "e", t: "Raclette evening", w: ["raclette", "potatoes", "gherkins", "white wine"], shopped: true, eaten: true, boughtAt: ago2(5) },
 ];
 const st = { shop: "nm", cur: null, lists: START(), pick: {}, care: POINT(), ticked: new Set(), trip: null, you: null, last: null, weekDone: false, meal: null };
@@ -505,10 +505,11 @@ function resolve(word) {
   return { word, f, cat: f.id, pick: own || list[0], best: list[0], own: !!own && own !== list[0] };
 }
 const avg = (a) => (a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null);
-const open2 = (l) => l && !l.shopped && !l.recipe, toBuy = (l) => !l.shopped || !!l.recipe;
-const none = (l, f) => toBuy(l) && !inStock(f); // nothing verified in the chosen shop, so no score
-const basket = (l) => avg(words(l).filter((w) => !none(l, Food.get(w))).map((w) => score(resolve(w).pick)));
-const nextList = () => { const c = curList(); return open2(c) ? c : st.lists.find((l) => open2(l) && words(l).length); };
+// Every list is kept, and stays yours to change and to shop again (a recipe stays as Point wrote it). One not shopped yet waits under Today, for the next shop
+const open2 = (l) => l && !l.recipe, todo = (l) => open2(l) && !l.shopped;
+const none = (f) => !inStock(f); // nothing verified in the chosen shop, so no score
+const basket = (l) => avg(words(l).filter((w) => !none(Food.get(w))).map((w) => score(resolve(w).pick)));
+const nextList = () => { const c = curList(); return todo(c) ? c : st.lists.find((l) => todo(l) && words(l).length); };
 
 const pin = `<svg class="pn" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>`;
 const check = `<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`, plusI = `<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>`;
@@ -632,9 +633,9 @@ function renderLists() {
   const row = (l) => `<div class="swp" data-k="${l.id}"><button class="lrow" data-list="${l.id}">${l.recipe ? `<span class="art">${pancakes(1)}</span>` : ""}<span class="tx"><b>${esc(titleOf(l))}</b><small>${st.trip === l.id && !l.shopped ? `<span class="link">In the shop now</span>` : l.recipe ? `${words(l).length} ingredients` : esc(words(l).join(", "))}</small>${fam(l) ? `<span class="fam">${avs(fam(l))}${allFam(l) ? "Family" : ""}</span>` : ""}</span>${bd(basket(l))}${chev}</button><button class="sa pnb" data-pin="${l.id}"><i>${tackI(l.pin)}</i>${l.pin ? "Unpin" : "Pin"}</button><button class="sa del" data-del="${l.id}"><i>${binI}</i>Delete</button></div>`;
   const all = st.lists.filter((l) => !l.gone && hit(l)), group = (t, is) => { const a = all.filter((l) => (is ? !l.pin && is(l) : l.pin)); return a.length ? `<div class="sec" data-k="${t}">${t}</div><div class="group ls">${a.map(row).join("")}</div>` : ""; };
   // the search also answers for any product: its score, and a plus
-  const to = st.lists.find((l) => open2(l)), found = q.length > 1 ? Food.suggest(find.value, [], 3) : [];
+  const to = st.lists.find(todo), found = q.length > 1 ? Food.suggest(find.value, [], 3) : [];
   const prod = found.length ? `<div class="sec" data-k="Products">Products</div><div class="group" data-k="found">${found.map((x) => { const r = resolve(x.label), has = to && words(to).some((w) => base(Food.get(w)) === base(r.f)); return `<div class="it"><span class="ic">${Food.icon(x.id)}</span><span class="tx"><b>${esc(x.label)}</b><span class="by">${esc(r.pick.b)} · ${esc(r.pick.n)}</span></span>${bd(score(r.pick))}<button class="plus${has ? " ok" : ""}" data-add="${esc(x.label)}" aria-label="Add ${esc(x.label)}">${has ? check : plusI}</button></div>`; }).join("")}</div>` : "";
-  $("listGroups").innerHTML = group("Pinned") + group("Today", open2) + group("Suggested by Point", (l) => l.recipe) + group("Previous 7 days", (l) => l.shopped && !l.recipe) + prod || `<p class="note">${q ? "Nothing found." : "No lists"}</p>`;
+  $("listGroups").innerHTML = group("Pinned") + group("Today", todo) + group("Suggested by Point", (l) => l.recipe) + group("Previous 7 days", (l) => l.shopped && !l.recipe) + prod || `<p class="note">${q ? "Nothing found." : "No lists"}</p>`;
   $$("#listGroups .sec").forEach((s, i) => !i && (s.style.marginTop = 0)); glass();
 }
 $("listGroups").addEventListener("click", (e) => {
@@ -706,10 +707,10 @@ ROWS.forEach((b) => b.addEventListener("wheel", (e) => {
 function send(box, off) { const s = swipe(box); out = grab = null; busy = Date.now() + 420; s.off = !!off; s.to = off ? -box.offsetWidth - 20 : 0; slide(s); } // out to the left, or back
 function aside(l, del) {
   send(document.querySelector(`#listGroups [data-k="${l.id}"]`), del);
-  if (del) { // the others close up behind it
-    setTimeout(() => regroup(() => { if (st.trip === l.id) { st.trip = null; st.ticked = new Set(); } if (l.shopped) l.gone = true; else st.lists = st.lists.filter((x) => x !== l); }), 80); // what you bought is still at home, so Diet keeps it
-  } else setTimeout(() => regroup(() => (l.pin = !l.pin), l.id), 190);
+  if (del) setTimeout(() => regroup(() => unlist(l)), 80); // the others close up behind it
+  else setTimeout(() => regroup(() => (l.pin = !l.pin), l.id), 190);
 }
+function unlist(l) { if (st.trip === l.id) { st.trip = null; st.ticked = new Set(); } if (l.shopped) l.gone = true; else st.lists = st.lists.filter((x) => x !== l); } // what you bought is still at home, so Diet keeps it
 function regroup(change, lead) { // every list slides to its new place, and the corners of the cards change on the way
   if (document.body.dataset.screen !== "lists") return change(); // you are somewhere else by now
   const box = $("listGroups"), see = () => new Map($$("[data-k]", box).map((el) => { const b = el.getBoundingClientRect(); return [el.dataset.k, { el, y: b.top, h: b.height, r: getComputedStyle(el).borderRadius }]; }));
@@ -775,14 +776,14 @@ function renderHead(l) {
     h = `<button class="rhead" data-meal="${l.recipe}"><span class="rpic">${pancakes(1)}</span><span class="tx"><em>Suggested by Point</em><b>How to make it</b><small>${R.serves} · ${R.makes} ${R.unit}</small></span>${chev}</button>
       <div class="hs swaps">${R.swaps.map(([a, b]) => `<span class="swap"><s>${a}</s> ${b}</span>`).join("")}${bt ? `<span class="swap">One shop makes it ${bt.m} times</span>` : ""}</div>`;
   }
-  if (ws.length && toBuy(l)) h += `<button class="place" data-shopbtn aria-label="${esc(shop().n)}, choose another shop">${pin}${esc(shop().n)}</button>`;
+  if (ws.length) h += `<button class="place" data-shopbtn aria-label="${esc(shop().n)}, choose another shop">${pin}${esc(shop().n)}</button>`;
   $("listHead").innerHTML = h;
-  $("listDock").innerHTML = !ws.length ? "" : l.shopped && !l.recipe ? `<button class="go" id="useAgain">Use this list again</button>` : `<button class="go" id="startBtn">${busy ? `Continue<small>${st.ticked.size} of ${c.have}</small>` : "Ready to shop?"}</button>`;
-  if ($("startBtn")) $("startBtn").onclick = startShopping; if ($("useAgain")) $("useAgain").onclick = () => reuse(l);
+  $("listDock").innerHTML = !ws.length ? "" : `<button class="go" id="startBtn">${busy ? `Continue<small>${st.ticked.size} of ${c.have}</small>` : "Ready to shop?"}</button>`;
+  if ($("startBtn")) $("startBtn").onclick = startShopping;
 }
 function itRow(l, w, i, fresh) {
   const r = resolve(w);
-  return `<div class="swp" data-k="${esc(norm(w))}"><button class="it${fresh ? " new" : ""}" data-it="${i}"><span class="ic">${Food.icon(r.f.id)}</span><span class="tx"><b>${esc(w)}</b>${addedBy(l, w)}</span>${bd(none(l, r.f) ? null : score(r.pick))}</button>${delB}</div>`;
+  return `<div class="swp" data-k="${esc(norm(w))}"><button class="it${fresh ? " new" : ""}" data-it="${i}"><span class="ic">${Food.icon(r.f.id)}</span><span class="tx"><b>${esc(w)}</b>${addedBy(l, w)}</span>${bd(none(r.f) ? null : score(r.pick))}</button>${delB}</div>`;
 }
 function renderItems(l) { out = grab = land = null; $("items").innerHTML = words(l).map((w, i) => itRow(l, w, i, st.fresh === norm(w))).join(""); }
 $("items").addEventListener("click", (e) => { const b = e.target.closest("[data-it]"); if (b) openItem(+b.dataset.it); });
@@ -832,7 +833,6 @@ function inView() {
 }
 if (window.visualViewport) visualViewport.addEventListener("resize", inView);
 function removeItem(i) { const w = words(curList())[i]; closeSheets(); wipe(document.querySelector(`#items [data-it="${i}"]`).parentNode); toast(`<div>Removed <b>${esc(w)}</b></div>`, 2000); }
-function reuse(l) { const n = { id: "n" + Date.now(), t: l.prev ? "" : l.t, w: [...words(l)], ...(l.share ? { share: l.share, by: {} } : {}) }; st.lists.unshift(n); hist.length = 1; openList(n.id); }
 
 // ===================== The recipe list: how long one shop lasts =====================
 function packTimes(l, r) { const a = l.recipe && RECIPES[l.recipe].amt[r.cat]; return a && r.pick.qty ? Math.floor(r.pick.qty / a[0] + 1e-9) : null; }
@@ -862,7 +862,7 @@ const wordAt = () => words(curList()).indexOf(cur);
 function openItem(i) { cur = words(curList())[i]; drawItem(); openSheet("product"); setTimeout(() => fillRing($("pBody").querySelector(".sring"), 900), 220); }
 function drawItem() {
   const l = curList(), r = resolve(cur), p = r.pick, f = r.f, m = l.recipe && packTimes(l, r);
-  if (none(l, f)) { // no product and no score, but the way to one
+  if (none(f)) { // no product and no score, but the way to one
     const near = SHOPS.filter((s) => inStock(f, s)).sort((a, b) => km(ME, a.ll) - km(ME, b.ll))[0];
     $("pBody").innerHTML = `<div class="shead"><h2>${esc(cap(cur))}</h2><button class="x" data-close aria-label="Close">${xI}</button></div>
       <div class="pitem bare"><span class="ic">${Food.icon(f.id)}</span><div class="tx"><p>Nothing verified at ${short()} yet</p></div><div class="sring"><svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="25" fill="none" stroke="#E6E7EE" stroke-width="6"/></svg></div></div>
@@ -1179,7 +1179,11 @@ function renderDone() {
   setTimeout(() => fillRing($("bigRing"), l.seen ? 1 : 1400), l.seen ? 0 : 450); setTimeout(() => (l.seen = true), 1900); // the score counts up once, not again when you come back
 }
 const home = (still) => { hist.length = 1; hist[0] = "lists"; show("lists", false, still === true); };
-$("closeDone").onclick = home; $("again").onclick = () => { const l = curList(); l && reuse(l); }; $("eatBtn").onclick = () => { hist.length = 1; hist[0] = "lists"; show("diet"); };
+$("closeDone").onclick = home;
+$("dropList").onclick = () => { // a list is kept unless you say so: back home, where it slides away like one pulled aside
+  const l = curList(); if (!l) return; home(); setTimeout(() => (document.querySelector(`#listGroups [data-k="${l.id}"]`) ? aside(l, true) : unlist(l)), 520);
+};
+$("eatBtn").onclick = () => { hist.length = 1; hist[0] = "lists"; show("diet"); };
 
 // ===================== Scan: a barcode, mid-shopping =====================
 const ord = (n) => n + ([, "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || "th");
