@@ -276,7 +276,7 @@
   .swaps { gap: 8px; margin-bottom: 12px; } .swap { flex: none; height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 13px; border-radius: 17px; background: var(--fill); font-size: 14px; font-weight: 500; white-space: nowrap; } .swap s { color: var(--ink2); }
 
   /* 6 · diet */
-  #diet h1 { margin-bottom: 16px; text-wrap: balance; } #diet .search { margin: 18px 0 0; }
+  #diet h1 { text-wrap: balance; }
   .home { gap: 4px; align-items: flex-start; padding-top: 6px; padding-bottom: 2px; } .hm { flex: none; width: 76px; text-align: center; padding: 2px 0; } .hm .ic { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 6px; border-radius: 50%; background: var(--card); padding: 10px; box-shadow: 0 0 0 2px var(--bg), 0 0 0 2.5px rgba(60,60,67,.16); transition: transform .25s var(--pop); } .hm:active .ic { transform: scale(.92); }
   .hm b { display: block; font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 3px; letter-spacing: 0; } .hm small { display: block; font-size: 12px; font-weight: 600; color: #C46A00; letter-spacing: 0; } .hm.am .ic { box-shadow: 0 0 0 2.5px var(--bg), 0 0 0 5px var(--amber); }
   #diet .h2 { margin: 26px 2px 12px; }
@@ -380,9 +380,9 @@
 <!-- 6 · Diet: what do you want to eat today? -->
 <section class="screen" id="diet">
   <header class="bar"><button class="gb" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="tt">Today</span></header>
-  <div class="scroll"><h1>What do you want to eat today?</h1><div id="dietHome"></div>
+  <div class="scroll"><h1>What do you want to eat today?</h1>
     <label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="dietFind" type="search" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search recipes and ingredients"><button class="clr" id="dietFindClr" hidden aria-label="Clear"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></label>
-    <div id="dietBody"></div></div>
+    <div id="dietHome"></div><div id="dietBody"></div></div>
 </section>
 
 <!-- 7 · One recipe -->
