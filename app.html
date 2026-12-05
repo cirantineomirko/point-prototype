@@ -451,11 +451,11 @@ const SHOPS = [
 ];
 const ME = [47.4253, 9.3765]; // Marktplatz, St. Gallen
 
-// What every product is scored on: the nine parts of the Leland model with Point's weights, as in Point's open formulas, and how a person says each one
-const PARTS = [["climate", "Climate", "Less CO₂", 22], ["fair", "Fairness", "Fair pay", 14], ["pollut", "Other pollutants", "Less pollution", 12], ["land", "Land", "Less land", 12], ["water", "Water", "Less water", 10],
-  ["bio", "Biodiversity", "Biodiversity", 10], ["soil", "Soil", "Healthy soil", 8], ["energy", "Energy", "Clean energy", 6], ["syn", "Synergy", "Circular farming", 6]];
+// What every product is scored on: the nine parts of the Leland model with Point's weights, as in Point's open formulas, each with one name everywhere in the app
+const PARTS = [["climate", "Climate", 22], ["fair", "Fairness", 14], ["pollut", "Other pollutants", 12], ["land", "Land usage", 12], ["water", "Water footprint", 10],
+  ["bio", "Biodiversity", 10], ["soil", "Soil health", 8], ["energy", "Energy", 6], ["syn", "Synergies", 6]];
 // Choose another sorts on Point's weights, on one part alone, or on the distance travelled (Km 0)
-const GOALS = [["all", "Point weights"], ...PARTS.map(([k, , t]) => [k, t]), ["km0", "Km 0"]];
+const GOALS = [["all", "Point weights"], ...PARTS.map(([k, t]) => [k, t]), ["km0", "Km 0"]];
 const SAME = 5;   // points: this close to the best counts as virtually the same (illustrative)
 const USUAL = 74; // illustrative: average score of this user's usual basket
 const PASTA = new Set(["pasta", "spaghetti", "linguine", "penne", "rigatoni", "fusilli", "farfalle", "tagliatelle", "lasagne", "macaroni", "orecchiette"]);
@@ -481,7 +481,7 @@ const joinAnd = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + 
 const base = (f) => f.id.split(".")[0]; // "olives.2" is one kind of olives
 const today = new Date(), DAY = 864e5;
 const ago2 = (d) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - d, 18, 30).getTime(), dayOf = (t) => new Date(t).toLocaleDateString("en-GB", { weekday: "long" });
-const POINT = () => Object.fromEntries(PARTS.map(([k, , , w]) => [k, w])), PW = POINT(); // Point's weights: where everyone starts
+const POINT = () => Object.fromEntries(PARTS.map(([k, , w]) => [k, w])), PW = POINT(); // Point's weights: where everyone starts
 const START = () => [
   { id: "w", t: "Weekly shop", w: ["pasta", "oranges", "apples", "olive oil"], share: ["ma", "so"], by: { "olive oil": "ma", oranges: "so" } },
   { id: "f", t: "Friday dinner", w: ["spaghetti", "cherry tomatoes", "parmesan"], share: ["ma"], by: { "cherry tomatoes": "ma" } },
@@ -512,7 +512,7 @@ function parts(p) {
 const score = (p, g = "all") => (g === "all" ? Math.round(mix(parts(p), PW)) : g === "you" ? Math.round(fit(p)) : g === "km0" ? p.d.transport : parts(p)[g]);
 // What a person cares about decides which product Point picks for them. It never changes a score.
 const fit = (p, c = st.care) => mix(parts(p), c);
-const same = (c = st.care) => PARTS.every(([k, , , w]) => c[k] === w); // still Point's weights?
+const same = (c = st.care) => PARTS.every(([k, , w]) => c[k] === w); // still Point's weights?
 const ranked = (id, c) => Food.shelf(Food.FOODS[id]).slice().sort((a, b) => fit(b, c) - fit(a, c));
 // What Point answers for one word: one product. A choice you made yourself is remembered.
 function resolve(word) {
@@ -927,7 +927,7 @@ function openCare() { drawCare(); openSheet("care"); }
 $("careDone").onclick = () => { refresh(); closeSheets(); if ($("you").classList.contains("on")) renderYou(); };
 function drawCare() {
   const l = nextList(), ws = l ? words(l) : [];
-  $("cBody").innerHTML = PARTS.map(([k, , t, w]) => `<label class="wrow"><span>${t}</span><input type="range" min="-100" max="100" value="${Math.round(100 * Math.log2(st.care[k] / w))}" data-c="${k}" aria-label="${t}"><b></b></label>`).join("")
+  $("cBody").innerHTML = PARTS.map(([k, t, w]) => `<label class="wrow"><span>${t}</span><input type="range" min="-100" max="100" value="${Math.round(100 * Math.log2(st.care[k] / w))}" data-c="${k}" aria-label="${t}"><b></b></label>`).join("")
     + `<p class="cap wlim">Each can go from half to double Point’s weight, so no single one takes over.</p><p class="wres" id="wres"></p><button class="btn" id="careEven">Back to Point’s weights</button>`;
   const upd = () => {
     const pc = shares(st.care);
@@ -944,7 +944,7 @@ function openProof(r) {
   const p = r.pick, s = score(p), n = Food.shelf(r.f).length;
   $("proofBody").innerHTML = `<div class="phero"><div class="sring">${sring(s, 84, "rgba(255,255,255,.14)")}</div><div><div class="kick">${esc(p.b)}</div><h3>${esc(p.n)}</h3><p>${r.own ? "You chose this one yourself" : `The best of ${n} on this shelf`}</p></div></div>
     ${p.why.map(([a, b]) => `<div class="why"><span>${a}</span><span>${esc(b)}</span></div>`).join("")}
-    <div class="lab">The score</div>${PARTS.map(([k, t, , w]) => `<div class="dimrow"><span>${t}<small>${w}%</small></span><span class="bar2"><i data-w="${parts(p)[k]}"></i></span><b>${parts(p)[k]}</b></div>`).join("")}
+    <div class="lab">The score</div>${PARTS.map(([k, t, w]) => `<div class="dimrow"><span>${t}<small>${w}%</small></span><span class="bar2"><i data-w="${parts(p)[k]}"></i></span><b>${parts(p)[k]}</b></div>`).join("")}
     <p class="pnote" style="margin-top:6px">Nine parts with Point’s weights, the same for everyone. The formula is open; the values here are illustrative.</p>
     <div class="lab">Proof</div><span class="sim">Simulated in this prototype · planned design</span>
     <div class="chk"><i>${check}</i><b>Open formula</b><small>anyone can rerun it</small></div><div class="chk"><i>${check}</i><b>Audited data</b><small>independent auditor, at the source</small></div><div class="chk"><i>${check}</i><b>Zero-knowledge proof</b><small id="zkT">checking…</small></div>
@@ -1547,10 +1547,10 @@ function lbRows() {
 function renderYou() {
   updateMe(); const s = streakNow(), done = !!st.weekDone, pct = Math.round((100 * GM.chal.done) / GM.chal.goal), cur = done && st.last ? st.last.b : null, vals = [...GM.weeks, cur], latest = cur ?? GM.weeks[GM.weeks.length - 1];
   const dots = Array.from({ length: 7 }, (_, i) => `<i class="${7 - i <= GM.streak ? "on" : ""}">${7 - i <= GM.streak ? check : ""}</i>`).join("") + (done ? `<i class="on">${check}</i>` : `<i class="now"></i>`);
-  const up = PARTS.filter(([k, , , w]) => st.care[k] > w).sort((a, b) => st.care[b[0]] / b[3] - st.care[a[0]] / a[3]).map(([, , t]) => low(t)).slice(0, 2);
+  const up = PARTS.filter(([k, , w]) => st.care[k] > w).sort((a, b) => st.care[b[0]] / b[2] - st.care[a[0]] / a[2]).map(([, t]) => low(t)).slice(0, 2);
   const bars = vals.map((v, i) => { const last = i === vals.length - 1; return `<div class="${last ? (v === null ? "wait" : "cur") : ""}"><b>${v === null ? "?" : v}</b><span style="height:${v === null ? 40 : Math.max(8, Math.round(((v - 55) / 40) * 100))}%"></span>${last ? "now" : dmy(weekStart(7 - i))}</div>`; }).join("");
   $("youBody").innerHTML = `<div class="g-hero"><div class="row">${flameSVG()}<div class="num">${s}<small>week streak</small></div></div><div class="g-weeks" aria-label="The last eight weeks">${dots}</div><p>${done ? `Shop next week to make it ${s + 1}.` : `Shop this week to make it ${s + 1}.`}</p></div>
-    <div class="group"><button class="srow" data-care><span class="tx"><b>What matters to you</b><small>${same() ? "Point’s weights" : up.length ? cap(joinAnd(up)) + (up.length > 1 ? " count more" : " counts more") : "Your own weights"}</small></span>${chev}</button></div>
+    <div class="group"><button class="srow" data-care><span class="tx"><b>What matters to you</b><small>${same() ? "Point’s weights" : up.length ? cap(joinAnd(up)) + (up.length > 1 || /[^s]s$/.test(up[0]) ? " count more" : " counts more") : "Your own weights"}</small></span>${chev}</button></div>
     <h2 class="h2">Leaderboard</h2><div class="g-seg" role="tablist">${[["friends", "Friends"], ["teams", "Campus Cup"], ["cities", "Cities"]].map(([k, t]) => `<button role="tab" data-lb="${k}" aria-selected="${GM.tab === k}">${t}</button>`).join("")}</div><div class="group g-lb">${lbRows()}</div><p class="cap g-cap">Points gained on your own usual basket this week.</p>
     <div class="group g-lb" style="margin-top:14px">${GM.posts.map((p, i) => `<div class="g-row"><i class="av lg" style="background:${p.c}">${p.n[0]}</i><div class="tx wrap"><b>${p.n}</b> ${p.txt}<small>${p.t}</small></div>${kudoBtn("p" + i, p.k)}</div>`).join("")}</div>
     <h2 class="h2">December challenge</h2><div class="group g-pad g-chal"><h3>Pasta month</h3><p class="cap">Pick one of the best pastas on the shelf, three times.</p><div class="g-prog"><i style="width:${pct}%"></i></div><small>${GM.chal.done >= GM.chal.goal ? "Done. You earned Pasta pro" : `${GM.chal.done} of ${GM.chal.goal}`}</small></div>
