@@ -300,13 +300,27 @@
   /* your plate, as a story */
   .story { position: fixed; inset: 0; z-index: 30; overflow: hidden; background: #000; color: #fff; visibility: hidden; opacity: 0; transform: translateY(60px) scale(.92); transition: opacity .28s, transform .5s var(--spring), visibility 0s .5s; } .story.on { visibility: visible; opacity: 1; transform: none; transition: opacity .2s, transform .5s var(--spring); }
   .stage2 { position: absolute; top: var(--top); left: 50%; width: min(100vw, (100vh - var(--top)) * .6); aspect-ratio: 9 / 16; transform: translateX(-50%); border-radius: 22px; overflow: hidden; touch-action: none; background: #2A2A2C; } .stage2 canvas { position: absolute; top: 0; left: 0; max-width: none; } #stPhoto { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-select: none; user-select: none; } #stSticker { transform-origin: 0 0; pointer-events: none; }
-  .sttop { position: absolute; top: calc(var(--top) + 10px); left: 12px; right: 12px; display: flex; align-items: center; justify-content: space-between; } .gb.dk, .stkinds, .stadd { background: rgba(28,28,34,.46); color: #fff; -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); box-shadow: inset 0 0 0 .75px rgba(255,255,255,.2), inset 0 1px 1px rgba(255,255,255,.18); }
+  .sttop { position: absolute; top: calc(var(--top) + 10px); left: 12px; right: 12px; display: flex; align-items: center; justify-content: space-between; } .gb.dk, .stkinds, .camgal { background: rgba(28,28,34,.46); color: #fff; -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); box-shadow: inset 0 0 0 .75px rgba(255,255,255,.2), inset 0 1px 1px rgba(255,255,255,.18); }
   .stkinds { display: flex; padding: 3px; border-radius: 22px; } .stkinds button { display: inline-flex; align-items: center; gap: 6px; height: 38px; padding: 0 14px 0 11px; border-radius: 19px; font-size: 15px; font-weight: 600; transition: background .2s, color .2s; } .stkinds svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; } .stkinds [aria-pressed="true"] { background: #fff; color: #0A0A0F; }
-  .stbot { position: absolute; left: 16px; right: 16px; bottom: calc(var(--bot) + 16px); display: grid; justify-items: center; gap: 12px; } .stadd { display: none; align-items: center; gap: 9px; height: 48px; padding: 0 20px 0 16px; border-radius: 24px; font-size: 16px; font-weight: 600; } .stadd svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; } .drawn .stadd { display: inline-flex; }
+  .stbot { position: absolute; left: 16px; right: 16px; bottom: calc(var(--bot) + 16px); display: grid; justify-items: center; gap: 12px; }
   .igf, .igm { visibility: hidden; opacity: 0; transition: opacity .35s .15s; } .igf { position: absolute; inset: 0 0 auto; padding: 9px 11px 40px; background: linear-gradient(rgba(0,0,0,.34), rgba(0,0,0,0)); } .igs { display: flex; gap: 4px; } .igs i { flex: 1; height: 2.5px; border-radius: 2px; background: rgba(255,255,255,.4); } .igs i:first-child { background: #fff; }
   .igh { display: flex; align-items: center; gap: 9px; margin-top: 10px; font-size: 15px; } .igh .av { width: 34px; height: 34px; font-size: 15px; } .igh b { font-weight: 600; } .igh span { color: rgba(255,255,255,.8); } .igh button { margin-left: auto; width: 40px; height: 40px; display: grid; place-items: center; } .igh svg { width: 22px; height: 22px; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; }
   .igm { position: absolute; inset: auto 0 0; height: 52px; display: flex; align-items: center; gap: 16px; } .igm span { flex: 1; height: 46px; border: 1px solid rgba(255,255,255,.75); border-radius: 23px; padding: 0 18px; line-height: 44px; font-size: 15px; } .igm svg { width: 27px; height: 27px; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
-  .posted .igf, .posted .igm { visibility: visible; opacity: 1; } .posted .sttop, .posted #stShare, .posted .stadd { visibility: hidden; opacity: 0; } .posted .stage2 { animation: post .55s var(--spring); } @keyframes post { 40% { transform: translateX(-50%) scale(.93); } }
+  .posted .igf, .posted .igm { visibility: visible; opacity: 1; } .posted .sttop, .posted #stShare { visibility: hidden; opacity: 0; } .posted .stage2 { animation: post .55s var(--spring); } @keyframes post { 40% { transform: translateX(-50%) scale(.93); } }
+  /* the camera comes first, as in a story app: the shutter in the frame, the gallery bottom left, switching cameras bottom right */
+  #camV, #camSim, .camoff, .camfx, .shut, .cambar, #stBack { display: none; } .stsp { visibility: hidden; }
+  .shoot .stage2 { background: #0B0B0D; } .shoot #camV, .shoot .camfx { display: block; } .shoot .shut { display: grid; } .shoot .cambar { display: flex; } .shoot.sim #camSim { display: block; } .shoot.sim #camV, .shoot.nocam #camV { display: none; }
+  .shoot #stPhoto, .shoot #stSticker, .shoot .stkinds, .shoot .stbot { display: none; } .story:not(.shoot) #stClose { display: none; } .story:not(.shoot) #stBack { display: grid; }
+  #camV, #camSim { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .25s; } #camV.front { transform: scaleX(-1); }
+  #camSim { animation: look 7s ease-in-out infinite alternate; } @keyframes look { from { transform: scale(1.05) translate(.6%, .4%); } to { transform: scale(1.08) translate(-.8%, -.5%); } }
+  .camfx { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .camoff { position: absolute; inset: 0; padding: 0 40px 110px; text-align: center; } .shoot.nocam .camoff { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .camoff svg { width: 46px; height: 46px; margin-bottom: 8px; fill: none; stroke: rgba(255,255,255,.78); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; } .camoff b { font-size: 19px; font-weight: 600; } .camoff span { font-size: 15px; line-height: 1.35; color: rgba(255,255,255,.7); }
+  .shut { position: absolute; left: 50%; bottom: 24px; width: 80px; height: 80px; margin-left: -40px; border-radius: 50%; border: 5px solid #fff; place-items: center; filter: drop-shadow(0 2px 10px rgba(0,0,0,.28)); }
+  .shut::after { content: ""; width: 60px; height: 60px; border-radius: 50%; background: #fff; transition: transform .2s var(--pop); } .shut:active::after { transform: scale(.86); } .nocam .shut { opacity: .35; pointer-events: none; }
+  .cambar { position: absolute; left: 22px; right: 22px; bottom: calc(var(--bot) + 8px); justify-content: space-between; align-items: center; }
+  .camgal { position: relative; width: 44px; height: 44px; border-radius: 12px; border: 2px solid #fff; overflow: hidden; display: grid; place-items: center; cursor: pointer; } .camgal img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .camgal svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; } #camFlip.off { visibility: hidden; }
 
   /* 8 · you */
   .g-hero { padding: 20px; border-radius: 28px; color: #fff; background: radial-gradient(130% 110% at 8% 0%, #2B3D93, #0D1546 58%, var(--mid)); margin-bottom: 14px; } .g-hero .row { display: flex; align-items: center; gap: 11px; } .g-hero .g-fl { width: 46px; height: 46px; margin-left: -4px; } .g-hero .num { font: 700 54px/1 var(--num); letter-spacing: -.03em; } .g-hero .num small { font: 600 21px/1 var(--ui); letter-spacing: -.01em; margin-left: 10px; } .g-hero p { font-size: 15px; color: rgba(255,255,255,.76); }
@@ -413,10 +427,11 @@
 
 <!-- The story: your plate with a Point sticker on it -->
 <div class="story" id="story" role="dialog" aria-label="Share your plate">
-  <div class="stage2" id="stStage"><img id="stPhoto" alt=""><canvas id="stSticker"></canvas>
+  <div class="stage2" id="stStage"><img id="stPhoto" alt=""><canvas id="stSticker"></canvas><video id="camV" playsinline muted autoplay></video><img id="camSim" alt=""><div class="camoff"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/><path d="M3.5 3.5l17 17"/></svg><b>The camera is off</b><span>Choose a photo of your plate from your gallery instead.</span></div><i class="camfx"></i><button class="shut" id="camShut" aria-label="Take the photo"></button>
     <div class="igf"><div class="igs"><i></i><i></i><i></i></div><div class="igh"><i class="av lg" style="background:#C9B8A6">E</i><b>elisa.cooks</b><span>now</span><button id="igClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div></div></div>
-  <div class="sttop"><button class="gb dk" id="stClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="stkinds" id="stKinds"></div><label class="gb dk" for="stFile" aria-label="Use your own photo"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg></label><input id="stFile" type="file" accept="image/*" hidden></div>
-  <div class="stbot"><label class="stadd" for="stFile"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg>Take a photo of your plate</label><button class="go" id="stShare">Share to your story</button>
+  <div class="sttop"><button class="gb dk" id="stClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="gb dk" id="stBack" aria-label="Back to the camera"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div class="stkinds" id="stKinds"></div><span class="gb stsp" aria-hidden="true"></span></div>
+  <div class="cambar"><label class="camgal" for="camFile" aria-label="Choose a photo from your gallery"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4.5 17.5l5-4.5 3.5 3 2.5-2 4 3.5"/></svg><img id="camThumb" alt="" hidden></label><input id="camFile" type="file" accept="image/*" hidden><button class="gb dk" id="camFlip" aria-label="Switch camera"><svg viewBox="0 0 24 24"><path d="M19.5 10.5A7.6 7.6 0 0 0 6 6.6M4.5 13.5A7.6 7.6 0 0 0 18 17.4"/><path d="M5.4 3.4l.6 3.2 3.2-.6M18.6 20.6l-.6-3.2-3.2.6"/></svg></button></div>
+  <div class="stbot"><button class="go" id="stShare">Share to your story</button>
     <div class="igm"><span>Send message</span><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.200A4.3 4.3 0 0 1 12 7.4a4.3 4.3 0 0 1 7.5 2.4C19.5 15.400 12 20 12 20z"/></svg><svg viewBox="0 0 24 24"><path d="M21 3L10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5z"/></svg></div></div>
 </div>
 
@@ -557,7 +572,7 @@ function back() { closeSheets(); if (PHONE && hist.length > 1) history.back(); e
 function goBack(still) { if (hist.length > 1) { hist.pop(); show(hist[hist.length - 1], false, still); } }
 let edge = 0; addEventListener("touchstart", (e) => { if (e.touches[0].clientX < 28) edge = Date.now(); }, { passive: true });
 // swiping back from the edge goes back in Point, not out of it. The phone has already moved the picture, so nothing slides twice
-addEventListener("popstate", (e) => { if (document.querySelector(".sheet.on, .story.on")) { closeSheets(); closeStory(); history.pushState(hist.length, ""); } else goBack(e.hasUAVisualTransition || Date.now() - edge < 1500); });
+addEventListener("popstate", (e) => { if (document.querySelector(".story.on:not(.shoot):not(.posted)")) { camOpen(); history.pushState(hist.length, ""); } else if (document.querySelector(".sheet.on, .story.on")) { closeSheets(); closeStory(); history.pushState(hist.length, ""); } else goBack(e.hasUAVisualTransition || Date.now() - edge < 1500); });
 document.addEventListener("click", (e) => {
   if (e.target.closest("[data-back]")) back();
   else if (e.target.closest("[data-shopbtn]")) show("shops");
@@ -1431,25 +1446,55 @@ function pickInk() { // white on a dark photo, dark on a light one
     for (let i = 0; i < d.length; i += 4) l += (0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2]) / (d.length / 4); } catch (e) {}
   sy.ink = l > 168 ? "#17171C" : "#fff"; paintSticker();
 }
-const photo = (src) => { const im = $("stPhoto"); im.onload = pickInk; im.src = src; };
+const photo = (src) => { const im = $("stPhoto"); im.onload = pickInk; if (im.getAttribute("src") === src && im.complete && im.naturalWidth) return pickInk(); im.src = src; };
 const rankOf = (s) => 1 + GM.friends.filter((f) => f.meal > s).length;
-function openStory() {
+function openStory(direct) { // "Share your plate": the camera first, as in a story app
   const c = cook(mealOf() || mealOf("pancakes")), ph = c.m.id === "pancakes"; sy.o = { id: c.m.id, rows: [["Meal score", "" + c.s], ["Among friends", "#" + rankOf(c.s)], ["Streak", streakNow() + " wks"]] };
-  sy.pos = Object.fromEntries(Object.entries(STICK).map(([k, S]) => [k, { x: S.at[0], y: S.at[1], s: S.at[2], r: 0 }])); sy.kind = "flat"; sy.ink = "#fff"; kinds(); $("story").className = "story on" + (ph ? "" : " drawn"); tellBar();
-  photo(ph ? "img/story-plate.jpg" : "data:image/svg+xml;charset=utf-8," + encodeURIComponent(dish(c).replace(/<svg viewBox="0 0 360 230"/, `<svg xmlns="http://www.w3.org/2000/svg" width="${SW}" height="${SH}" viewBox="18 -200 324 576"`)));
-  if (document.fonts) Promise.all([500, 600, 700].map((w) => document.fonts.load(`${w} 60px "DM Sans"`))).then(paintSticker, paintSticker); else paintSticker();
+  cam.ex = ph; cam.sim = ph ? "img/story-plate.jpg" : "data:image/svg+xml;charset=utf-8," + encodeURIComponent(dish(c).replace(/<svg viewBox="0 0 360 230"/, `<svg xmlns="http://www.w3.org/2000/svg" width="${SW}" height="${SH}" viewBox="18 -200 324 576"`));
+  $("story").className = "story on"; tellBar(); if (direct) editStory(cam.sim, ph); else camOpen();
+  if (document.fonts) Promise.all([500, 600, 700].map((w) => document.fonts.load(`${w} 60px "DM Sans"`))).then(() => !$("story").classList.contains("shoot") && paintSticker(), () => {});
 }
-function closeStory() { if (!$("story").classList.contains("on")) return; $("story").classList.remove("on", "posted"); tellBar(); }
+// A phone uses its own camera. Inside the drawn iPhone, and while the demo plays, the camera "sees" the example plate
+const cam = { s: null, tok: 0, front: false, last: null, sim: "", ex: false };
+function camStop() { cam.tok++; if (cam.s) cam.s.getTracks().forEach((k) => k.stop()); cam.s = null; $("camV").srcObject = null; }
+async function camOn() {
+  camStop(); const t = cam.tok, st = $("story"), v = $("camV"); st.classList.remove("nocam"); $("camFlip").classList.add("off"); v.style.opacity = 0;
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: cam.front ? "user" : "environment", width: { ideal: 1920 }, height: { ideal: 1080 } } });
+    if (t !== cam.tok || !st.classList.contains("shoot")) return s.getTracks().forEach((k) => k.stop());
+    cam.s = s; v.classList.toggle("front", cam.front); v.onplaying = () => (v.style.opacity = ""); v.srcObject = s; v.play().catch(() => {});
+    const n = (await navigator.mediaDevices.enumerateDevices()).filter((d) => d.kind === "videoinput").length; if (t === cam.tok) $("camFlip").classList.toggle("off", n < 2);
+  } catch (e) { if (t === cam.tok) st.classList.add("nocam"); } // no camera, or not allowed: the gallery still works
+}
+function camOpen() {
+  const st = $("story"), sim = !PHONE || playing; st.classList.remove("posted", "nocam"); st.classList.add("shoot"); st.classList.toggle("sim", sim);
+  $("camThumb").hidden = !cam.last; if (cam.last) $("camThumb").src = cam.last; // the photo you last chose, as the gallery's latest
+  if (sim) { camStop(); $("camFlip").classList.add("off"); $("camSim").src = cam.sim; } else camOn();
+}
+function snap() { // a short flash, then the photo goes into the story
+  const st = $("story"), v = $("camV"), sim = st.classList.contains("sim"); if (!st.classList.contains("shoot") || (!sim && !(cam.s && v.videoWidth))) return;
+  if (!reduced) st.querySelector(".camfx").animate([{ opacity: 0 }, { opacity: 0.85, offset: 0.2 }, { opacity: 0 }], 420);
+  if (sim) return setTimeout(() => editStory(cam.sim, cam.ex), 120);
+  const c = document.createElement("canvas"), x = c.getContext("2d"); c.width = v.videoWidth; c.height = v.videoHeight; if (cam.front) { x.translate(c.width, 0); x.scale(-1, 1); } x.drawImage(v, 0, 0); camStop();
+  c.toBlob((b) => b && editStory(URL.createObjectURL(b)), "image/jpeg", 0.92);
+}
+function editStory(src, ex) { // the photo with the sticker on it. The curved sticker fits the rim of the example plate; on your own photo it starts in the middle
+  camStop(); $("story").classList.remove("shoot", "sim", "nocam");
+  sy.pos = Object.fromEntries(Object.entries(STICK).map(([k, S]) => [k, { x: S.at[0], y: S.at[1], s: S.at[2], r: 0 }])); if (!ex) sy.pos.arc = { x: 540, y: 1080, s: 0.92, r: 0 };
+  sy.kind = "flat"; sy.ink = "#fff"; kinds(); photo(src);
+}
+function closeStory() { camStop(); if (!$("story").classList.contains("on")) return; $("story").classList.remove("on", "posted"); tellBar(); }
 const tellBar = () => { try { parent !== window && parent.postMessage({ point: "bar", black: $("story").classList.contains("on"), dark: $("story").classList.contains("on") }, "*"); } catch (e) {} }; // the drawn iPhone turns its clock white
 const KINDS = { flat: ["Straight", "M4 8.5h16M4 15.5h16"], arc: ["Curved", "M3.5 16c2.2-5.8 5-8.7 8.5-8.7s6.3 2.9 8.5 8.7"] };
 function kinds() { $("stKinds").innerHTML = Object.entries(KINDS).map(([k, [t, d]]) => `<button data-kind="${k}" aria-pressed="${k === sy.kind}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg>${t}</button>`).join(""); }
 $("stKinds").addEventListener("click", (e) => { const b = e.target.closest("[data-kind]"); if (!b || b.dataset.kind === sy.kind) return; sy.kind = b.dataset.kind; kinds(); pickInk(); const c = $("stSticker"); if (!reduced) c.animate([{ opacity: 0 }, { opacity: 1 }], 320); });
-$("stClose").onclick = closeStory;
-$("stFile").onchange = (e) => { const f = e.target.files[0]; if (!f) return; sy.pos.arc = { x: 540, y: 1080, s: 0.92, r: 0 }; $("story").classList.remove("drawn"); photo(URL.createObjectURL(f)); e.target.value = ""; };
+$("stClose").onclick = closeStory; $("stBack").onclick = camOpen; $("camShut").onclick = snap; $("camFlip").onclick = () => { cam.front = !cam.front; camOn(); };
+$("camFile").onchange = (e) => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; cam.last = URL.createObjectURL(f); editStory(cam.last); };
+document.addEventListener("visibilitychange", () => { const st = $("story"); if (!st.classList.contains("shoot") || st.classList.contains("sim")) return; if (document.visibilityState === "hidden") camStop(); else camOn(); }); // the camera rests while Point is in the background
 // one finger moves the sticker, two fingers size and turn it
 const fing = new Map(), two = () => { const [a, b] = [...fing.values()]; return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, d: Math.hypot(b.x - a.x, b.y - a.y) || 1, a: Math.atan2(b.y - a.y, b.x - a.x) }; };
 const stg = $("stStage"), pt = (e) => { const r = stg.getBoundingClientRect(), k = r.width / SW; return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }; };
-stg.addEventListener("pointerdown", (e) => { if ($("story").classList.contains("posted")) return; fing.set(e.pointerId, pt(e)); try { stg.setPointerCapture(e.pointerId); } catch (x) {} });
+stg.addEventListener("pointerdown", (e) => { if ($("story").classList.contains("posted") || $("story").classList.contains("shoot")) return; fing.set(e.pointerId, pt(e)); try { stg.setPointerCapture(e.pointerId); } catch (x) {} });
 stg.addEventListener("pointermove", (e) => {
   if (!fing.has(e.pointerId)) return; const p = pos(), n = pt(e);
   if (fing.size === 1) { const o = fing.get(e.pointerId); p.x += n.x - o.x; p.y += n.y - o.y; fing.set(e.pointerId, n); }
@@ -1564,7 +1609,7 @@ const STEPS = [
   { t: "The right amount, and nothing wasted", dwell: 1400, run: async () => {
     const b = $("mealBody"); await tap(q('#dietBody [data-meal="pancakes"]')); await sleep(2300); for (const i of [0, 2]) { scrollTo2(b.querySelectorAll(".h2")[i], b); await sleep(2500); }
   } },
-  { t: "A nice plate is worth a story", dwell: 3400, run: async () => { await tap($("plateBtn")); await sleep(2300); await tap(q('[data-kind="arc"]'), 500); await sleep(2100); await tap($("stShare")); } },
+  { t: "A nice plate is worth a story", dwell: 3400, run: async () => { await tap($("plateBtn")); await sleep(1700); await tap($("camShut")); await sleep(1500); await tap(q('[data-kind="arc"]'), 500); await sleep(2100); await tap($("stShare")); } },
   { t: "Right to the point.", dwell: 3000, run: async () => { outro.classList.add("on"); } },
 ];
 let stepIdx = 0;
@@ -1614,7 +1659,7 @@ if (document.documentElement.classList.contains("video")) {
 document.fonts && document.fonts.ready.then(() => document.body.dataset.screen === "lists" && glass());
 (function () { // links to one screen: #list, #shop, #diet …
   const h = location.hash.slice(1), go = {
-    demo: () => setTimeout(demo, 800), recipe: () => openList("r"), you: () => show("you"), diet: () => show("diet"), meal: () => openMeal("pancakes"), story: () => { openMeal("pancakes"); openStory(); }, sticker: () => { go.story(); q('[data-kind="arc"]').click(); }, new: newList,
+    demo: () => setTimeout(demo, 800), recipe: () => openList("r"), you: () => show("you"), diet: () => show("diet"), meal: () => openMeal("pancakes"), story: () => { openMeal("pancakes"); openStory(); }, sticker: () => { openMeal("pancakes"); openStory(true); q('[data-kind="arc"]').click(); }, new: newList,
     list: () => openList("w"), family: () => { go.list(); openFamily(); }, product: () => { go.list(); openItem(0); }, others: () => { go.product(); openOthers(); }, care: () => { go.you(); openCare(); }, proof: () => { go.list(); cur = "pasta"; openProof(resolve(cur)); }, shops: () => { go.list(); show("shops"); },
     shop: () => { go.list(); startShopping(); }, find: () => go.shop(), scan: () => { go.shop(); openScan(); }, scanned: () => { go.shop(); openScanResult(SCANNABLE[0], Food.shelf(Food.FOODS.olives)[4]); }, done: () => { go.shop(); words(curList()).forEach((_, i) => st.ticked.add(i)); finish(); },
   };
