@@ -507,6 +507,8 @@ function resolve(word) {
 const avg = (a) => (a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length) : null);
 // Every list is kept, and stays yours to change and to shop again (a recipe stays as Point wrote it). One not shopped yet waits under Today, for the next shop
 const open2 = (l) => l && !l.recipe, todo = (l) => open2(l) && !l.shopped;
+// A list used today, shopped or changed, is under Today; one last used before today under Previous 7 days. A list nobody has touched counts as from this morning
+const usedNow = (l) => (l.used = Date.now()), dayStart = () => new Date().setHours(0, 0, 0, 0), lastUse = (l) => l.used || l.boughtAt || dayStart();
 const none = (f) => !inStock(f); // nothing verified in the chosen shop, so no score
 const basket = (l) => avg(words(l).filter((w) => !none(Food.get(w))).map((w) => score(resolve(w).pick)));
 const nextList = () => { const c = curList(); return todo(c) ? c : st.lists.find((l) => todo(l) && words(l).length); };
@@ -592,7 +594,7 @@ function refresh() { const on = document.querySelector(".screen.on"), r = on && 
 // Someone else in the family adds a word from their phone: it appears here at once.
 function familyAdd(id, m, word) {
   const l = st.lists.find((x) => x.id === id); if (!l || words(l).some((w) => norm(w) === norm(word))) return;
-  l.w = [...words(l), word]; (l.by = l.by || {})[norm(word)] = m;
+  l.w = [...words(l), word]; (l.by = l.by || {})[norm(word)] = m; usedNow(l);
   toast(`${av(m)}<div><b>${FAM[m].n}</b> added ${esc(word)}<small>from ${FAM[m].n}’s phone, just now</small></div>`);
   st.fresh = norm(word); refresh(); st.fresh = null;
 }
@@ -631,11 +633,11 @@ function renderLists() {
   st.lists = st.lists.filter((l) => words(l).length); // an empty note leaves no trace
   const q = norm(find.value), hit = (l) => !q || norm(titleOf(l)).includes(q) || words(l).some((w) => norm(w).includes(q)); $("findClr").hidden = !find.value;
   const row = (l) => `<div class="swp" data-k="${l.id}"><button class="lrow" data-list="${l.id}">${l.recipe ? `<span class="art">${pancakes(1)}</span>` : ""}<span class="tx"><b>${esc(titleOf(l))}</b><small>${st.trip === l.id && !l.shopped ? `<span class="link">In the shop now</span>` : l.recipe ? `${words(l).length} ingredients` : esc(words(l).join(", "))}</small>${fam(l) ? `<span class="fam">${avs(fam(l))}${allFam(l) ? "Family" : ""}</span>` : ""}</span>${bd(basket(l))}${chev}</button><button class="sa pnb" data-pin="${l.id}"><i>${tackI(l.pin)}</i>${l.pin ? "Unpin" : "Pin"}</button><button class="sa del" data-del="${l.id}"><i>${binI}</i>Delete</button></div>`;
-  const all = st.lists.filter((l) => !l.gone && hit(l)), group = (t, is) => { const a = all.filter((l) => (is ? !l.pin && is(l) : l.pin)); return a.length ? `<div class="sec" data-k="${t}">${t}</div><div class="group ls">${a.map(row).join("")}</div>` : ""; };
+  const d0 = dayStart(), today2 = (l) => !l.recipe && lastUse(l) >= d0, all = st.lists.filter((l) => !l.gone && hit(l)).sort((a, b) => lastUse(b) - lastUse(a)), group = (t, is) => { const a = all.filter((l) => (is ? !l.pin && is(l) : l.pin)); return a.length ? `<div class="sec" data-k="${t}">${t}</div><div class="group ls">${a.map(row).join("")}</div>` : ""; };
   // the search also answers for any product: its score, and a plus
   const to = st.lists.find(todo), found = q.length > 1 ? Food.suggest(find.value, [], 3) : [];
   const prod = found.length ? `<div class="sec" data-k="Products">Products</div><div class="group" data-k="found">${found.map((x) => { const r = resolve(x.label), has = to && words(to).some((w) => base(Food.get(w)) === base(r.f)); return `<div class="it"><span class="ic">${Food.icon(x.id)}</span><span class="tx"><b>${esc(x.label)}</b><span class="by">${esc(r.pick.b)} · ${esc(r.pick.n)}</span></span>${bd(score(r.pick))}<button class="plus${has ? " ok" : ""}" data-add="${esc(x.label)}" aria-label="Add ${esc(x.label)}">${has ? check : plusI}</button></div>`; }).join("")}</div>` : "";
-  $("listGroups").innerHTML = group("Pinned") + group("Today", todo) + group("Suggested by Point", (l) => l.recipe) + group("Previous 7 days", (l) => l.shopped && !l.recipe) + prod || `<p class="note">${q ? "Nothing found." : "No lists"}</p>`;
+  $("listGroups").innerHTML = group("Pinned") + group("Today", today2) + group("Suggested by Point", (l) => l.recipe) + group("Previous 7 days", (l) => !l.recipe && !today2(l)) + prod || `<p class="note">${q ? "Nothing found." : "No lists"}</p>`;
   $$("#listGroups .sec").forEach((s, i) => !i && (s.style.marginTop = 0)); glass();
 }
 $("listGroups").addEventListener("click", (e) => {
@@ -648,7 +650,7 @@ function openList(id, write) {
   st.cur = id; addIn.value = ""; show("list");
   if (write) $("addIn").focus({ preventScroll: true }); // in the tap itself, so a phone opens its keyboard
 }
-function newList() { const l = { id: "n" + Date.now(), t: "", w: [] }; st.lists.unshift(l); openList(l.id, true); }
+function newList() { const l = { id: "n" + Date.now(), t: "", w: [], used: Date.now() }; st.lists.unshift(l); openList(l.id, true); }
 $("compose").onclick = newList; $("meBtn").onclick = () => show("you"); $("dietBtn").onclick = () => show("diet");
 // ===================== A row pulled aside: a list to the left to delete it and to the right to pin it, a product only to the left =====================
 // The movement is the one of Apple's Notes: the row follows the finger and stays 80 px open, its button pops up behind it, and any tap closes it again.
@@ -735,7 +737,7 @@ function regroup(change, lead) { // every list slides to its new place, and the 
 // ---- a product ----
 const delB = `<button class="sa del"><i>${binI}</i>Delete</button>`;
 function cut(l, i) { // what is ticked is kept as places on the list, so it moves up as well
-  const up = (k) => k - (k > i); l.w = words(l).filter((_, k) => k !== i); sel = sel === null || sel === i ? null : up(sel); if (st.trip === l.id) st.ticked = new Set([...st.ticked].filter((k) => k !== i).map(up));
+  const up = (k) => k - (k > i); l.w = words(l).filter((_, k) => k !== i); usedNow(l); sel = sel === null || sel === i ? null : up(sel); if (st.trip === l.id) st.ticked = new Set([...st.ticked].filter((k) => k !== i).map(up));
 }
 function wipe(box) { // it leaves to the left, and all that is below moves up
   const l = curList(), host = box.closest("#items, #route"), i = words(l).findIndex((w) => norm(w) === box.dataset.k), led = i === sel; if (i < 0) return; cut(l, i); send(box, true);
@@ -755,7 +757,7 @@ function wipe(box) { // it leaves to the left, and all that is below moves up
 ["items", "route"].forEach((id) => $(id).addEventListener("click", (e) => { const b = e.target.closest(".del"); if (b) wipe(b.parentNode); }));
 function putOnList(word) { // from anywhere in the app to the next shop
   let l = nextList(); if (!l) { l = { id: "n" + Date.now(), t: "", w: [] }; st.lists.unshift(l); }
-  if (!words(l).some((w) => base(Food.get(w)) === base(Food.get(word)))) { l.w = [...words(l), word]; (l.by = l.by || {})[norm(word)] = "me"; }
+  if (!words(l).some((w) => base(Food.get(w)) === base(Food.get(word)))) { l.w = [...words(l), word]; (l.by = l.by || {})[norm(word)] = "me"; usedNow(l); }
   say(`${esc(cap(word))} on your list`, esc(titleOf(l)));
 }
 
@@ -794,7 +796,7 @@ function renderFoot(l) {
 }
 $("listFoot").addEventListener("click", (e) => {
   const b = e.target.closest("[data-re]"), l = curList(); if (!b || !l) return; b.classList.add("ok"); b.innerHTML = check;
-  setTimeout(() => { l.w = [...words(l), b.dataset.re]; (l.by = l.by || {})[norm(b.dataset.re)] = "me"; flip($("list"), "[data-k]", () => { renderItems(l); renderHead(l); renderFoot(l); }); }, 260);
+  setTimeout(() => { l.w = [...words(l), b.dataset.re]; (l.by = l.by || {})[norm(b.dataset.re)] = "me"; usedNow(l); flip($("list"), "[data-k]", () => { renderItems(l); renderHead(l); renderFoot(l); }); }, 260);
 });
 // What you type is what stays on the list. A started word is completed ("avo" → "avocados"); several at once are split.
 function addText(text, exact) {
@@ -804,7 +806,7 @@ function addText(text, exact) {
     if (!exact && p.length >= 3 && !Food.known(p)) { const s = Food.suggest(p, [], 1)[0]; if (s && norm(s.label).startsWith(norm(p))) w = s.label; }
     const id = Food.get(w).id, same = words(l).findIndex((x) => Food.get(x).id === id);
     if (same >= 0) { const el = document.querySelector(`[data-it="${same}"]`); if (el) { el.classList.remove("again"); void el.offsetWidth; el.classList.add("again"); } return; } // already there: the row nods
-    l.w = [...words(l), w]; (l.by = l.by || {})[norm(w)] = "me";
+    l.w = [...words(l), w]; (l.by = l.by || {})[norm(w)] = "me"; usedNow(l);
     $("items").insertAdjacentHTML("beforeend", itRow(l, w, words(l).length - 1, true));
   });
   named(l); renderHead(l); renderFoot(l); return true;
@@ -822,7 +824,7 @@ addIn.addEventListener("blur", () => { if (addIn.value.trim()) { addText(addIn.v
 function calm() { if ([addIn, $("ttl"), find, $("dietFind")].includes(document.activeElement)) return; document.body.classList.remove("typing"); sugs.hidden = true; }
 sugs.addEventListener("mousedown", (e) => e.preventDefault()); // the keyboard stays open
 sugs.addEventListener("click", (e) => { const b = e.target.closest("[data-sug]"); if (!b) return; addText(b.dataset.sug, true); addIn.value = ""; addIn.focus({ preventScroll: true }); renderSugs(); inView(); });
-$("ttl").addEventListener("input", () => { const l = curList(); if (l) l.t = $("ttl").value; });
+$("ttl").addEventListener("input", () => { const l = curList(); if (l) { l.t = $("ttl").value; usedNow(l); } });
 $("ttl").addEventListener("focus", () => { const t = $("ttl"); if (t.readOnly) return; document.body.classList.add("typing"); if (!t.value && t.classList.contains("auto")) { t.value = autoTitle(); t.select(); } });
 $("ttl").addEventListener("blur", () => { const l = curList(); if ($("ttl").value === autoTitle()) { $("ttl").value = ""; if (l) l.t = ""; } if (l) named(l); setTimeout(calm, 130); });
 $("ttl").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); addIn.focus({ preventScroll: true }); } });
@@ -994,7 +996,7 @@ let sel = null; // the product you are looking for now: it is open in the list, 
 function startShopping() {
   const l = curList(); if (!l) return;
   if (st.trip !== l.id || l.shopped) { st.trip = l.id; st.ticked = new Set(); st.you = { ...DOOR }; st.sect = null; }
-  l.shopped = l.recipe ? l.shopped : false; sel = null; addIn.blur(); show("shop"); awake(true);
+  l.shopped = l.recipe ? l.shopped : false; usedNow(l); sel = null; addIn.blur(); show("shop"); awake(true);
 }
 // ---- the map ----
 const planText = ([x, y, a], t) => `<g transform="translate(${x} ${y})${a ? ` rotate(${a})` : ""}"><text class="wd1" font-size="8.6" text-anchor="middle" dominant-baseline="central" fill="#9DA1B1">${esc(t)}</text></g>`;
@@ -1163,8 +1165,8 @@ fp.onclick = (e) => {
 addEventListener("resize", () => { if (eye && document.body.dataset.screen === "shop") { measure(); card.y = ends[card.n]; paint(); } });
 function finish() { // what you did not find waits on a new list
   const l = curList(); if (!l || $("done").classList.contains("on")) return; const ws = words(l), rest = st.ticked.size && !l.recipe ? ws.filter((w, i) => !st.ticked.has(i)) : [];
-  if (rest.length) { l.w = ws.filter((w, i) => st.ticked.has(i)); st.ticked = new Set(l.w.map((_, i) => i)); st.lists.unshift({ id: "n" + Date.now(), t: "Still to buy", w: rest, ...(l.share ? { share: l.share, by: { ...l.by } } : {}) }); }
-  l.rest = rest; l.shopped = true; l.boughtAt = Date.now(); st.trip = null; show("done");
+  if (rest.length) { l.w = ws.filter((w, i) => st.ticked.has(i)); st.ticked = new Set(l.w.map((_, i) => i)); st.lists.unshift({ id: "n" + Date.now(), t: "Still to buy", w: rest, used: Date.now(), ...(l.share ? { share: l.share, by: { ...l.by } } : {}) }); }
+  l.rest = rest; l.shopped = true; l.boughtAt = l.used = Date.now(); st.trip = null; show("done");
 }
 let lock = null; // the screen stays on while you shop
 async function awake(on) { try { if (on && !lock && navigator.wakeLock) { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => (lock = null)); } else if (!on && lock) { const k = lock; lock = null; await k.release(); } } catch (e) {} }
