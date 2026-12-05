@@ -276,7 +276,7 @@
   .swaps { gap: 8px; margin-bottom: 12px; } .swap { flex: none; height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 13px; border-radius: 17px; background: var(--fill); font-size: 14px; font-weight: 500; white-space: nowrap; } .swap s { color: var(--ink2); }
 
   /* 6 · diet */
-  #diet h1 { margin-bottom: 16px; text-wrap: balance; }
+  #diet h1 { margin-bottom: 16px; text-wrap: balance; } #diet .search { margin: 18px 0 0; }
   .home { gap: 4px; align-items: flex-start; padding-top: 6px; padding-bottom: 2px; } .hm { flex: none; width: 76px; text-align: center; padding: 2px 0; } .hm .ic { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 6px; border-radius: 50%; background: var(--card); padding: 10px; box-shadow: 0 0 0 2px var(--bg), 0 0 0 2.5px rgba(60,60,67,.16); transition: transform .25s var(--pop); } .hm:active .ic { transform: scale(.92); }
   .hm b { display: block; font-size: 13px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 3px; letter-spacing: 0; } .hm small { display: block; font-size: 12px; font-weight: 600; color: #C46A00; letter-spacing: 0; } .hm.am .ic { box-shadow: 0 0 0 2.5px var(--bg), 0 0 0 5px var(--amber); }
   #diet .h2 { margin: 26px 2px 12px; }
@@ -380,7 +380,9 @@
 <!-- 6 · Diet: what do you want to eat today? -->
 <section class="screen" id="diet">
   <header class="bar"><button class="gb" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="tt">Today</span></header>
-  <div class="scroll"><h1>What do you want to eat today?</h1><div id="dietBody"></div></div>
+  <div class="scroll"><h1>What do you want to eat today?</h1><div id="dietHome"></div>
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg><input id="dietFind" type="search" placeholder="Search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search recipes and ingredients"><button class="clr" id="dietFindClr" hidden aria-label="Clear"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></label>
+    <div id="dietBody"></div></div>
 </section>
 
 <!-- 7 · One recipe -->
@@ -816,7 +818,7 @@ addIn.addEventListener("input", () => { if (/[,;\n]$/.test(addIn.value)) submitA
 addIn.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submitAdd(); } });
 addIn.addEventListener("focus", () => { document.body.classList.add("typing"); renderSugs(); setTimeout(inView, 60); });
 addIn.addEventListener("blur", () => { if (addIn.value.trim()) { addText(addIn.value); addIn.value = ""; } setTimeout(calm, 130); });
-function calm() { if ([addIn, $("ttl"), find].includes(document.activeElement)) return; document.body.classList.remove("typing"); sugs.hidden = true; }
+function calm() { if ([addIn, $("ttl"), find, $("dietFind")].includes(document.activeElement)) return; document.body.classList.remove("typing"); sugs.hidden = true; }
 sugs.addEventListener("mousedown", (e) => e.preventDefault()); // the keyboard stays open
 sugs.addEventListener("click", (e) => { const b = e.target.closest("[data-sug]"); if (!b) return; addText(b.dataset.sug, true); addIn.value = ""; addIn.focus({ preventScroll: true }); renderSugs(); inView(); });
 $("ttl").addEventListener("input", () => { const l = curList(); if (l) l.t = $("ttl").value; });
@@ -1279,15 +1281,22 @@ const dish = (c) => Dishes.svg(c.m.id, undefined, { tint: c.m.c });
 // The pancakes are also the picture of their list, on a smaller plate. The photo is only for the story.
 const pancakes = (small) => Dishes.svg("pancakes", small ? "52 11 256 256" : "0 0 360 230", { small, tint: mealOf("pancakes").c });
 
-function renderDiet() {
+// what a recipe answers to in the search: its name and every food that works in it, in all four languages
+const heard = (c) => c.heard || (c.heard = [c.t, ...c.rows.map((r) => r.f.name), ...c.m.need.flatMap(([alt]) => alt.split("|").map((k) => Food.FOODS[k[0] === "#" ? GROUP[k][1] : k]).filter(Boolean).flatMap((f) => f.langs.flat()))].map((x) => norm(x.replace(/^!/, ""))));
+const dfind = $("dietFind");
+function renderDiet(typed) {
   const home = pantry(), all = MEALS.map((m) => cook(m, home)), show1 = home.filter((x) => !["taste", "oil", "hot", "water", "protein"].includes(x.f.diet));
+  const q = norm(dfind.value).split(" ").filter(Boolean), hit = (c) => q.every((w) => heard(c).some((x) => x.includes(w))); $("dietFindClr").hidden = !dfind.value;
   const sect = (k, t) => { // all six stay in view, with what is missing; Point's pancakes come first
-    const a = all.filter((c) => c.m.m === k).sort((x, y) => (y.m.id === "pancakes") - (x.m.id === "pancakes") || x.rank - y.rank), seen = new Set(), list = a.filter((c) => !seen.has(c.t) && seen.add(c.t)).slice(0, 6);
+    const a = all.filter((c) => c.m.m === k && hit(c)).sort((x, y) => (y.m.id === "pancakes") - (x.m.id === "pancakes") || x.rank - y.rank), seen = new Set(), list = a.filter((c) => !seen.has(c.t) && seen.add(c.t)).slice(0, 6);
     return list.length ? `<h2 class="h2">${t}</h2><div class="hs cards">${list.map((c) => `<button class="mcard" data-meal="${c.m.id}"><span class="mpic">${dish(c)}</span>${bd(c.s)}<span class="ml"><b>${esc(c.t)}</b>${heart(c)}</span></button>`).join("")}</div>` : "";
   };
-  $("dietBody").innerHTML = (show1.length ? `<div class="hs home">${show1.slice(0, 14).map((x) => `<button class="hm${soon(x) ? " am" : ""}" data-food="${esc(x.f.id)}"><span class="ic">${Food.icon(x.f.id)}</span><b>${esc(x.w)}</b>${soon(x) ? `<small>${untilWhen(x.fresh)}</small>` : ""}</button>`).join("")}</div>` : "")
-    + sect("b", "Breakfast") + sect("m", "Lunch and dinner") + sect("s", "Something sweet") + `<p class="note">Based on what you bought. Amounts follow the Swiss dietary recommendations (BLV and SGE). Illustrative scores.</p>`;
+  if (!typed) $("dietHome").innerHTML = show1.length ? `<div class="hs home">${show1.slice(0, 14).map((x) => `<button class="hm${soon(x) ? " am" : ""}" data-food="${esc(x.f.id)}"><span class="ic">${Food.icon(x.f.id)}</span><b>${esc(x.w)}</b>${soon(x) ? `<small>${untilWhen(x.fresh)}</small>` : ""}</button>`).join("")}</div>` : "";
+  const found = sect("b", "Breakfast") + sect("m", "Lunch and dinner") + sect("s", "Something sweet");
+  $("dietBody").innerHTML = found ? found + `<p class="note">Based on what you bought. Amounts follow the Swiss dietary recommendations (BLV and SGE). Illustrative scores.</p>` : `<p class="note">Nothing found.</p>`;
 }
+dfind.addEventListener("input", () => renderDiet(true)); dfind.addEventListener("focus", () => document.body.classList.add("typing")); dfind.addEventListener("blur", () => setTimeout(calm, 130));
+dfind.addEventListener("keydown", (e) => { if (e.key === "Enter") dfind.blur(); }); $("dietFindClr").onclick = (e) => { e.preventDefault(); dfind.value = ""; renderDiet(true); };
 document.addEventListener("click", (e) => { const m = e.target.closest("[data-meal]"), f = e.target.closest("[data-food]"); if (f) openFood(f.dataset.food); else if (m) openMeal(m.dataset.meal); });
 function openMeal(id) { st.meal = id; closeSheets(); show("meal"); }
 
@@ -1524,7 +1533,7 @@ async function type(el, text, per) { el.focus({ preventScroll: true }); document
 const enter = (el) => el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })), q = (sel) => document.querySelector(sel), dot = () => q("#route .tk.sel .dot");
 const scrollTo2 = (el, box) => box.scrollTo({ top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - 120, behavior: "smooth" });
 function fresh() { // everything as it was at the beginning
-  closeSheets(); closeStory(); outro.classList.remove("on"); toastEl.classList.remove("on"); scanTok++; find.value = "";
+  closeSheets(); closeStory(); outro.classList.remove("on"); toastEl.classList.remove("on"); scanTok++; find.value = $("dietFind").value = "";
   Object.assign(st, { shop: "nm", pick: {}, care: POINT(), ticked: new Set(), trip: null, you: null, sect: null, weekDone: false, last: null, meal: null, eat: 2, lists: START() }); Object.assign(GM, { tab: "friends", chal: { done: 2, goal: 3 }, kudos: new Set(), fresh: null });
 }
 function resetDemo() { fresh(); st.shop = "si"; st.lists = st.lists.filter((l) => l.id !== "w"); home(true); }
