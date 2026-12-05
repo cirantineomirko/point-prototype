@@ -36,8 +36,11 @@
   const place = (list) => list.slice().sort((a, b) => a[1] - b[1]).map(([x, y, a, s, d]) => at(x, y, a, s, d)).join(""); // [x, y, turn, size, drawing], back to front
 
   // ---- the stage: a light wall, and a soft shadow under everything ----
-  const back = (k) => `<rect x="-400" y="-300" width="1160" height="900" fill="${k.radU([[0, "#F7F4EF"], [0.6, "#ECE7DF"], [1, "#E1DBD1"]], 180, 50, 340)}"/>`;
-  const shade = (k, cx, cy, rx, ry, a = 0.3) => E(cx, cy, rx, ry, k.rad([[0, "#46341F", a], [0.55, "#46341F", a * 0.45], [1, "#46341F", 0]], 0.5, 0.5, 0.5));
+  // the light tint behind each dish, as on the cards before: set by the recipe's colour (c) in food-meals.js
+  const TINT = { y: ["#FFEBBE", "#FFD480"], g: ["#E0F3D4", "#AFDDA0"], r: ["#FFDFD6", "#FFB8A4"], b: ["#DBE9FF", "#AECBFF"], o: ["#FFE5C8", "#FFC38A"], v: ["#EBE3FF", "#C9BAFF"] };
+  const INK = { y: "#6E4A08", g: "#2C5220", r: "#7A2E22", b: "#1E2A55", o: "#7A3E0E", v: "#3A2A6E" }; // shadows take the colour of the tint
+  const back = (k, t) => `<rect x="-400" y="-300" width="1160" height="900" fill="${k.lin([[0, TINT[t][0]], [1, TINT[t][1]]], 0, 0, 1, 1)}"/>`;
+  const shade = (k, cx, cy, rx, ry, a = 0.3) => E(cx, cy, rx, ry, k.rad([[0, k.ink, a], [0.55, k.ink, a * 0.45], [1, k.ink, 0]], 0.5, 0.5, 0.5));
 
   // ---- what the food sits in ----
   const OUT = { char: ["#606066", "#3A3A3F", "#232327", "#151518"], cream: ["#FFFFFC", "#F1EBE1", "#DCD2C2", "#C3B6A1"], terra: ["#F7A56E", "#DE7039", "#B9521F", "#8E3B13"], orange: ["#FFBE5C", "#F58A28", "#D2661A", "#A54A0E"], olive: ["#D6DC80", "#A9B348", "#808C2C", "#5E6A1C"] };
@@ -331,6 +334,6 @@
       + place([[s.cx - 10, s.y - 78, 0, 1.8, rasp(rb)], [s.cx + 14, s.y - 74, 0, 1.6, blue(bb)], [s.cx + 2, s.y - 84, -20, 1.4, leaf(mint)], [s.cx - 2, s.y - 82, -150, 1.3, leaf(mint)], [s.cx + 56, s.y - 36, 0, 1.6, blue(bb)], [s.cx - 64, s.y - 34, 0, 1.7, rasp(rb)]]));
   };
 
-  // svg(id, box, o): o.small draws the pancakes on a smaller plate, for the square picture of their list
-  root.Dishes = { svg(id, box = "0 0 360 230", o = {}) { const k = kit(), f = D[id], bg = back(k), body = f ? f(k, o) : ""; return `<svg viewBox="${box}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${k.defs()}${bg}${body}</svg>`; }, has: (id) => !!D[id] };
+  // svg(id, box, o): o.tint is the recipe's colour (y g r b o v); o.small draws the pancakes on a smaller plate, for the square picture of their list
+  root.Dishes = { svg(id, box = "0 0 360 230", o = {}) { const k = kit(), t = TINT[o.tint] ? o.tint : "y", f = D[id]; k.ink = INK[t]; const bg = back(k, t), body = f ? f(k, o) : ""; return `<svg viewBox="${box}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${k.defs()}${bg}${body}</svg>`; }, has: (id) => !!D[id] };
 })(typeof window !== "undefined" ? window : globalThis);

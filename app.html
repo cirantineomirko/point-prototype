@@ -419,10 +419,10 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="food-art.js?v=34"></script>
-<script src="food-data.js?v=34"></script>
-<script src="food-meals.js?v=34"></script>
-<script src="food-dishes.js?v=34"></script>
+<script src="food-art.js?v=35"></script>
+<script src="food-data.js?v=35"></script>
+<script src="food-meals.js?v=35"></script>
+<script src="food-dishes.js?v=35"></script>
 <script>
 // ===================== Shops (real Migros supermarkets in St. Gallen, filialen.migros.ch, checked 6 Nov 2026) =====================
 const SHOPS = [
@@ -1275,9 +1275,9 @@ function cook(m, home = pantry()) {
 const heart = (c) => (c.first.length && !c.miss.length && !c.list.length ? `<small class="am">Uses up the ${esc(low(c.first[0].f.name))}</small>` : !c.miss.length && !c.list.length ? `<small class="ok">${check}You have everything</small>` : c.miss.length ? `<small>You need ${esc(joinAnd(c.miss.map((r) => low(r.f.name))))}</small>` : `<small>${esc(cap(joinAnd(c.list.map((r) => low(r.f.name)))))}: on your list</small>`);
 
 // ---- every dish has a drawing of its own (food-dishes.js): the same on the card, in the recipe and in the story ----
-const dish = (c) => Dishes.svg(c.m.id);
+const dish = (c) => Dishes.svg(c.m.id, undefined, { tint: c.m.c });
 // The pancakes are also the picture of their list, on a smaller plate. The photo is only for the story.
-const pancakes = (small) => Dishes.svg("pancakes", small ? "52 11 256 256" : "0 0 360 230", { small });
+const pancakes = (small) => Dishes.svg("pancakes", small ? "52 11 256 256" : "0 0 360 230", { small, tint: mealOf("pancakes").c });
 
 function renderDiet() {
   const home = pantry(), all = MEALS.map((m) => cook(m, home)), show1 = home.filter((x) => !["taste", "oil", "hot", "water", "protein"].includes(x.f.diet));
