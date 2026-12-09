@@ -143,6 +143,7 @@
   .place::after { content: ""; position: absolute; inset: -9px; } .place .pn { flex: none; width: 13px; height: 13px; fill: var(--blue); }
   .it { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 7px 14px 7px 12px; transition: background .2s; --in: 64px; }
   .it .ic { width: 40px; height: 40px; flex: none; } .ic svg { width: 100%; height: 100%; display: block; }
+  .sc { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; } .src { font-size: 12px; font-weight: 600; color: var(--ink2); white-space: nowrap; padding-right: 2px; } /* its score, and under it: not from the shop */
   .it .tx { flex: 1; min-width: 0; overflow-wrap: anywhere; } .it .tx > b { display: block; font-weight: 500; font-size: 18px; }
   .by { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--ink2); margin-top: 1px; letter-spacing: 0; }
   .it.new { animation: itin .4s var(--spring); } .it.new .ic { animation: land .6s var(--pop) both; } .it.new .bd { animation: land .6s .25s var(--pop) both; }
@@ -438,10 +439,10 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="food-art.js?v=36"></script>
-<script src="food-data.js?v=36"></script>
-<script src="food-meals.js?v=36"></script>
-<script src="food-dishes.js?v=36"></script>
+<script src="food-art.js?v=37"></script>
+<script src="food-data.js?v=37"></script>
+<script src="food-meals.js?v=37"></script>
+<script src="food-dishes.js?v=37"></script>
 <script>
 // ===================== Shops (real Migros supermarkets in St. Gallen, filialen.migros.ch, checked 6 Nov 2026) =====================
 const SHOPS = [
@@ -469,7 +470,7 @@ const RECIPES = {
     amt: { oatdrink: [250, "250 ml"], oatflour: [120, "120 g"], bananas: [2, "2 bananas"], bakingsoda: [3, "½ tsp"], bakingpowder: [5, "1 tsp"], yoghurt: [150, "150 g"], proteinpowder: [30, "30 g"] },
   },
   // against cosmetic standards: the pumpkins shops turn away for their looks (the pancakes answer dietary standards)
-  soup: { t: "Ugly pumpkin season soup", serves: "For 4", makes: 4, unit: "bowls", swaps: [["perfect pumpkins", "ugly pumpkins"], ["cream", "red lentils"]], amt: {} },
+  soup: { t: "“Ugly” pumpkin soup", serves: "For 4", makes: 4, unit: "bowls", swaps: [["perfect pumpkins", "“ugly” pumpkins"], ["cream", "red lentils"]], amt: {} },
 };
 // The family that shares a list. Everyone can add and tick; changes appear on every phone at once.
 const FAM = { me: { n: "Elisa", c: "#1F6BFF", r: "you" }, ma: { n: "Marco", c: "#7B5CFF", r: "partner" }, so: { n: "Sofia", c: "#2A9FD8", r: "daughter, 15" } };
@@ -483,6 +484,8 @@ const norm = Food.norm, words = (l) => l.w.map((x) => x.trim()).filter(Boolean);
 const chf = (v) => "CHF " + v.toFixed(2), cap = (s) => s.charAt(0).toUpperCase() + s.slice(1), low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 const joinAnd = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
 const base = (f) => f.id.split(".")[0]; // "olives.2" is one kind of olives
+// Not sold in the shop: pumpkins too odd for its shelves come straight from the producer, and Point has them delivered to the door (illustrative)
+const DIRECT = new Set(["ugly pumpkin"].map(norm)), direct = (w) => DIRECT.has(norm(w));
 const today = new Date(), DAY = 864e5;
 const ago2 = (d) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - d, 18, 30).getTime(), dayOf = (t) => new Date(t).toLocaleDateString("en-GB", { weekday: "long" });
 const POINT = () => Object.fromEntries(PARTS.map(([k, , w]) => [k, w])), PW = POINT(); // Point's weights: where everyone starts
@@ -491,7 +494,7 @@ const START = () => [
   { id: "f", t: "Friday dinner", w: ["spaghetti", "cherry tomatoes", "parmesan"], share: ["ma"], by: { "cherry tomatoes": "ma" } },
   // Suggested by Point: a sustainable recipe, written as a list like any other
   { id: "r", t: "Oat pancakes", w: ["oat milk", "oat flour", "bananas", "baking soda", "baking powder", "yoghurt", "vanilla protein powder"], recipe: "pancakes", shopped: true, boughtAt: ago2(7) },
-  { id: "u", t: "Ugly pumpkin season soup", w: ["ugly pumpkin", "red lentils", "onions", "ginger", "pumpkin seeds"], recipe: "soup" },
+  { id: "u", t: "“Ugly” pumpkin soup", w: ["“ugly” pumpkin", "red lentils", "onions", "ginger", "pumpkin seeds"], recipe: "soup" },
   { id: "l", t: dayOf(ago2(3)) + "’s list", w: ["bread", "eggs", "milk", "gruyère", "potatoes", "carrots", "smoothie", "chocolate"], shopped: true, boughtAt: ago2(3) },
   { id: "e", t: "Raclette evening", w: ["raclette", "potatoes", "gherkins", "white wine"], shopped: true, eaten: true, boughtAt: ago2(5) },
 ];
@@ -789,7 +792,7 @@ function renderList() {
   renderHead(l); renderItems(l); renderFoot(l);
 }
 const named = (l) => { $("ttl").classList.toggle("auto", words(l).length > 0); document.querySelector("#list .tt").textContent = titleOf(l); }; // a list with something on it has a name, even if you never gave it one
-const coverage = (l, s = shop()) => { const a = words(l).map((w) => Food.get(w)), miss = words(l).filter((w) => !inStock(Food.get(w), s)); return { n: a.length, have: a.length - miss.length, miss }; };
+const coverage = (l, s = shop()) => { const ws = words(l).filter((w) => !direct(w)), miss = ws.filter((w) => !inStock(Food.get(w), s)); return { n: ws.length, have: ws.length - miss.length, miss }; };
 const covTx = (c) => `${c.have} of ${c.n}${c.have === c.n ? " ✓" : ""}`;
 function renderHead(l) {
   const ws = words(l), busy = st.trip === l.id && st.ticked.size && !l.shopped, c = coverage(l); let h = "";
@@ -805,7 +808,7 @@ function renderHead(l) {
 }
 function itRow(l, w, i, fresh) {
   const r = resolve(w);
-  return `<div class="swp" data-k="${esc(norm(w))}"><button class="it${fresh ? " new" : ""}" data-it="${i}"><span class="ic">${Food.icon(r.f.id)}</span><span class="tx"><b>${esc(w)}</b>${addedBy(l, w)}</span>${bd(none(r.f) ? null : score(r.pick))}</button>${delB}</div>`;
+  return `<div class="swp" data-k="${esc(norm(w))}"><button class="it${fresh ? " new" : ""}" data-it="${i}"><span class="ic">${Food.icon(r.f.id)}</span><span class="tx"><b>${esc(w)}</b>${addedBy(l, w)}</span>${direct(w) ? `<span class="sc">${bd(score(r.pick))}<span class="src">From producer</span></span>` : bd(none(r.f) ? null : score(r.pick))}</button>${delB}</div>`;
 }
 function renderItems(l) { out = grab = land = null; $("items").innerHTML = words(l).map((w, i) => itRow(l, w, i, st.fresh === norm(w))).join(""); }
 $("items").addEventListener("click", (e) => { const b = e.target.closest("[data-it]"); if (b) openItem(+b.dataset.it); });
@@ -884,7 +887,7 @@ const wordAt = () => words(curList()).indexOf(cur);
 function openItem(i) { cur = words(curList())[i]; drawItem(); openSheet("product"); setTimeout(() => fillRing($("pBody").querySelector(".sring"), 900), 220); }
 function drawItem() {
   const l = curList(), r = resolve(cur), p = r.pick, f = r.f, m = l.recipe && packTimes(l, r);
-  if (none(f)) { // no product and no score, but the way to one
+  if (!direct(cur) && none(f)) { // no product and no score, but the way to one
     const near = SHOPS.filter((s) => inStock(f, s)).sort((a, b) => km(ME, a.ll) - km(ME, b.ll))[0];
     $("pBody").innerHTML = `<div class="shead"><h2>${esc(cap(cur))}</h2><button class="x" data-close aria-label="Close">${xI}</button></div>
       <div class="pitem bare"><span class="ic">${Food.icon(f.id)}</span><div class="tx"><p>Nothing verified at ${short()} yet</p></div><div class="sring"><svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="25" fill="none" stroke="#E6E7EE" stroke-width="6"/></svg></div></div>
@@ -893,7 +896,7 @@ function drawItem() {
   }
   $("pBody").innerHTML = `<div class="shead"><h2>${esc(cap(cur))}</h2><button class="x" data-close aria-label="Close">${xI}</button></div>
     <div class="pitem">${pack(p)}<div class="tx"><div class="brand">${esc(p.b)}</div><h3>${esc(p.n)}</h3><p>${p.pk}<br>${chf(p.pr)}</p></div><div class="sring">${sring(score(p), 58)}</div></div>
-    <div class="reason">${reasons(p, f).map((t) => `<i>${check}${esc(t)}</i>`).join("")}${m ? `<i>${check}${RECIPES[l.recipe].amt[r.cat][1]} each time, so the pack lasts ${m > 12 ? "more than 12" : m} times</i>` : ""}</div>
+    <div class="reason">${(direct(cur) ? ["Straight from the producer to your door", ...reasons(p, f).slice(0, 2)] : reasons(p, f)).map((t) => `<i>${check}${esc(t)}</i>`).join("")}${m ? `<i>${check}${RECIPES[l.recipe].amt[r.cat][1]} each time, so the pack lasts ${m > 12 ? "more than 12" : m} times</i>` : ""}</div>
     <button class="btn blue" id="otherBtn">Choose another</button><div class="links"><button id="whyBtn">Why this one?</button>${open2(l) ? `<button id="delBtn">Remove from list</button>` : ""}</div>`;
   $("otherBtn").onclick = openOthers; $("whyBtn").onclick = () => openProof(resolve(cur)); if ($("delBtn")) $("delBtn").onclick = () => removeItem(wordAt());
 }
@@ -1001,16 +1004,16 @@ function route(from, items) {
   return seq;
 }
 function tripItems() {
-  const all = words(curList()).map((w, i) => { const f = Food.get(w); return { i, w, f, at: spot(f), cold: f.sect === "fz", no: !inStock(f) }; });
+  const all = words(curList()).map((w, i) => { const f = Food.get(w); return { i, w, f, at: spot(f), cold: f.sect === "fz", dir: direct(w), no: !direct(w) && !inStock(f) }; });
   Object.keys(FIX).forEach((k) => { // things on the same shelf stand a few steps apart
-    const F = FIX[k], ax = F.x ? "y" : "x", g = all.filter((x) => x.f.sect === k).sort((a, b) => a.at[ax] - b.at[ax]); if (g.length < 2) return;
+    const F = FIX[k], ax = F.x ? "y" : "x", g = all.filter((x) => x.f.sect === k && !x.dir).sort((a, b) => a.at[ax] - b.at[ax]); if (g.length < 2) return;
     const lo = (F.x ? F.r[1] : F.r[0]) + 12, hi = lo + (F.x ? F.r[3] : F.r[2]) - 24, gap = Math.min(24, (hi - lo) / (g.length - 1));
     g.forEach((x, i) => { x.at[ax] = Math.max(x.at[ax], i ? g[i - 1].at[ax] + gap : lo); });
     for (let i = g.length - 1, top = hi; i >= 0; i--, top -= gap) g[i].at[ax] = Math.round(Math.min(g[i].at[ax], top));
   });
   return all;
 }
-const leftItems = () => route(st.you || DOOR, tripItems().filter((x) => !x.no && !st.ticked.has(x.i)));
+const leftItems = () => route(st.you || DOOR, tripItems().filter((x) => !x.no && !x.dir && !st.ticked.has(x.i)));
 let sel = null; // the product you are looking for now: it is open in the list, and the map leads to it
 
 function startShopping() {
@@ -1107,14 +1110,14 @@ function moveTo(to, then) {
   })(t0);
 }
 // ---- the list, aisle by aisle ----
-const doneSects = () => { const a = tripItems().filter((x) => !x.no), open = new Set(a.filter((x) => !st.ticked.has(x.i)).map((x) => x.f.sect)); return new Set(a.map((x) => x.f.sect).filter((s) => !open.has(s))).size; };
+const doneSects = () => { const a = tripItems().filter((x) => !x.no && !x.dir), open = new Set(a.filter((x) => !st.ticked.has(x.i)).map((x) => x.f.sect)); return new Set(a.map((x) => x.f.sect).filter((s) => !open.has(s))).size; };
 function renderShop(again) {
   const l = curList(); if (!l) return; if (!$("pBase").innerHTML) drawBase(); if (again !== true) { eye = sel = null; look = [false, true]; card.n = 0; }
   const order = leftItems(); if (!order.some((x) => x.i === sel)) sel = order.length ? order[0].i : null;
   renderRoute(order, again === true); measure(); if (again !== true) card.y = ends[card.n]; drawPlan(order, true); if (again !== true) setTimeout(() => document.body.dataset.screen === "shop" && drawPlan(leftItems()), 560); // once the screen stands still
 }
 function renderRoute(order, slide, keep) { // keep: what is open stays open
-  const l = curList(), items = tripItems(), here = items.filter((x) => !x.no), done = here.filter((x) => st.ticked.has(x.i)), no = items.filter((x) => x.no), n0 = doneSects(), spent = done.reduce((s, x) => s + resolve(x.w).pick.pr, 0), open = !!document.querySelector(".bask[open]"), gs = [];
+  const l = curList(), items = tripItems(), here = items.filter((x) => !x.no && !x.dir), done = here.filter((x) => st.ticked.has(x.i)), no = items.filter((x) => x.no), dirs = items.filter((x) => x.dir), n0 = doneSects(), spent = done.reduce((s, x) => s + resolve(x.w).pick.pr, 0), open = !!document.querySelector(".bask[open]"), gs = [];
   order.forEach((x) => { const g = gs.find((q) => q.s === x.f.sect); g ? g.x.push(x) : gs.push({ s: x.f.sect, x: [x] }); });
   const row = (x) => {
     const r = resolve(x.w), p = r.pick, on = st.ticked.has(x.i), s = !on && x.i === sel;
@@ -1123,6 +1126,7 @@ function renderRoute(order, slide, keep) { // keep: what is open stays open
   const draw = () => {
     out = grab = land = null;
     $("route").innerHTML = (order.length ? gs.map((g, i) => `<div class="aisle" data-k="@${g.s}"><div class="gt${g.x.some((x) => x.i === sel) ? " now" : ""}"><i>${n0 + i + 1}</i>${esc(Food.SECTIONS[g.s])}</div><div class="group">${g.x.map(row).join("")}</div></div>`).join("") : `<div class="allin"><h2>That’s everything</h2><p>About ${chf(spent)}. Now to the tills.</p><button class="go" id="finish">Done</button></div>`) +
+      (dirs.length ? `<div class="aisle" data-k="@dir"><div class="gt">From producer</div><div class="group miss">${dirs.map((x) => `<div class="tk swp" data-k="${esc(norm(x.w))}"><div><div class="tkh"><span class="tx w"><b>${esc(x.w)}</b></span><small>delivered to your door</small></div></div>${delB}</div>`).join("")}</div></div>` : "") +
       (no.length ? `<div class="aisle" data-k="@no"><div class="gt">Not at ${short()}</div><div class="group miss">${no.map((x) => `<div class="tk swp" data-k="${esc(norm(x.w))}"><div><div class="tkh"><span class="tx w"><b>${esc(x.w)}</b></span><small>stays on your next list</small></div></div>${delB}</div>`).join("")}</div></div>` : "") +
       (done.length ? `<details class="bask"${open ? " open" : ""}><summary><svg viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></svg>In your basket · ${done.length}</summary><div class="group">${done.map(row).join("")}</div>${order.length ? `<button class="quiet" id="finish">Finish without the rest</button>` : ""}</details>` : "");
     if ($("finish")) $("finish").onclick = finish;
@@ -1184,8 +1188,8 @@ fp.onclick = (e) => {
 };
 addEventListener("resize", () => { if (eye && document.body.dataset.screen === "shop") { measure(); card.y = ends[card.n]; paint(); } });
 function finish() { // what you did not find waits on a new list
-  const l = curList(); if (!l || $("done").classList.contains("on")) return; const ws = words(l), rest = st.ticked.size && !l.recipe ? ws.filter((w, i) => !st.ticked.has(i)) : [];
-  if (rest.length) { l.w = ws.filter((w, i) => st.ticked.has(i)); st.ticked = new Set(l.w.map((_, i) => i)); st.lists.unshift({ id: "n" + Date.now(), t: "Still to buy", w: rest, used: Date.now(), ...(l.share ? { share: l.share, by: { ...l.by } } : {}) }); }
+  const l = curList(); if (!l || $("done").classList.contains("on")) return; const ws = words(l), rest = st.ticked.size && !l.recipe ? ws.filter((w, i) => !st.ticked.has(i) && !direct(w)) : [];
+  if (rest.length) { l.w = ws.filter((w, i) => st.ticked.has(i) || direct(w)); st.ticked = new Set(l.w.map((_, i) => i)); st.lists.unshift({ id: "n" + Date.now(), t: "Still to buy", w: rest, used: Date.now(), ...(l.share ? { share: l.share, by: { ...l.by } } : {}) }); }
   l.rest = rest; l.shopped = true; l.boughtAt = l.used = Date.now(); st.trip = null; show("done");
 }
 let lock = null; // the screen stays on while you shop
