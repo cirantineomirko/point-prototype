@@ -143,7 +143,8 @@
   .place::after { content: ""; position: absolute; inset: -9px; } .place .pn { flex: none; width: 13px; height: 13px; fill: var(--blue); }
   .it { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 7px 14px 7px 12px; transition: background .2s; --in: 64px; }
   .it .ic { width: 40px; height: 40px; flex: none; } .ic svg { width: 100%; height: 100%; display: block; }
-  .sc { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; } .src { font-size: 12px; font-weight: 600; color: var(--ink2); white-space: nowrap; padding-right: 2px; } /* its score, and under it: not from the shop */
+  .bd.txt { padding: 0 10px; font: 700 13px/1 var(--ui); white-space: nowrap; } /* in place of the score: it does not come from the shop */
+  .ugly { margin: 14px 0 0; padding: 12px 14px; border-radius: 14px; background: var(--fill); font-size: 15px; line-height: 1.42; } /* why this one comes from the producer */
   .it .tx { flex: 1; min-width: 0; overflow-wrap: anywhere; } .it .tx > b { display: block; font-weight: 500; font-size: 18px; }
   .by { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--ink2); margin-top: 1px; letter-spacing: 0; }
   .it.new { animation: itin .4s var(--spring); } .it.new .ic { animation: land .6s var(--pop) both; } .it.new .bd { animation: land .6s .25s var(--pop) both; }
@@ -484,8 +485,9 @@ const norm = Food.norm, words = (l) => l.w.map((x) => x.trim()).filter(Boolean);
 const chf = (v) => "CHF " + v.toFixed(2), cap = (s) => s.charAt(0).toUpperCase() + s.slice(1), low = (s) => s.charAt(0).toLowerCase() + s.slice(1);
 const joinAnd = (a) => (a.length < 2 ? a.join("") : a.slice(0, -1).join(", ") + " and " + a[a.length - 1]);
 const base = (f) => f.id.split(".")[0]; // "olives.2" is one kind of olives
-// Not sold in the shop: pumpkins too odd for its shelves come straight from the producer, and Point has them delivered to the door (illustrative)
-const DIRECT = new Set(["ugly pumpkin"].map(norm)), direct = (w) => DIRECT.has(norm(w));
+// Not sold in the shop: produce too odd for its cosmetic standards comes straight from the producer, and Point has it delivered to the door (illustrative).
+// A list marks such an item itself, with the name its product sheet shows: a pumpkin on any other list is the shop's.
+const direct = (l, w) => (l && l.direct && l.direct[norm(w)]) || "";
 const today = new Date(), DAY = 864e5;
 const ago2 = (d) => new Date(today.getFullYear(), today.getMonth(), today.getDate() - d, 18, 30).getTime(), dayOf = (t) => new Date(t).toLocaleDateString("en-GB", { weekday: "long" });
 const POINT = () => Object.fromEntries(PARTS.map(([k, , w]) => [k, w])), PW = POINT(); // Point's weights: where everyone starts
@@ -494,7 +496,7 @@ const START = () => [
   { id: "f", t: "Friday dinner", w: ["spaghetti", "cherry tomatoes", "parmesan"], share: ["ma"], by: { "cherry tomatoes": "ma" } },
   // Suggested by Point: a sustainable recipe, written as a list like any other
   { id: "r", t: "Oat pancakes", w: ["oat milk", "oat flour", "bananas", "baking soda", "baking powder", "yoghurt", "vanilla protein powder"], recipe: "pancakes", shopped: true, boughtAt: ago2(7) },
-  { id: "u", t: "“Ugly” pumpkin soup", w: ["“ugly” pumpkin", "red lentils", "onions", "ginger", "pumpkin seeds"], recipe: "soup" },
+  { id: "u", t: "“Ugly” pumpkin soup", w: ["pumpkin", "red lentils", "onions", "ginger", "pumpkin seeds"], recipe: "soup", direct: { pumpkin: "Pumpkin (ugly)" } },
   { id: "l", t: dayOf(ago2(3)) + "’s list", w: ["bread", "eggs", "milk", "gruyère", "potatoes", "carrots", "smoothie", "chocolate"], shopped: true, boughtAt: ago2(3) },
   { id: "e", t: "Raclette evening", w: ["raclette", "potatoes", "gherkins", "white wine"], shopped: true, eaten: true, boughtAt: ago2(5) },
 ];
@@ -792,7 +794,7 @@ function renderList() {
   renderHead(l); renderItems(l); renderFoot(l);
 }
 const named = (l) => { $("ttl").classList.toggle("auto", words(l).length > 0); document.querySelector("#list .tt").textContent = titleOf(l); }; // a list with something on it has a name, even if you never gave it one
-const coverage = (l, s = shop()) => { const ws = words(l).filter((w) => !direct(w)), miss = ws.filter((w) => !inStock(Food.get(w), s)); return { n: ws.length, have: ws.length - miss.length, miss }; };
+const coverage = (l, s = shop()) => { const ws = words(l).filter((w) => !direct(l, w)), miss = ws.filter((w) => !inStock(Food.get(w), s)); return { n: ws.length, have: ws.length - miss.length, miss }; };
 const covTx = (c) => `${c.have} of ${c.n}${c.have === c.n ? " ✓" : ""}`;
 function renderHead(l) {
   const ws = words(l), busy = st.trip === l.id && st.ticked.size && !l.shopped, c = coverage(l); let h = "";
@@ -808,7 +810,7 @@ function renderHead(l) {
 }
 function itRow(l, w, i, fresh) {
   const r = resolve(w);
-  return `<div class="swp" data-k="${esc(norm(w))}"><button class="it${fresh ? " new" : ""}" data-it="${i}"><span class="ic">${Food.icon(r.f.id)}</span><span class="tx"><b>${esc(w)}</b>${addedBy(l, w)}</span>${direct(w) ? `<span class="sc">${bd(score(r.pick))}<span class="src">From producer</span></span>` : bd(none(r.f) ? null : score(r.pick))}</button>${delB}</div>`;
+  return `<div class="swp" data-k="${esc(norm(w))}"><button class="it${fresh ? " new" : ""}" data-it="${i}"><span class="ic">${Food.icon(r.f.id)}</span><span class="tx"><b>${esc(w)}</b>${addedBy(l, w)}</span>${direct(l, w) ? `<span class="bd txt">From producer</span>` : bd(none(r.f) ? null : score(r.pick))}</button>${delB}</div>`;
 }
 function renderItems(l) { out = grab = land = null; $("items").innerHTML = words(l).map((w, i) => itRow(l, w, i, st.fresh === norm(w))).join(""); }
 $("items").addEventListener("click", (e) => { const b = e.target.closest("[data-it]"); if (b) openItem(+b.dataset.it); });
@@ -887,16 +889,18 @@ const wordAt = () => words(curList()).indexOf(cur);
 function openItem(i) { cur = words(curList())[i]; drawItem(); openSheet("product"); setTimeout(() => fillRing($("pBody").querySelector(".sring"), 900), 220); }
 function drawItem() {
   const l = curList(), r = resolve(cur), p = r.pick, f = r.f, m = l.recipe && packTimes(l, r);
-  if (!direct(cur) && none(f)) { // no product and no score, but the way to one
+  const dn = direct(l, cur);
+  if (!dn && none(f)) { // no product and no score, but the way to one
     const near = SHOPS.filter((s) => inStock(f, s)).sort((a, b) => km(ME, a.ll) - km(ME, b.ll))[0];
     $("pBody").innerHTML = `<div class="shead"><h2>${esc(cap(cur))}</h2><button class="x" data-close aria-label="Close">${xI}</button></div>
       <div class="pitem bare"><span class="ic">${Food.icon(f.id)}</span><div class="tx"><p>Nothing verified at ${short()} yet</p></div><div class="sring"><svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="25" fill="none" stroke="#E6E7EE" stroke-width="6"/></svg></div></div>
       <button class="btn blue" id="nearBtn">${short(near)} has it</button>${open2(l) ? `<div class="links"><span></span><button id="delBtn">Remove from list</button></div>` : ""}`;
     $("nearBtn").onclick = () => { closeSheets(); show("shops"); }; if ($("delBtn")) $("delBtn").onclick = () => removeItem(wordAt()); return;
   }
-  $("pBody").innerHTML = `<div class="shead"><h2>${esc(cap(cur))}</h2><button class="x" data-close aria-label="Close">${xI}</button></div>
+  $("pBody").innerHTML = `<div class="shead"><h2>${esc(dn || cap(cur))}</h2><button class="x" data-close aria-label="Close">${xI}</button></div>
     <div class="pitem">${pack(p)}<div class="tx"><div class="brand">${esc(p.b)}</div><h3>${esc(p.n)}</h3><p>${p.pk}<br>${chf(p.pr)}</p></div><div class="sring">${sring(score(p), 58)}</div></div>
-    <div class="reason">${(direct(cur) ? ["Straight from the producer to your door", ...reasons(p, f).slice(0, 2)] : reasons(p, f)).map((t) => `<i>${check}${esc(t)}</i>`).join("")}${m ? `<i>${check}${RECIPES[l.recipe].amt[r.cat][1]} each time, so the pack lasts ${m > 12 ? "more than 12" : m} times</i>` : ""}</div>
+    ${dn ? `<p class="ugly">This ${esc(low(f.name))} did not make the cut for the shops’ cosmetic standards, so it would have been wasted. It comes straight from the producer to your door.</p>` : ""}
+    <div class="reason">${reasons(p, f).map((t) => `<i>${check}${esc(t)}</i>`).join("")}${m ? `<i>${check}${RECIPES[l.recipe].amt[r.cat][1]} each time, so the pack lasts ${m > 12 ? "more than 12" : m} times</i>` : ""}</div>
     <button class="btn blue" id="otherBtn">Choose another</button><div class="links"><button id="whyBtn">Why this one?</button>${open2(l) ? `<button id="delBtn">Remove from list</button>` : ""}</div>`;
   $("otherBtn").onclick = openOthers; $("whyBtn").onclick = () => openProof(resolve(cur)); if ($("delBtn")) $("delBtn").onclick = () => removeItem(wordAt());
 }
@@ -1004,7 +1008,7 @@ function route(from, items) {
   return seq;
 }
 function tripItems() {
-  const all = words(curList()).map((w, i) => { const f = Food.get(w); return { i, w, f, at: spot(f), cold: f.sect === "fz", dir: direct(w), no: !direct(w) && !inStock(f) }; });
+  const l = curList(), all = words(l).map((w, i) => { const f = Food.get(w), d = !!direct(l, w); return { i, w, f, at: spot(f), cold: f.sect === "fz", dir: d, no: !d && !inStock(f) }; });
   Object.keys(FIX).forEach((k) => { // things on the same shelf stand a few steps apart
     const F = FIX[k], ax = F.x ? "y" : "x", g = all.filter((x) => x.f.sect === k && !x.dir).sort((a, b) => a.at[ax] - b.at[ax]); if (g.length < 2) return;
     const lo = (F.x ? F.r[1] : F.r[0]) + 12, hi = lo + (F.x ? F.r[3] : F.r[2]) - 24, gap = Math.min(24, (hi - lo) / (g.length - 1));
@@ -1188,8 +1192,8 @@ fp.onclick = (e) => {
 };
 addEventListener("resize", () => { if (eye && document.body.dataset.screen === "shop") { measure(); card.y = ends[card.n]; paint(); } });
 function finish() { // what you did not find waits on a new list
-  const l = curList(); if (!l || $("done").classList.contains("on")) return; const ws = words(l), rest = st.ticked.size && !l.recipe ? ws.filter((w, i) => !st.ticked.has(i) && !direct(w)) : [];
-  if (rest.length) { l.w = ws.filter((w, i) => st.ticked.has(i) || direct(w)); st.ticked = new Set(l.w.map((_, i) => i)); st.lists.unshift({ id: "n" + Date.now(), t: "Still to buy", w: rest, used: Date.now(), ...(l.share ? { share: l.share, by: { ...l.by } } : {}) }); }
+  const l = curList(); if (!l || $("done").classList.contains("on")) return; const ws = words(l), rest = st.ticked.size && !l.recipe ? ws.filter((w, i) => !st.ticked.has(i) && !direct(l, w)) : [];
+  if (rest.length) { l.w = ws.filter((w, i) => st.ticked.has(i) || direct(l, w)); st.ticked = new Set(l.w.map((_, i) => i)); st.lists.unshift({ id: "n" + Date.now(), t: "Still to buy", w: rest, used: Date.now(), ...(l.share ? { share: l.share, by: { ...l.by } } : {}) }); }
   l.rest = rest; l.shopped = true; l.boughtAt = l.used = Date.now(); st.trip = null; show("done");
 }
 let lock = null; // the screen stays on while you shop
