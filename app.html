@@ -114,6 +114,7 @@
   .it + .it::before, .srow + .srow::before, .swp + .swp::before, .mrow + .mrow::before, .inl + .inl::before { content: ""; position: absolute; top: 0; right: 0; left: var(--in, 16px); height: .5px; background: rgba(60,60,67,.28); }
   .lrow .art { width: 60px; height: 60px; margin-left: -4px; border-radius: 16px; flex: none; overflow: hidden; } .art svg { width: 100%; height: 100%; display: block; }
   .lrow .tx { flex: 1; min-width: 0; }
+  .lrow.rec b { white-space: normal; text-wrap: balance; line-height: 1.25; } /* a recipe's name may take two lines next to its picture */
   .lrow b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lrow small { display: block; font-size: 14px; color: var(--ink2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
   .lrow .fam { display: flex; align-items: center; gap: 7px; margin-top: 4px; font-size: 13px; font-weight: 600; color: var(--ink2); letter-spacing: 0; }
@@ -136,6 +137,7 @@
 
   /* 2 · one list */
   .ttl { display: block; width: 100%; border: 0; outline: 0; background: none; padding: 0; text-overflow: ellipsis; border-radius: 0; }
+  .ttl.rt { text-wrap: balance; } /* a recipe's name is Point's, so it is not a field and may take two lines */
   .ttl::placeholder { color: var(--ink3); } .ttl.auto::placeholder { color: var(--ink); opacity: 1; }
   .place { position: relative; display: flex; align-items: center; gap: 6px; width: fit-content; height: 30px; padding: 0 12px; border: 1px solid #E3E6EF; border-radius: 15px; background: var(--card); font-size: 13px; font-weight: 600; letter-spacing: 0; white-space: nowrap; margin-bottom: 14px; }
   .place::after { content: ""; position: absolute; inset: -9px; } .place .pn { flex: none; width: 13px; height: 13px; fill: var(--blue); }
@@ -349,7 +351,7 @@
 <section class="screen" id="list">
   <header class="bar"><button class="gb" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span class="tt"></span><button class="gb" id="famBtn" aria-label="Share this list with your family"></button></header>
   <div class="scroll docked">
-    <input class="ttl" id="ttl" autocomplete="off" enterkeyhint="done" aria-label="Name of this list">
+    <input class="ttl" id="ttl" autocomplete="off" enterkeyhint="done" aria-label="Name of this list"><h1 class="ttl rt" id="rttl" hidden></h1>
     <div id="listHead"></div>
     <div class="group"><div id="items"></div><div class="add" id="addRow"><label class="addp" for="addIn"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></label><input id="addIn" placeholder="Add an item" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="enter" aria-label="Add an item"></div></div>
     <div class="hs sugs" id="sugs" hidden></div>
@@ -436,10 +438,10 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="food-art.js?v=35"></script>
-<script src="food-data.js?v=35"></script>
-<script src="food-meals.js?v=35"></script>
-<script src="food-dishes.js?v=35"></script>
+<script src="food-art.js?v=36"></script>
+<script src="food-data.js?v=36"></script>
+<script src="food-meals.js?v=36"></script>
+<script src="food-dishes.js?v=36"></script>
 <script>
 // ===================== Shops (real Migros supermarkets in St. Gallen, filialen.migros.ch, checked 6 Nov 2026) =====================
 const SHOPS = [
@@ -466,6 +468,8 @@ const RECIPES = {
     t: "Oat pancakes", serves: "For 2", makes: 8, unit: "pancakes", swaps: [["eggs", "banana"], ["cow’s milk", "oat drink"]],
     amt: { oatdrink: [250, "250 ml"], oatflour: [120, "120 g"], bananas: [2, "2 bananas"], bakingsoda: [3, "½ tsp"], bakingpowder: [5, "1 tsp"], yoghurt: [150, "150 g"], proteinpowder: [30, "30 g"] },
   },
+  // against cosmetic standards: the pumpkins shops turn away for their looks (the pancakes answer dietary standards)
+  soup: { t: "Ugly pumpkin season soup", serves: "For 4", makes: 4, unit: "bowls", swaps: [["perfect pumpkins", "ugly pumpkins"], ["cream", "red lentils"]], amt: {} },
 };
 // The family that shares a list. Everyone can add and tick; changes appear on every phone at once.
 const FAM = { me: { n: "Elisa", c: "#1F6BFF", r: "you" }, ma: { n: "Marco", c: "#7B5CFF", r: "partner" }, so: { n: "Sofia", c: "#2A9FD8", r: "daughter, 15" } };
@@ -487,6 +491,7 @@ const START = () => [
   { id: "f", t: "Friday dinner", w: ["spaghetti", "cherry tomatoes", "parmesan"], share: ["ma"], by: { "cherry tomatoes": "ma" } },
   // Suggested by Point: a sustainable recipe, written as a list like any other
   { id: "r", t: "Oat pancakes", w: ["oat milk", "oat flour", "bananas", "baking soda", "baking powder", "yoghurt", "vanilla protein powder"], recipe: "pancakes", shopped: true, boughtAt: ago2(7) },
+  { id: "u", t: "Ugly pumpkin season soup", w: ["ugly pumpkin", "red lentils", "onions", "ginger", "pumpkin seeds"], recipe: "soup" },
   { id: "l", t: dayOf(ago2(3)) + "’s list", w: ["bread", "eggs", "milk", "gruyère", "potatoes", "carrots", "smoothie", "chocolate"], shopped: true, boughtAt: ago2(3) },
   { id: "e", t: "Raclette evening", w: ["raclette", "potatoes", "gherkins", "white wine"], shopped: true, eaten: true, boughtAt: ago2(5) },
 ];
@@ -647,12 +652,12 @@ function renderLists() {
   st.cur = out = grab = land = null; updateMe();
   st.lists = st.lists.filter((l) => words(l).length); // an empty note leaves no trace
   const q = norm(find.value), hit = (l) => !q || norm(titleOf(l)).includes(q) || words(l).some((w) => norm(w).includes(q)); $("findClr").hidden = !find.value;
-  const row = (l) => `<div class="swp" data-k="${l.id}"><button class="lrow" data-list="${l.id}">${l.recipe ? `<span class="art">${pancakes(1)}</span>` : ""}<span class="tx"><b>${esc(titleOf(l))}</b><small>${st.trip === l.id && !l.shopped ? `<span class="link">In the shop now</span>` : l.recipe ? `${words(l).length} ingredients` : esc(words(l).join(", "))}</small>${fam(l) ? `<span class="fam">${avs(fam(l))}${allFam(l) ? "Family" : ""}</span>` : ""}</span>${bd(basket(l))}${chev}</button><button class="sa pnb" data-pin="${l.id}"><i>${tackI(l.pin)}</i>${l.pin ? "Unpin" : "Pin"}</button><button class="sa del" data-del="${l.id}"><i>${binI}</i>Delete</button></div>`;
-  const d0 = dayStart(), today2 = (l) => !l.recipe && lastUse(l) >= d0, all = st.lists.filter((l) => !l.gone && hit(l)).sort((a, b) => lastUse(b) - lastUse(a)), group = (t, is) => { const a = all.filter((l) => (is ? !l.pin && is(l) : l.pin)); return a.length ? `<div class="sec" data-k="${t}">${t}</div><div class="group ls">${a.map(row).join("")}</div>` : ""; };
+  const row = (l) => `<div class="swp" data-k="${l.id}"><button class="lrow${l.recipe ? " rec" : ""}" data-list="${l.id}">${l.recipe ? `<span class="art">${recipeArt(l.recipe)}</span>` : ""}<span class="tx"><b>${esc(titleOf(l))}</b><small>${st.trip === l.id && !l.shopped ? `<span class="link">In the shop now</span>` : l.recipe ? `${words(l).length} ingredients` : esc(words(l).join(", "))}</small>${fam(l) ? `<span class="fam">${avs(fam(l))}${allFam(l) ? "Family" : ""}</span>` : ""}</span>${bd(basket(l))}${chev}</button><button class="sa pnb" data-pin="${l.id}"><i>${tackI(l.pin)}</i>${l.pin ? "Unpin" : "Pin"}</button><button class="sa del" data-del="${l.id}"><i>${binI}</i>Delete</button></div>`;
+  const d0 = dayStart(), today2 = (l) => !l.recipe && lastUse(l) >= d0, all = st.lists.filter((l) => !l.gone && hit(l)).sort((a, b) => lastUse(b) - lastUse(a)), group = (t, is, keep) => { const a = all.filter((l) => (is ? !l.pin && is(l) : l.pin)); if (keep) a.sort((x, y) => st.lists.indexOf(x) - st.lists.indexOf(y)); return a.length ? `<div class="sec" data-k="${t}">${t}</div><div class="group ls">${a.map(row).join("")}</div>` : ""; };
   // the search also answers for any product: its score, and a plus
   const to = st.lists.find(todo), found = q.length > 1 ? Food.suggest(find.value, [], 3) : [];
   const prod = found.length ? `<div class="sec" data-k="Products">Products</div><div class="group" data-k="found">${found.map((x) => { const r = resolve(x.label), has = to && words(to).some((w) => base(Food.get(w)) === base(r.f)); return `<div class="it"><span class="ic">${Food.icon(x.id)}</span><span class="tx"><b>${esc(x.label)}</b><span class="by">${esc(r.pick.b)} · ${esc(r.pick.n)}</span></span>${bd(score(r.pick))}<button class="plus${has ? " ok" : ""}" data-add="${esc(x.label)}" aria-label="Add ${esc(x.label)}">${has ? check : plusI}</button></div>`; }).join("")}</div>` : "";
-  $("listGroups").innerHTML = group("Pinned") + group("Today", today2) + group("Suggested by Point", (l) => l.recipe) + group("Previous 7 days", (l) => !l.recipe && !today2(l)) + prod || `<p class="note">${q ? "Nothing found." : "No lists"}</p>`;
+  $("listGroups").innerHTML = group("Pinned") + group("Today", today2) + group("Suggested by Point", (l) => l.recipe, true) + group("Previous 7 days", (l) => !l.recipe && !today2(l)) + prod || `<p class="note">${q ? "Nothing found." : "No lists"}</p>`;
   $$("#listGroups .sec").forEach((s, i) => !i && (s.style.marginTop = 0)); glass();
 }
 $("listGroups").addEventListener("click", (e) => {
@@ -779,7 +784,7 @@ function putOnList(word) { // from anywhere in the app to the next shop
 // ===================== 2 · One list, at home =====================
 function renderList() {
   const l = curList(); if (!l) return show("lists", false, true);
-  $("ttl").value = l.t; $("ttl").placeholder = autoTitle(); $("ttl").readOnly = !open2(l); named(l);
+  $("ttl").value = l.t; $("ttl").placeholder = autoTitle(); $("ttl").readOnly = !open2(l); $("ttl").hidden = !open2(l); $("rttl").hidden = open2(l); $("rttl").textContent = titleOf(l); named(l);
   $("famBtn").innerHTML = fam(l) ? avs(fam(l)) : shareIcon; $("famBtn").hidden = !open2(l); $("addRow").hidden = !open2(l);
   renderHead(l); renderItems(l); renderFoot(l);
 }
@@ -790,7 +795,7 @@ function renderHead(l) {
   const ws = words(l), busy = st.trip === l.id && st.ticked.size && !l.shopped, c = coverage(l); let h = "";
   if (l.recipe) { // a recipe is a list of its own: shop it on its own, again whenever you like
     const R = RECIPES[l.recipe], bt = batches(l);
-    h = `<button class="rhead" data-meal="${l.recipe}"><span class="rpic">${pancakes(1)}</span><span class="tx"><em>Suggested by Point</em><b>How to make it</b><small>${R.serves} · ${R.makes} ${R.unit}</small></span>${chev}</button>
+    h = `<button class="rhead" data-meal="${l.recipe}"><span class="rpic">${recipeArt(l.recipe)}</span><span class="tx"><em>Suggested by Point</em><b>How to make it</b><small>${R.serves} · ${R.makes} ${R.unit}</small></span>${chev}</button>
       <div class="hs swaps">${R.swaps.map(([a, b]) => `<span class="swap"><s>${a}</s> ${b}</span>`).join("")}${bt ? `<span class="swap">One shop makes it ${bt.m} times</span>` : ""}</div>`;
   }
   if (ws.length) h += `<button class="place" data-shopbtn aria-label="${esc(shop().n)}, choose another shop">${pin}${esc(shop().n)}</button>`;
@@ -1301,6 +1306,7 @@ const heart = (c) => (c.first.length && !c.miss.length && !c.list.length ? `<sma
 const dish = (c) => Dishes.svg(c.m.id, undefined, { tint: c.m.c });
 // The pancakes are also the picture of their list, on a smaller plate. The photo is only for the story.
 const pancakes = (small) => Dishes.svg("pancakes", small ? "52 11 256 256" : "0 0 360 230", { small, tint: mealOf("pancakes").c });
+const recipeArt = (id) => (id === "pancakes" ? pancakes(1) : Dishes.svg(id, "40 -8 280 280", { tint: mealOf(id).c })); // any other recipe: its bowl, in a square
 
 // what a recipe answers to in the search: its name and every food that works in it, in all four languages
 const heard = (c) => c.heard || (c.heard = [c.t, ...c.rows.map((r) => r.f.name), ...c.m.need.flatMap(([alt]) => alt.split("|").map((k) => Food.FOODS[k[0] === "#" ? GROUP[k][1] : k]).filter(Boolean).flatMap((f) => f.langs.flat()))].map((x) => norm(x.replace(/^!/, ""))));
