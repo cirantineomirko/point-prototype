@@ -1269,7 +1269,7 @@ function missSend() {
   const x = tripItems()[miss.i], to = { x: miss.at.x, y: miss.at.y }, from = st.you || DOOR;
   st.moved[st.shop + "|" + x.f.id] = { ...miss.at }; // from now on the map shows it where you found it
   st.trail = (st.trail || [from]).concat(walk(from, to).slice(1).map((q) => ({ x: q.x, y: q.y }))); st.you = to; st.sect = miss.at.k; sel = miss.i;
-  missClose(true); toast(`<i class="tic">${Food.icon(x.f.id)}</i><div><b>Thank you</b><small>The next shopper finds ${esc(x.w)} here.</small></div>`, 4200);
+  missClose(true); toast(`<i class="tic">${Food.icon(x.f.id)}</i><div><b>Thank you for your feedback</b><small>We’ll check your submission.</small></div>`, 4200);
 }
 function missClose(sent, quiet) { // quiet: the shop is being left, nothing to draw
   if (!miss.on) return; miss.on = false; miss.tok++; missStop(); $("shop").classList.remove("miss"); $("missHint").classList.remove("nudge");
