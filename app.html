@@ -233,6 +233,23 @@
   .tk.sel b { font-size: 22px; letter-spacing: -.018em; } .tk.on b { color: var(--ink3); text-decoration: line-through; } .tk.on .bd, .tk.on small { opacity: .5; }
   .pd { display: grid; grid-template-rows: 1fr; animation: open .45s var(--spring); } .pd.still { animation: none; } .pd > div { min-height: 0; overflow: hidden; } @keyframes open { from { grid-template-rows: 0fr; opacity: 0; } }
   .pdi { padding: 4px 14px 14px 16px; } .pd .pitem { gap: 14px; margin: 0 0 12px; } .pd .pitem .pk { width: 92px; height: 115px; } .pd .pitem h3 { font-size: 20px; } .pd .where { margin-top: 0; } /* the place follows the price as the price follows the size */ .tk .pd .sring b { display: grid; font-size: 20px; font-weight: 700; letter-spacing: 0; color: var(--ink); text-decoration: none; } /* the score, not the word above it */
+  /* the open product: another one, or it is not where the map shows it */ .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .two .btn { padding: 0 8px; font-size: 16px; }
+  /* not here: the map stays above with the way so far and takes a tap where you are; the camera takes the lower part */
+  #missX, .bar .mhint { display: none; } #shop.miss .bar [data-back], #shop.miss #scanBtn, #shop.miss .grip { display: none; } #shop.miss #missX { display: grid; } #shop.miss .bar .mhint { display: flex; } #shop.miss .fplan { cursor: pointer; }
+  .bar .mhint { position: absolute; left: 50%; top: calc(var(--top) + 5px); height: 44px; transform: translateX(-50%); align-items: center; gap: 6px; padding: 0 18px 0 13px; font-size: 16px; font-weight: 600; white-space: nowrap; pointer-events: none; } .mhint .pn { width: 18px; height: 18px; fill: var(--blue); }
+  .bar .mhint.nudge { animation: ask .75s var(--pop); } @keyframes ask { 35% { transform: translateX(-50%) scale(1.12); } }
+  .mcam { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; overflow: hidden; border-radius: 30px 30px 0 0; background: #0B0B0D; color: #fff; box-shadow: 0 -6px 26px rgba(20,24,50,.16); transform: translateY(calc(100% + 30px)); visibility: hidden; transition: transform .5s var(--spring), visibility 0s .5s; }
+  #shop.miss .mcam { transform: none; visibility: visible; transition: transform .5s var(--spring); }
+  .mcam .mv { display: none; position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; } .mcam.live #missV, .mcam.sim #missSim, .mcam.shot #missShot { display: block; } .mcam.shot #missV, .mcam.shot #missSim { display: none; }
+  #missV { transition: opacity .25s; } #missSim { animation: look 7s ease-in-out infinite alternate; } .mfx { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .moff { display: none; position: absolute; inset: 0 0 96px; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 0 40px; text-align: center; } .mcam.nocam:not(.shot) .moff { display: flex; }
+  .moff svg { width: 46px; height: 46px; margin-bottom: 8px; fill: none; stroke: rgba(255,255,255,.78); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; } .moff b { font-size: 19px; font-weight: 600; } .moff span { font-size: 15px; line-height: 1.35; color: rgba(255,255,255,.7); }
+  .mchip, .mbtn { background: rgba(28,28,34,.46); -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); box-shadow: inset 0 0 0 .75px rgba(255,255,255,.2), inset 0 1px 1px rgba(255,255,255,.18); }
+  .mchip { position: absolute; left: 14px; top: 14px; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 15px 0 5px; border-radius: 19px; font-size: 15px; font-weight: 600; } .mchip i { width: 28px; height: 28px; border-radius: 50%; background: #fff; display: grid; place-items: center; } .mchip i svg { width: 22px; height: 22px; }
+  .mbot { position: absolute; left: 16px; right: 16px; bottom: calc(var(--bot) + 14px); display: flex; justify-content: center; gap: 10px; } .mbot .go { height: 54px; } .mbot .after { display: none; flex: 1; } .mcam.shot .mbot .after { display: inline-flex; } .mcam.shot #missGo { display: none; }
+  .mbtn { align-items: center; justify-content: center; height: 54px; border-radius: 27px; font-size: 17px; font-weight: 600; color: #fff; transition: transform .25s var(--pop); } .mbtn:active { transform: scale(.95); }
+  #missSend.off { opacity: .45; } #missSend.off::before { opacity: 0; animation: none; }
+  .toast .tic { width: 34px; height: 34px; flex: none; } .toast .tic svg { width: 100%; height: 100%; }
   @media (max-width: 360px) { /* the smallest phones: a smaller picture and score, so that a name keeps its words whole */ .pitem, .pd .pitem { gap: 12px; } .pitem .pk { width: 80px; height: 100px; } .pd .pitem .pk { width: 66px; height: 82px; } .pitem .sring { width: 50px; height: 50px; } .pitem .sring b, .tk .pd .sring b { font-size: 18px; } }
   .bask { margin-top: 22px; } .bask summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: var(--ink2); min-height: 40px; margin: 0 4px; } .bask summary::-webkit-details-marker { display: none; } .bask summary svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 3; transition: transform .2s; } .bask[open] summary svg { transform: rotate(90deg); } .bask .tkh, .bask .w { min-height: 50px; } .bask .tk b { font-size: 17px; font-weight: 500; }
   .allin { text-align: center; padding: 38px 10px 4px; animation: itin .5s var(--spring); } .allin p { color: var(--ink2); margin: 4px 0 22px; }
@@ -376,9 +393,11 @@
 <!-- 4 · In the shop -->
 <section class="screen" id="shop">
   <button class="fplan" id="fplan" aria-label="Map of the shop. Tap to see all of it, or a part of it closer up"><svg id="plan" viewBox="0 0 360 250"><g id="pBase"></g><g id="pHot"></g><g id="pNear"></g><g id="pTop"><g id="pText"></g><g id="pDyn"></g><g id="pYou"></g></g></svg></button>
-  <header class="bar"><button class="gb" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="gb scanb" id="scanBtn" aria-label="Scan a barcode"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></button></header>
+  <header class="bar"><button class="gb" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="gb" id="missX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="gb mhint" id="missHint"><svg class="pn" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Tap where you are</span><button class="gb scanb" id="scanBtn" aria-label="Scan a barcode"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></button></header>
   <div class="panel" id="panel"><div class="route" id="route"></div></div>
   <button class="grip" id="grip" aria-label="Make the list longer or shorter"><i class="grab"></i></button>
+  <div class="mcam" id="missCam" role="group" aria-label="A picture of it where it is"><video class="mv" id="missV" playsinline muted autoplay></video><img class="mv" id="missSim" alt="The shelf, through the camera"><img class="mv" id="missShot" alt="Your picture"><div class="moff"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/><path d="M3.5 3.5l17 17"/></svg><b>The camera is off</b><span>Choose a photo of it from your gallery instead.</span></div><i class="mfx"></i><div class="mchip" id="missChip"></div>
+    <div class="mbot"><button class="go" id="missGo"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><span>Take a picture</span></button><button class="mbtn after" id="missRetake">Retake</button><button class="go after" id="missSend">Send</button></div><input id="missFile" type="file" accept="image/*" hidden></div>
 </section>
 
 <!-- 5 · Well shopped -->
@@ -500,7 +519,7 @@ const START = () => [
   { id: "l", t: dayOf(ago2(3)) + "’s list", w: ["bread", "eggs", "milk", "gruyère", "potatoes", "carrots", "smoothie", "chocolate"], shopped: true, boughtAt: ago2(3) },
   { id: "e", t: "Raclette evening", w: ["raclette", "potatoes", "gherkins", "white wine"], shopped: true, eaten: true, boughtAt: ago2(5) },
 ];
-const st = { shop: "nm", cur: null, lists: START(), pick: {}, care: POINT(), ticked: new Set(), trip: null, you: null, last: null, weekDone: false, meal: null };
+const st = { shop: "nm", cur: null, lists: START(), pick: {}, care: POINT(), ticked: new Set(), trip: null, you: null, trail: null, moved: {}, last: null, weekDone: false, meal: null };
 const hist = ["lists"];
 let playing = false;
 const curList = () => st.lists.find((l) => l.id === st.cur);
@@ -576,13 +595,13 @@ function show(id, push = true, still = false) {
   ({ lists: renderLists, list: renderList, shops: renderShops, shop: renderShop, done: renderDone, diet: renderDiet, meal: renderMeal, you: renderYou })[id]();
   sc.scrollTop = push ? 0 : y; // going back returns to the same place
   if (from && from !== to && !still) glide(to, from, push);
-  if (id !== "shop") awake(false); tellBar();
+  if (id !== "shop") { awake(false); missClose(false, true); } tellBar();
 }
 function back() { closeSheets(); if (PHONE && hist.length > 1) history.back(); else goBack(); }
 function goBack(still) { if (hist.length > 1) { hist.pop(); show(hist[hist.length - 1], false, still); } }
 let edge = 0; addEventListener("touchstart", (e) => { if (e.touches[0].clientX < 28) edge = Date.now(); }, { passive: true });
 // swiping back from the edge goes back in Point, not out of it. The phone has already moved the picture, so nothing slides twice
-addEventListener("popstate", (e) => { if (document.querySelector(".story.on:not(.shoot):not(.posted)")) { camOpen(); history.pushState(hist.length, ""); } else if (document.querySelector(".sheet.on, .story.on")) { closeSheets(); closeStory(); history.pushState(hist.length, ""); } else goBack(e.hasUAVisualTransition || Date.now() - edge < 1500); });
+addEventListener("popstate", (e) => { if (miss.on) { missClose(); history.pushState(hist.length, ""); } else if (document.querySelector(".story.on:not(.shoot):not(.posted)")) { camOpen(); history.pushState(hist.length, ""); } else if (document.querySelector(".sheet.on, .story.on")) { closeSheets(); closeStory(); history.pushState(hist.length, ""); } else goBack(e.hasUAVisualTransition || Date.now() - edge < 1500); });
 document.addEventListener("click", (e) => {
   if (e.target.closest("[data-back]")) back();
   else if (e.target.closest("[data-shopbtn]")) show("shops");
@@ -1008,7 +1027,7 @@ function route(from, items) {
   return seq;
 }
 function tripItems() {
-  const l = curList(), all = words(l).map((w, i) => { const f = Food.get(w), d = !!direct(l, w); return { i, w, f, at: spot(f), cold: f.sect === "fz", dir: d, no: !d && !inStock(f) }; });
+  const l = curList(), all = words(l).map((w, i) => { const f0 = Food.get(w), d = !!direct(l, w), m = movedAt(f0), f = m ? { ...f0, sect: m.k } : f0; return { i, w, f, at: m ? { x: m.x, y: m.y } : spot(f0), cold: f.sect === "fz", dir: d, no: !d && !inStock(f0), m: !!m }; }); // a product reported elsewhere stands where it was found
   Object.keys(FIX).forEach((k) => { // things on the same shelf stand a few steps apart
     const F = FIX[k], ax = F.x ? "y" : "x", g = all.filter((x) => x.f.sect === k && !x.dir).sort((a, b) => a.at[ax] - b.at[ax]); if (g.length < 2) return;
     const lo = (F.x ? F.r[1] : F.r[0]) + 12, hi = lo + (F.x ? F.r[3] : F.r[2]) - 24, gap = Math.min(24, (hi - lo) / (g.length - 1));
@@ -1022,7 +1041,7 @@ let sel = null; // the product you are looking for now: it is open in the list, 
 
 function startShopping() {
   const l = curList(); if (!l) return;
-  if (st.trip !== l.id || l.shopped) { st.trip = l.id; st.ticked = new Set(); st.you = { ...DOOR }; st.sect = null; }
+  if (st.trip !== l.id || l.shopped) { st.trip = l.id; st.ticked = new Set(); st.you = { ...DOOR }; st.trail = [{ ...DOOR }]; st.sect = null; }
   l.shopped = l.recipe ? l.shopped : false; usedNow(l); sel = null; addIn.blur(); show("shop"); awake(true);
 }
 // ---- the map ----
@@ -1038,8 +1057,8 @@ function drawNear(items, hot) { // closer up, the shelves fill: yours in colour,
   const box = $("pNear"); if (!box.innerHTML) box.innerHTML = "<g></g>".repeat(Object.keys(FIX).length);
   Object.keys(FIX).forEach((k, n) => {
     const g = box.children[n], mine = items.filter((x) => x.f.sect === k), key = k + mine.map((x) => [x.i, x.f.id, x.at.x, x.at.y]).join(); g.classList.toggle("hot", k === hot); if (g.key === key) return; g.key = key;
-    const at = rack(k).map((q) => ({ ...q })), half = Food.SECTIONS[k].length * 1.55 + 4, c = FIX[k].x ? "y" : "x"; if (!at.length) return;
-    mine.forEach((x) => { const f = x.f, w = (q) => Math.abs(q.a - x.at[c]) + q.c * 30 + (q.me ? 99 : 0), to = at.reduce((m, q) => (w(q) < w(m) ? q : m)), had = at.find((q) => q.f === f && !q.me); if (had) had.f = to.f; to.f = f; to.me = x; });
+    const at = rack(k).filter((q) => { const m = movedAt(q.f); return !m || m.k === k; }).map((q) => ({ ...q })), half = Food.SECTIONS[k].length * 1.55 + 4, c = FIX[k].x ? "y" : "x"; if (!at.length) return;
+    mine.forEach((x) => { const f = x.f, w = (q) => Math.abs(q.a - x.at[c]) + q.c * 30 + (q.me ? 99 : 0), to = at.reduce((m, q) => (w(q) < w(m) ? q : m)), had = at.find((q) => q.f.id === f.id && !q.me); if (had) had.f = to.f; to.f = f; to.me = x; });
     g.innerHTML = at.map((q) => Food.icon(q.f.id).replace("<svg ", `<svg class="rk${q.me ? " mine" : ""}${q.off < half + q.s / 2 && Math.abs(c === "y" ? q.x - FIX[k].t[0] : q.y - FIX[k].t[1]) < 10 ? " mid" : ""}" x="${(q.x - q.s / 2).toFixed(1)}" y="${(q.y - q.s / 2).toFixed(1)}" width="${q.s}" height="${q.s}" `)).join("");
   });
 }
@@ -1084,12 +1103,12 @@ function roll() { // everything that moves, frame by frame
 function fly(w = 6) { eye.to = aim(); eye.w = w; roll(); }
 const youSVG = (p) => `<g transform="translate(${p.x} ${p.y})"><g class="mk"><circle r="14" fill="#1F6BFF" opacity=".16"><animate attributeName="r" values="9;16;9" dur="2.4s" repeatCount="indefinite"/></circle><circle r="7.5" fill="#fff"/><circle r="5.4" fill="#1F6BFF"/></g></g>`;
 const ruler = document.createElement("canvas").getContext("2d");
-function goalSVG(g, before, f, t, F) { // a pin with the very thing you are looking for
+function goalSVG(g, before, f, t, F, c = "#1F6BFF") { // a pin with the very thing you are looking for
   const up = !before || before.y >= g.y ? -1 : 1, y = 25 * up; ruler.font = "700 10px -apple-system, BlinkMacSystemFont, Inter, sans-serif";
   const w = ruler.measureText(t).width + 15; let side = F && F.x ? Math.sign(F.r[0] + F.r[2] / 2 - g.x) : 1; if (side > 0 ? g.x + 20 + w > 354 : g.x - 20 - w < 6) side = -side; const X = side > 0 ? 20 : -20 - w;
   leg.push([g.x, g.y, side < 0 ? 24 + w : 20, side > 0 ? 24 + w : 20, up < 0 ? 48 : 10, up > 0 ? 48 : 10]);
-  return `<g transform="translate(${g.x} ${g.y})"><g class="mk"><circle r="3.6" fill="#1F6BFF" stroke="#fff" stroke-width="1.6"/><path d="M0 ${3 * up}L-6 ${13 * up}H6Z" fill="#1F6BFF"/><circle cy="${y}" r="17" fill="#1F6BFF"/><circle cy="${y}" r="14.6" fill="#fff"/>${f ? Food.icon(f.id).replace("<svg ", `<svg x="-11" y="${y - 11}" width="22" height="22" `) : `<g transform="translate(-9 ${y - 9}) scale(.75)" fill="none" stroke="#1F6BFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2 11h10.5l2-8H6.2M9 20h.01M17 20h.01"/></g>`}
-    <g class="tag1"><rect x="${X}" y="${y - 8.4}" width="${w}" height="19" rx="9.5" fill="#1B2350" opacity=".13"/><rect x="${X}" y="${y - 9.5}" width="${w}" height="19" rx="9.5" fill="#fff"/><text x="${X + w / 2}" y="${y + 0.3}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="700" fill="#1F6BFF">${esc(t)}</text></g></g></g>`;
+  return `<g transform="translate(${g.x} ${g.y})"><g class="mk"><circle r="3.6" fill="${c}" stroke="#fff" stroke-width="1.6"/><path d="M0 ${3 * up}L-6 ${13 * up}H6Z" fill="${c}"/><circle cy="${y}" r="17" fill="${c}"/><circle cy="${y}" r="14.6" fill="#fff"/>${f ? `<g${c === "#1F6BFF" ? "" : ' opacity=".5"'}>${Food.icon(f.id).replace("<svg ", `<svg x="-11" y="${y - 11}" width="22" height="22" `)}</g>` : `<g transform="translate(-9 ${y - 9}) scale(.75)" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2 11h10.5l2-8H6.2M9 20h.01M17 20h.01"/></g>`}
+    <g class="tag1"><rect x="${X}" y="${y - 8.4}" width="${w}" height="19" rx="9.5" fill="#1B2350" opacity=".13"/><rect x="${X}" y="${y - 9.5}" width="${w}" height="19" rx="9.5" fill="#fff"/><text x="${X + w / 2}" y="${y + 0.3}" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="700" fill="${c === "#1F6BFF" ? c : "#6A6A72"}">${esc(t)}</text></g></g></g>`;
 }
 function drawPlan(order, quick) {
   const you = st.you || DOOR, next = order.find((x) => x.i === sel) || order[0], goal = next ? next.at : TILL, p = walk(you, goal), F = next && FIX[next.f.sect], after = next ? order.filter((x) => x !== next) : [], rest = [goal, ...after.map((x) => x.at), TILL], secs = [...new Set(order.map((x) => x.f.sect))], n0 = doneSects(), line = (d, c, w, s = "") => `<path d="${d}" fill="none" stroke="${c}" style="stroke-width:calc(${w}px*var(--m))${s}" stroke-linecap="round" stroke-linejoin="round"`, now = [you.x, you.y, sel].join();
@@ -1105,7 +1124,7 @@ function drawPlan(order, quick) {
 }
 // You ticked it, so you are standing in front of it. That is all Point needs to know where you are.
 function moveTo(to, then) {
-  const p = walk(st.you || DOOR, to), total = len(p), D = Math.min(700, 160 + total * 3.2), t0 = performance.now(); st.you = { ...to }; cancelAnimationFrame(youRaf);
+  const p = walk(st.you || DOOR, to), total = len(p), D = Math.min(700, 160 + total * 3.2), t0 = performance.now(); st.trail = (st.trail || [p[0]]).concat(p.slice(1).map((q) => ({ x: q.x, y: q.y }))); st.you = { ...to }; cancelAnimationFrame(youRaf);
   if (total < 1 || reduced) return then();
   (function f(t) {
     const k = Math.min(1, (t - t0) / D); let d = total * (1 - (1 - k) ** 2), q = p[0];
@@ -1140,12 +1159,12 @@ function renderRoute(order, slide, keep) { // keep: what is open stays open
 }
 function detail(x, r, keep) { // the product to take, as in the sheet at home, and where it stands, right under the word
   const p = r.pick, n = numOf(p);
-  return `<div class="pd${keep ? " still" : ""}"><div><div class="pdi"><div class="pitem">${pack(p)}<div class="tx"><div class="brand">${esc(p.b)}</div><h3>${esc(p.n)}</h3><p>${p.pk}<br>${chf(p.pr)}</p><div class="where">${pin}${n ? `Number ${n}` : cap(p.h)}</div></div><div class="sring">${sring(score(p), 58, undefined, keep)}</div></div>
-    <button class="btn blue" data-oth="${x.i}">Choose another</button></div></div></div>`;
+  return `<div class="pd${keep ? " still" : ""}"><div><div class="pdi"><div class="pitem">${pack(p)}<div class="tx"><div class="brand">${esc(p.b)}</div><h3>${esc(p.n)}</h3><p>${p.pk}<br>${chf(p.pr)}</p><div class="where">${pin}${x.m ? "Found by you" : n ? `Number ${n}` : cap(p.h)}</div></div><div class="sring">${sring(score(p), 58, undefined, keep)}</div></div>
+    <div class="two"><button class="btn blue" data-oth="${x.i}">Choose another</button><button class="btn blue" data-miss="${x.i}">Not here</button></div></div></div></div>`;
 }
 $("route").addEventListener("click", (e) => {
-  const h = (k) => { const b = e.target.closest(`[data-${k}]`); return b && +b.dataset[k]; }, t = h("t"), o = h("open"), a = h("oth"), ws = words(curList());
-  if (t !== null) tick(t); else if (a !== null) { cur = ws[a]; openOthers(); } else if (o !== null && o !== sel && !st.ticked.has(o)) lead(o);
+  const h = (k) => { const b = e.target.closest(`[data-${k}]`); return b && +b.dataset[k]; }, t = h("t"), o = h("open"), a = h("oth"), m = h("miss"), ws = words(curList());
+  if (t !== null) tick(t); else if (a !== null) { cur = ws[a]; openOthers(); } else if (m !== null) missOpen(m); else if (o !== null && o !== sel && !st.ticked.has(o)) lead(o);
 });
 function lead(i) { sel = i; const o = leftItems(); renderRoute(o, true); drawPlan(o); seeSel(); } // the map leads to this one
 const seeSel = (again) => setTimeout(() => { // the open product in full view, with the name of its aisle; once more when it has finished opening
@@ -1187,10 +1206,88 @@ let down0 = null;
 fp.onpointerdown = (e) => (down0 = { x: e.clientX, y: e.clientY });
 fp.onclick = (e) => {
   const x = e.clientX, y = e.clientY, off = (a) => Math.hypot(x - a.x, y - a.y), n = card.n, k = Math.exp(eye.p[2]), key = !e.detail; if (!key && down0 && off(down0) > 10) return; // a pull is not a tap
+  if (miss.on) return key || missTap(e); // not here: the tap says where you are
   if (look[n] !== true) { look[n] = true; tap0 = { x, y }; } else { look[n] = !key && !(tap0 && off(tap0) < 44) && [eye.p[0] + (x - area.W / 2) / k, eye.p[1] + (y - midY()) / k]; tap0 = null; }
   fly(9);
 };
-addEventListener("resize", () => { if (eye && document.body.dataset.screen === "shop") { measure(); card.y = ends[card.n]; paint(); } });
+addEventListener("resize", () => { if (eye && document.body.dataset.screen === "shop") { measure(); card.y = ends[card.n]; $("missCam").style.top = ends[1] + "px"; paint(); } });
+// ---- Not here: the product stands somewhere else. Above, the map with the way so far takes a tap where you are; below, the camera takes a picture of it. Point then shows it there, for the next shopper too ----
+const miss = { on: false, i: null, at: null, shot: "", s: null, tok: 0, was: null }, movedAt = (f) => st.moved[st.shop + "|" + f.id];
+function shelfAt(p) { // the place in front of the shelf nearest to a tap, where a product stands
+  let k = null, d = Infinity;
+  for (const [n, F] of Object.entries(FIX)) { const [x, y, w, h] = F.r, e = Math.hypot(Math.max(x - p.x, 0, p.x - x - w), Math.max(y - p.y, 0, p.y - y - h)); if (e < d) { d = e; k = n; } }
+  const F = FIX[k], c = (v, a, l) => Math.round(clamp(v, a + 12, a + l - 12));
+  return F.x ? { x: F.x, y: c(p.y, F.r[1], F.r[3]), k } : { x: c(p.x, F.r[0], F.r[2]), y: F.y, k };
+}
+function missOpen(i) {
+  const x = tripItems()[i]; if (!x || miss.on) return;
+  Object.assign(miss, { on: true, i, at: null, shot: "", was: { n: card.n, look: look.slice() } });
+  $("missChip").innerHTML = `<i>${Food.icon(x.f.id)}</i>${esc(resolve(x.w).pick.n)}`; $("missCam").style.top = ends[1] + "px"; $("shop").classList.add("miss");
+  look = [true, true]; drawMiss(); stopAt(1); fly(7); missCam(); missReady(); // the whole shop above the camera
+}
+function drawMiss() { // the way so far, where you are, where the map had it, and where you tapped
+  const x = tripItems()[miss.i], from = st.you || DOOR, you = miss.at || from, way = (st.trail || [from]).concat(miss.at ? walk(from, miss.at).slice(1) : []), F = miss.at && FIX[miss.at.k];
+  const line = (c, w) => `<path d="${dAt(way)}" fill="none" stroke="${c}" style="stroke-width:calc(${w}px*var(--m))" stroke-linecap="round" stroke-linejoin="round"/>`;
+  leg = [[you.x, you.y, 18, 18, 18, 24]];
+  $("pDyn").innerHTML = (way.length > 1 ? line("#fff", 8) + line("#8FB2FF", 4.6) : "") + (F ? `<g transform="translate(${x.at.x} ${x.at.y})"><g class="mk"><circle r="4.6" fill="#A6A9B6" stroke="#fff" stroke-width="1.8"/></g></g>` + goalSVG(miss.at, null, x.f, Food.SECTIONS[miss.at.k], F) : goalSVG(x.at, null, x.f, "Not here", FIX[x.f.sect], "#A6A9B6")); // once you have tapped, where the map had it is only a grey dot
+  $("pYou").innerHTML = youSVG(you); $("pHot").innerHTML = F ? `<rect x="${F.r[0]}" y="${F.r[1]}" width="${F.r[2]}" height="${F.r[3]}" rx="5" fill="#CFE0FF"/>` : "";
+  $$("#pText [data-k]").forEach((t) => (t.style.display = t.dataset.k === (F ? miss.at.k : x.f.sect) ? "none" : "")); // the pin names its shelf
+}
+function missTap(e) {
+  const svg = $("plan"), m = svg.getScreenCTM(); if (!m) return; const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+  miss.at = shelfAt(pt.matrixTransform(m.inverse())); if (navigator.vibrate) try { navigator.vibrate(10); } catch (err) {}
+  drawMiss(); missReady();
+}
+async function missCam() { // the phone's own camera. Inside the drawn iPhone, and while the demo plays, it sees a drawn shelf
+  const c = $("missCam"), v = $("missV"), t = ++miss.tok; missStop(); c.classList.remove("live", "sim", "nocam", "shot"); $("missShot").style.transform = ""; $("missGo").lastChild.textContent = "Take a picture";
+  if (miss.shot.startsWith("blob:")) URL.revokeObjectURL(miss.shot); miss.shot = ""; missReady();
+  if (!PHONE || playing) { $("missSim").src = shelfSim(tripItems()[miss.i]); c.classList.add("sim"); return; }
+  c.classList.add("live"); v.style.opacity = 0;
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: "environment", width: { ideal: 1920 }, height: { ideal: 1080 } } });
+    if (t !== miss.tok || !miss.on) return s.getTracks().forEach((k) => k.stop());
+    miss.s = s; v.onplaying = () => (v.style.opacity = ""); v.srcObject = s; v.play().catch(() => {});
+  } catch (err) { if (t === miss.tok) { c.classList.replace("live", "nocam"); $("missGo").lastChild.textContent = "Choose a photo"; } } // no camera, or not allowed: a photo from the gallery
+}
+function missStop() { if (miss.s) miss.s.getTracks().forEach((k) => k.stop()); miss.s = null; $("missV").srcObject = null; }
+function missShoot() { // a short flash, and the picture stays
+  const c = $("missCam"), v = $("missV"), sim = c.classList.contains("sim"); if (c.classList.contains("nocam")) return $("missFile").click();
+  if (!sim && !(miss.s && v.videoWidth)) return;
+  if (!reduced) c.querySelector(".mfx").animate([{ opacity: 0 }, { opacity: 0.85, offset: 0.2 }, { opacity: 0 }], 420);
+  if (sim) { $("missShot").style.transform = getComputedStyle($("missSim")).transform; return missShot($("missSim").src); }
+  const k = document.createElement("canvas"); k.width = v.videoWidth; k.height = v.videoHeight; k.getContext("2d").drawImage(v, 0, 0); missStop();
+  k.toBlob((b) => b && miss.on && missShot(URL.createObjectURL(b)), "image/jpeg", 0.9);
+}
+function missShot(src) { miss.shot = src; $("missShot").src = src; $("missCam").classList.add("shot"); missReady(); }
+const nudge = (el) => { el.classList.remove("nudge"); void el.offsetWidth; el.classList.add("nudge"); };
+function missReady() { // Send, once the map has the place and the camera the picture. A picture without a place asks for the place
+  $("missSend").classList.toggle("off", !(miss.at && miss.shot)); if (miss.shot && !miss.at) nudge($("missHint"));
+}
+function missSend() {
+  if (!miss.at) return nudge($("missHint")); if (!miss.shot) return;
+  const x = tripItems()[miss.i], to = { x: miss.at.x, y: miss.at.y }, from = st.you || DOOR;
+  st.moved[st.shop + "|" + x.f.id] = { ...miss.at }; // from now on the map shows it where you found it
+  st.trail = (st.trail || [from]).concat(walk(from, to).slice(1).map((q) => ({ x: q.x, y: q.y }))); st.you = to; st.sect = miss.at.k; sel = miss.i;
+  missClose(true); toast(`<i class="tic">${Food.icon(x.f.id)}</i><div><b>Thank you</b><small>The next shopper finds ${esc(x.w)} here.</small></div>`, 4200);
+}
+function missClose(sent, quiet) { // quiet: the shop is being left, nothing to draw
+  if (!miss.on) return; miss.on = false; miss.tok++; missStop(); $("shop").classList.remove("miss"); $("missHint").classList.remove("nudge");
+  const s = miss.shot; miss.shot = ""; if (s.startsWith("blob:")) setTimeout(() => URL.revokeObjectURL(s), 700);
+  if (quiet || !curList()) return;
+  look = miss.was.look; const o = leftItems(); if (!o.some((x) => x.i === sel)) sel = o.length ? o[0].i : null;
+  renderRoute(o, !!sent, true); drawPlan(o); stopAt(miss.was.n); fly();
+}
+$("missX").onclick = () => missClose(); $("missGo").onclick = missShoot; $("missRetake").onclick = () => missCam(); $("missSend").onclick = missSend;
+$("missFile").onchange = (e) => { const f = e.target.files[0]; e.target.value = ""; if (f && miss.on) missShot(URL.createObjectURL(f)); };
+function shelfSim(x) { // what the camera sees inside the drawn iPhone: the product on its shelf, between its neighbours
+  const f = Food.FOODS[x.f.id], p = resolve(x.w).pick, own = Food.shelf(f).filter((q) => q !== p), near = Food.ORDERED.filter((g) => g.sect === f.sect && g !== f).map((g) => Food.shelf(g)[0]).filter(Boolean), any = (i) => (near.length ? near[i % near.length] : p);
+  const W = 144, H = 180, xs = [-70, 86, 242, 398, 554], mid = [[own[0] || any(5), -6], [p, 150], [p, 306], [own[1] || any(6), 462]], rows = [[200, xs.map((X, i) => [any(i), X])], [480, mid], [760, xs.map((X, i) => [any(i + 7), X])]];
+  const put = (q, X, Y) => FoodArt.pack(q.art).replace("<svg ", `<svg x="${X}" y="${Y - H + 4}" width="${W}" height="${H}" `);
+  const tag = (X, Y, pr) => `<rect x="${X - 33}" y="${Y + 12}" width="66" height="22" rx="3" fill="#fff"/><text x="${X}" y="${Y + 23.5}" text-anchor="middle" dominant-baseline="central" font-family="-apple-system, Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#20242E">${pr.toFixed(2)}</text>`;
+  const body = rows.map(([Y, ps]) => `<rect x="0" y="${Y - 8}" width="600" height="14" fill="#D6DAE2"/>` + ps.map(([q, X]) => put(q, X, Y)).join("") + `<rect x="0" y="${Y + 6}" width="600" height="34" fill="#F6F7FA"/><rect x="0" y="${Y + 40}" width="600" height="7" fill="#C5CAD5"/>` +
+    (Y === 480 ? tag(300, Y, p.pr) + tag(66, Y, mid[0][0].pr) + tag(534, Y, mid[3][0].pr) : ps.filter(([, X]) => X > 0 && X < 500).map(([q, X]) => tag(X + W / 2, Y, q.pr)).join(""))).join("");
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800"><defs><radialGradient id="l" cx=".12" cy="0" r="1.15"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="600" height="800" fill="#E2E5EC"/>${body}<rect width="600" height="800" fill="url(#l)"/></svg>`);
+}
 function finish() { // what you did not find waits on a new list
   const l = curList(); if (!l || $("done").classList.contains("on")) return; const ws = words(l), rest = st.ticked.size && !l.recipe ? ws.filter((w, i) => !st.ticked.has(i) && !direct(l, w)) : [];
   if (rest.length) { l.w = ws.filter((w, i) => st.ticked.has(i) || direct(l, w)); st.ticked = new Set(l.w.map((_, i) => i)); st.lists.unshift({ id: "n" + Date.now(), t: "Still to buy", w: rest, used: Date.now(), ...(l.share ? { share: l.share, by: { ...l.by } } : {}) }); }
@@ -1598,8 +1695,8 @@ async function type(el, text, per) { el.focus({ preventScroll: true }); document
 const enter = (el) => el.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true })), q = (sel) => document.querySelector(sel), dot = () => q("#route .tk.sel .dot");
 const scrollTo2 = (el, box) => box.scrollTo({ top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - 120, behavior: "smooth" });
 function fresh() { // everything as it was at the beginning
-  closeSheets(); closeStory(); outro.classList.remove("on"); toastEl.classList.remove("on"); scanTok++; find.value = $("dietFind").value = "";
-  Object.assign(st, { shop: "nm", pick: {}, care: POINT(), ticked: new Set(), trip: null, you: null, sect: null, weekDone: false, last: null, meal: null, eat: 2, lists: START() }); Object.assign(GM, { tab: "friends", chal: { done: 2, goal: 3 }, kudos: new Set(), fresh: null });
+  closeSheets(); closeStory(); missClose(false, true); outro.classList.remove("on"); toastEl.classList.remove("on"); scanTok++; find.value = $("dietFind").value = "";
+  Object.assign(st, { shop: "nm", pick: {}, care: POINT(), ticked: new Set(), trip: null, you: null, trail: null, moved: {}, sect: null, weekDone: false, last: null, meal: null, eat: 2, lists: START() }); Object.assign(GM, { tab: "friends", chal: { done: 2, goal: 3 }, kudos: new Set(), fresh: null });
 }
 function resetDemo() { fresh(); st.shop = "si"; st.lists = st.lists.filter((l) => l.id !== "w"); home(true); }
 // Each step ends on a screen worth talking about. The pause after it is the auto-play dwell.
@@ -1650,7 +1747,7 @@ async function step() {
   finally { playing = false; if (queued) { queued = false; setTimeout(step, 300); } }
 }
 addEventListener("keydown", (e) => {
-  if (e.key === "Escape") { closeSheets(); closeStory(); }
+  if (e.key === "Escape") { closeSheets(); closeStory(); missClose(); }
   const typing = document.activeElement && document.activeElement.tagName === "INPUT", stepKey = e.key === "ArrowRight" || e.key === "PageDown" || ((e.key === "n" || e.key === "N") && !typing);
   if (stepKey && (!typing || stepIdx > 0 || playing)) { e.preventDefault(); step(); }
   if ((e.key === "d" || e.key === "D") && !typing) demo();
