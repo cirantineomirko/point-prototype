@@ -236,7 +236,7 @@
   /* the open product: another one, or it is not where the map shows it */ .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .two .btn { padding: 0 8px; font-size: 16px; }
   /* not here: the map stays above with the way so far and takes a tap where you are; the camera takes the lower part */
   #missX, .bar .mhint { display: none; } #shop.miss .bar [data-back], #shop.miss #scanBtn, #shop.miss .grip { display: none; } #shop.miss #missX { display: grid; } #shop.miss .bar .mhint { display: flex; } #shop.miss .fplan { cursor: pointer; }
-  .bar .mhint { position: absolute; left: 50%; top: calc(var(--top) + 5px); height: 44px; transform: translateX(-50%); align-items: center; gap: 6px; padding: 0 18px 0 13px; font-size: 16px; font-weight: 600; white-space: nowrap; pointer-events: none; } .mhint .pn { width: 18px; height: 18px; fill: var(--blue); }
+  .bar .mhint { position: absolute; left: 50%; top: calc(var(--top) + 5px); height: 44px; transform: translateX(-50%); align-items: center; gap: 6px; padding: 0 18px 0 13px; font-size: 16px; font-weight: 600; white-space: nowrap; pointer-events: none; } .mhint .mpin { width: 21px; height: 21px; flex: none; fill: none; stroke: none; color: var(--blue); }
   .bar .mhint.nudge { animation: ask .75s var(--pop); } @keyframes ask { 35% { transform: translateX(-50%) scale(1.12); } }
   .mcam { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; overflow: hidden; border-radius: 30px 30px 0 0; background: #0B0B0D; color: #fff; box-shadow: 0 -6px 26px rgba(20,24,50,.16); transform: translateY(calc(100% + 30px)); visibility: hidden; transition: transform .5s var(--spring), visibility 0s .5s; }
   #shop.miss .mcam { transform: none; visibility: visible; transition: transform .5s var(--spring); }
@@ -246,7 +246,8 @@
   .moff svg { width: 46px; height: 46px; margin-bottom: 8px; fill: none; stroke: rgba(255,255,255,.78); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; } .moff b { font-size: 19px; font-weight: 600; } .moff span { font-size: 15px; line-height: 1.35; color: rgba(255,255,255,.7); }
   .mchip, .mbtn { background: rgba(28,28,34,.46); -webkit-backdrop-filter: blur(16px) saturate(1.6); backdrop-filter: blur(16px) saturate(1.6); box-shadow: inset 0 0 0 .75px rgba(255,255,255,.2), inset 0 1px 1px rgba(255,255,255,.18); }
   .mchip { position: absolute; left: 14px; top: 14px; display: flex; align-items: center; gap: 8px; height: 38px; padding: 0 15px 0 5px; border-radius: 19px; font-size: 15px; font-weight: 600; } .mchip i { width: 28px; height: 28px; border-radius: 50%; background: #fff; display: grid; place-items: center; } .mchip i svg { width: 22px; height: 22px; }
-  .mbot { position: absolute; left: 16px; right: 16px; bottom: calc(var(--bot) + 14px); display: flex; justify-content: center; gap: 10px; } .mbot .go { height: 54px; } .mbot .after { display: none; flex: 1; } .mcam.shot .mbot .after { display: inline-flex; } .mcam.shot #missGo { display: none; }
+  .mbot { position: absolute; left: 16px; right: 16px; bottom: calc(var(--bot) + 14px); height: 80px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+  /* the shutter of the story camera */ .mshut { position: relative; width: 80px; height: 80px; flex: none; border-radius: 50%; border: 5px solid #fff; display: grid; place-items: center; filter: drop-shadow(0 2px 10px rgba(0,0,0,.28)); } .mshut::after { content: ""; width: 60px; height: 60px; border-radius: 50%; background: #fff; transition: transform .2s var(--pop); } .mshut:active::after { transform: scale(.86); } .mbot .go { height: 54px; } .mbot .after { display: none; flex: 1; } .mcam.shot .mbot .after { display: inline-flex; } .mcam.shot #missGo { display: none; }
   .mbtn { align-items: center; justify-content: center; height: 54px; border-radius: 27px; font-size: 17px; font-weight: 600; color: #fff; transition: transform .25s var(--pop); } .mbtn:active { transform: scale(.95); }
   #missSend.off { opacity: .45; } #missSend.off::before { opacity: 0; animation: none; }
   .toast .tic { width: 34px; height: 34px; flex: none; } .toast .tic svg { width: 100%; height: 100%; }
@@ -393,11 +394,11 @@
 <!-- 4 · In the shop -->
 <section class="screen" id="shop">
   <button class="fplan" id="fplan" aria-label="Map of the shop. Tap to see all of it, or a part of it closer up"><svg id="plan" viewBox="0 0 360 250"><g id="pBase"></g><g id="pHot"></g><g id="pNear"></g><g id="pTop"><g id="pText"></g><g id="pDyn"></g><g id="pYou"></g></g></svg></button>
-  <header class="bar"><button class="gb" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="gb" id="missX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="gb mhint" id="missHint"><svg class="pn" viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Tap where you are</span><button class="gb scanb" id="scanBtn" aria-label="Scan a barcode"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></button></header>
+  <header class="bar"><button class="gb" data-back aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="gb" id="missX" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><span class="gb mhint" id="missHint"><svg class="mpin" viewBox="0 0 24 24"><ellipse cx="12" cy="20.3" rx="6" ry="2" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".4"/><path d="M12 11v9.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="7" r="5.2" fill="currentColor"/></svg>Tap where you are</span><button class="gb scanb" id="scanBtn" aria-label="Scan a barcode"><svg viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M17 8v8"/></svg></button></header>
   <div class="panel" id="panel"><div class="route" id="route"></div></div>
   <button class="grip" id="grip" aria-label="Make the list longer or shorter"><i class="grab"></i></button>
-  <div class="mcam" id="missCam" role="group" aria-label="A picture of it where it is"><video class="mv" id="missV" playsinline muted autoplay></video><img class="mv" id="missSim" alt="The shelf, through the camera"><img class="mv" id="missShot" alt="Your picture"><div class="moff"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/><path d="M3.5 3.5l17 17"/></svg><b>The camera is off</b><span>Choose a photo of it from your gallery instead.</span></div><i class="mfx"></i><div class="mchip" id="missChip"></div>
-    <div class="mbot"><button class="go" id="missGo"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/></svg><span>Take a picture</span></button><button class="mbtn after" id="missRetake">Retake</button><button class="go after" id="missSend">Send</button></div><input id="missFile" type="file" accept="image/*" hidden></div>
+  <div class="mcam" id="missCam" role="group" aria-label="A picture of it where it is"><video class="mv" id="missV" playsinline muted autoplay></video><img class="mv" id="missSim" alt="The shelf, through the camera"><img class="mv" id="missShot" alt="Your picture"><div class="moff"><svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.6"/><path d="M3.5 3.5l17 17"/></svg><b>The camera is off</b><span>The button below chooses a photo of it from your gallery instead.</span></div><i class="mfx"></i><div class="mchip" id="missChip"></div>
+    <div class="mbot"><button class="mshut" id="missGo" aria-label="Take a picture"></button><button class="mbtn after" id="missRetake">Retake</button><button class="go after" id="missSend">Send</button></div><input id="missFile" type="file" accept="image/*" hidden></div>
 </section>
 
 <!-- 5 · Well shopped -->
@@ -1239,7 +1240,7 @@ function missTap(e) {
   drawMiss(); missReady();
 }
 async function missCam() { // the phone's own camera. Inside the drawn iPhone, and while the demo plays, it sees a drawn shelf
-  const c = $("missCam"), v = $("missV"), t = ++miss.tok; missStop(); c.classList.remove("live", "sim", "nocam", "shot"); $("missShot").style.transform = ""; $("missGo").lastChild.textContent = "Take a picture";
+  const c = $("missCam"), v = $("missV"), t = ++miss.tok; missStop(); c.classList.remove("live", "sim", "nocam", "shot"); $("missShot").style.transform = ""; $("missGo").setAttribute("aria-label", "Take a picture");
   if (miss.shot.startsWith("blob:")) URL.revokeObjectURL(miss.shot); miss.shot = ""; missReady();
   if (!PHONE || playing) { $("missSim").src = shelfSim(tripItems()[miss.i]); c.classList.add("sim"); return; }
   c.classList.add("live"); v.style.opacity = 0;
@@ -1247,7 +1248,7 @@ async function missCam() { // the phone's own camera. Inside the drawn iPhone, a
     const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: "environment", width: { ideal: 1920 }, height: { ideal: 1080 } } });
     if (t !== miss.tok || !miss.on) return s.getTracks().forEach((k) => k.stop());
     miss.s = s; v.onplaying = () => (v.style.opacity = ""); v.srcObject = s; v.play().catch(() => {});
-  } catch (err) { if (t === miss.tok) { c.classList.replace("live", "nocam"); $("missGo").lastChild.textContent = "Choose a photo"; } } // no camera, or not allowed: a photo from the gallery
+  } catch (err) { if (t === miss.tok) { c.classList.replace("live", "nocam"); $("missGo").setAttribute("aria-label", "Choose a photo from your gallery"); } } // no camera, or not allowed: a photo from the gallery
 }
 function missStop() { if (miss.s) miss.s.getTracks().forEach((k) => k.stop()); miss.s = null; $("missV").srcObject = null; }
 function missShoot() { // a short flash, and the picture stays
