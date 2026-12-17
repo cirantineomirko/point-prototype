@@ -274,20 +274,28 @@
   .co2-h { font-size: 13px; line-height: 1.3; color: var(--ink2); letter-spacing: 0; }
   .co2-n { margin-top: 3px; font-size: 15px; font-weight: 600; color: var(--ink2); } .co2-n b { font: 700 34px/1.05 var(--num); letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; margin-right: 4px; }
   .co2-add { display: inline-block; vertical-align: 6px; margin-left: 8px; padding: 5px 9px; border-radius: 12px; background: var(--soft); color: var(--blue); font-size: 13px; font-weight: 600; } .co2-add:empty { display: none; }
-  .co2-road { --p: 0; --s: 50px; position: relative; height: var(--s); margin-top: 12px; }
-  .co2-bar { position: absolute; left: 0; right: 0; top: 50%; height: 10px; margin-top: -5px; }
-  .co2-track { position: absolute; inset: 0; border-radius: 5px; background: var(--soft); overflow: hidden; } .co2-track i { position: absolute; inset: 0; border-radius: 5px; background: linear-gradient(90deg, #1F6BFF, #7B5CFF 55%, #5CC8F0); clip-path: inset(0 calc(100% - var(--p) * (100% - var(--s)) - var(--s) / 2) 0 0 round 5px); }
-  .co2-spark { position: absolute; top: 50%; left: calc(var(--p) * (100% - var(--s)) + var(--s) / 2); width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; pointer-events: none; opacity: 0; transform: scale(.5); transition: opacity .3s, transform .3s; background: radial-gradient(circle closest-side, rgba(92,200,240,.95) 0 56%, rgba(92,200,240,.6) 66%, rgba(123,92,255,.25) 82%, rgba(123,92,255,0)); }
-  .co2.co2-run .co2-spark { opacity: 1; transform: none; animation: co2glint .45s ease-in-out infinite alternate; } .co2.co2-swap .co2-spark { opacity: 0; transition-duration: .1s; }
+  .co2-road { --p: 0; --s: 56px; position: relative; height: var(--s); margin-top: 10px; } /* the vehicle is the bar's tip: the fill runs into its back */
+  .co2-bar { position: absolute; left: 0; width: calc(100% - var(--s) * .65); top: 50%; height: 16px; margin-top: -8px; } .co2-bar.boing { animation: co2boing .6s var(--pop); }
+  .co2-track { position: absolute; inset: 0; border-radius: 8px; background: var(--soft); overflow: hidden; }
+  .co2-track i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--s) * .35 + var(--p) * (100% - var(--s) * .35)); border-radius: 8px; overflow: hidden; background: linear-gradient(90deg, #1F6BFF, #7B5CFF calc(50% - var(--s) * .15), #5CC8F0 calc(100% - var(--s) * .3)); } .co2-track i.flash { animation: co2flash .7s ease-out; }
+  .co2-track i::after { content: ""; position: absolute; left: 7px; right: 12px; top: 3px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.34); }
+  .co2-track i::before { content: ""; position: absolute; top: 0; bottom: 0; left: -56px; width: 56px; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.75), rgba(255,255,255,0)); opacity: 0; } .co2.co2-run .co2-track i::before { opacity: 1; animation: co2sweep .75s linear infinite; }
+  .co2-spark { position: absolute; top: 50%; left: calc(var(--s) * .35 + var(--p) * (100% - var(--s))); width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; pointer-events: none; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .3s; background: radial-gradient(circle closest-side, rgba(255,255,255,.95) 0 16%, rgba(92,200,240,.8) 36%, rgba(123,92,255,.3) 64%, rgba(123,92,255,0)); }
+  .co2.co2-run .co2-spark { opacity: 1; transform: none; animation: co2glint .4s ease-in-out infinite alternate; } .co2.co2-swap .co2-spark { opacity: 0; transition-duration: .1s; }
+  .co2-veh { position: absolute; top: 0; left: calc(var(--p) * (100% - var(--s))); width: var(--s); height: var(--s); filter: drop-shadow(0 2px 2px rgba(20,24,50,.2)); transition: transform .3s var(--pop), opacity .25s; }
+  .co2-veh svg { display: block; width: 100%; height: 100%; transform-origin: 50% 78%; } .co2-veh.air svg { transform: rotate(-5deg); }
+  .co2.co2-run .co2-veh svg { animation: co2drive .24s ease-in-out infinite alternate; } .co2.co2-run .co2-veh.air svg { animation-name: co2fly; }
+  .co2-veh.hop svg { animation: co2hop .75s var(--pop) !important; } .co2-veh.new svg { animation: co2in .6s var(--pop) both !important; } .co2.co2-swap .co2-veh { transform: scale(.2); opacity: 0; }
+  .co2.co2-pre .co2-add { opacity: 0; } .co2-add.pop { transform-origin: 0 50%; animation: co2pop .6s var(--pop) both; }
+  .co2-n b.bump { display: inline-block; animation: co2bump .5s var(--pop); }
   .co2-pt { position: absolute; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; pointer-events: none; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: co2pt .8s ease-out forwards; }
-  @keyframes co2glint { to { transform: scale(1.12); } }
   @keyframes co2pt { 0% { transform: translate(0, 0) scale(.2); opacity: 1; } 35% { transform: translate(calc(var(--dx) * .45), calc(var(--dy) * .45)) scale(1) rotate(30deg); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0) rotate(90deg); opacity: 0; } }
-  .co2-end { position: absolute; top: 0; left: calc(var(--p) * (100% - var(--s))); box-shadow: 0 2px 8px rgba(20,24,50,.14); }
-  .co2-md { position: absolute; isolation: isolate; width: var(--s); height: var(--s); border-radius: 50%; display: grid; place-items: center; flex: none; background: #E4E5EC; transition: transform .45s var(--pop), opacity .25s; }
-  .co2-md::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 50%; background: var(--iris); opacity: 0; transition: opacity .35s; } .co2-md::after { content: ""; position: absolute; inset: 3.5px; z-index: -1; border-radius: 50%; background: var(--card); }
-  .co2-md svg { width: 84%; height: 84%; display: block; } .co2-md.won::before { opacity: 1; } .co2-md.hit { transform: scale(1.16); }
-  .co2.co2-run .co2-end svg { animation: co2bob .22s ease-in-out infinite alternate; } .co2-end.new { animation: co2in .55s var(--pop) both; } .co2.co2-swap .co2-end { transform: scale(.2); opacity: 0; transition-duration: .3s, .25s; }
-  @keyframes co2bob { to { transform: translateY(-1.4px); } } @keyframes co2in { from { transform: scale(.3); opacity: 0; } }
+  @keyframes co2boing { 22% { transform: scale(1.012, 1.5); } 50% { transform: scale(1, .82); } 75% { transform: scale(1, 1.1); } }
+  @keyframes co2sweep { to { left: 100%; } } @keyframes co2flash { 25% { filter: brightness(1.5) saturate(1.25); } } @keyframes co2glint { to { transform: scale(1.2); } }
+  @keyframes co2drive { to { transform: translateY(-1.6px) rotate(-1.5deg); } } @keyframes co2fly { from { transform: rotate(-5deg); } to { transform: translateY(-2.5px) rotate(-8deg); } }
+  @keyframes co2hop { 0% { transform: none; } 35% { transform: translateY(-15px) rotate(-9deg) scale(1.12); } 62% { transform: scale(1.12, .86); } 82% { transform: scale(.96, 1.05); } 100% { transform: none; } }
+  @keyframes co2in { from { transform: scale(.3); opacity: 0; } } @keyframes co2bump { 40% { transform: scale(1.14); } }
+  @keyframes co2pop { from { opacity: 0; transform: scale(.4); } 55% { opacity: 1; transform: scale(1.16); } }
   .co2-cap { margin-top: 10px; font-size: 15px; line-height: 1.3; } .co2-cap b { color: var(--blue); font-weight: 700; }
 
   /* family */
@@ -1329,8 +1337,8 @@ function renderDone() {
   $("doneNote").textContent = (l.rest && l.rest.length ? `${cap(joinAnd(l.rest))} ${l.rest.length > 1 ? "wait" : "waits"} on a new list. ` : "") + "Illustrative data, not measured.";
   setTimeout(() => fillRing($("bigRing"), l.seen ? 1 : 1400), l.seen ? 0 : 450); setTimeout(() => (l.seen = true), 1900); // the score counts up once, not again when you come back
   const cc = $("doneCo2"), k = l.co2, tok = (cc.dataset.r = String(Math.random())); cc.hidden = !k; if (!k) return; // then the CO₂ it saved drives along, also once
-  cc.innerHTML = co2Card("CO₂ saved with Point"); cc.querySelector(".co2-add").textContent = signedKg(k.kg) + " this shop";
-  if (k.shown || reduced) return co2Paint(cc, k.from + k.kg); k.shown = true; co2Paint(cc, k.from); setTimeout(() => cc.dataset.r === tok && co2Play(cc, k.from, k.from + k.kg), 1900);
+  cc.innerHTML = co2Card("CO₂ saved with Point"); cc.classList.remove("co2-pre", "co2-run", "co2-swap"); cc.querySelector(".co2-add").textContent = signedKg(k.kg) + " this shop";
+  if (k.shown || reduced) return co2Paint(cc, k.from + k.kg); k.shown = true; co2Paint(cc, k.from); cc.classList.add("co2-pre"); setTimeout(() => cc.dataset.r === tok && co2Play(cc, k.from, k.from + k.kg), 1900);
 }
 const home = (still) => { hist.length = 1; hist[0] = "lists"; show("lists", false, still === true); };
 $("closeDone").onclick = home;
@@ -1688,31 +1696,33 @@ function co2Level(kg) { // the first trip not saved yet; past the last one, the 
   const z = TRIPS.length - 1, n = Math.floor(kg / TRIPS[z].kg) + 1; return { i: z, n, goal: n * TRIPS[z].kg };
 }
 const tripName = (lv) => (lv.n > 1 ? lv.n + " " + TRIPS[lv.i].pl : "a " + TRIPS[lv.i].t);
-const co2Card = (head) => `<p class="co2-h">${head}</p><div class="co2-n"><b></b>kg CO₂e<span class="co2-add"></span></div><div class="co2-road"><div class="co2-bar"><div class="co2-track"><i></i></div><span class="co2-spark"></span></div><span class="co2-md co2-end"></span></div><p class="co2-cap"></p>`;
+const co2Card = (head) => `<p class="co2-h">${head}</p><div class="co2-n"><b></b>kg CO₂e<span class="co2-add"></span></div><div class="co2-road"><div class="co2-bar"><div class="co2-track"><i></i></div></div><span class="co2-spark"></span><span class="co2-veh"></span></div><p class="co2-cap"></p>`;
 function co2Paint(el, kg, lv = co2Level(kg), p = kg / lv.goal) { // p: how far the bar is drawn (a change of scale animates it); the words always tell the true share
-  const end = el.querySelector(".co2-end"), key = lv.i + "." + lv.n, t = TRIPS[lv.i];
+  const v = el.querySelector(".co2-veh"), key = lv.i + "." + lv.n, t = TRIPS[lv.i];
   el.querySelector(".co2-n b").textContent = Math.max(0, kg).toFixed(1); el.querySelector(".co2-road").style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(4));
-  if (end.dataset.k !== key) { end.dataset.k = key; end.className = "co2-md co2-end"; end.innerHTML = TripArt.draw(t.k, cap(tripName(lv))); }
+  if (v.dataset.k !== key) { v.dataset.k = key; v.className = "co2-veh" + (t.k === "plane" ? " air" : ""); v.innerHTML = TripArt.draw(t.k, cap(tripName(lv))); }
   el.querySelector(".co2-cap").innerHTML = `<b>${Math.min(100, Math.floor((100 * kg) / lv.goal + 1e-9))}%</b> of ${tripName(lv)}`;
 }
-function co2Play(el, from, to) { // fills from the old total to the new one, sparkling at its tip; at a trip's end the trip becomes a badge and the scale grows to the next trip
-  const tok = (el.dataset.tok = String(Math.random())), live = () => el.dataset.tok === tok && el.isConnected, road = el.querySelector(".co2-road");
-  const run = (ms, fn) => new Promise((done) => { const t0 = performance.now(); (function f(t) { if (!live()) return done(); const k = Math.min(1, (t - t0) / ms); fn(1 - Math.pow(1 - k, 3), t); k < 1 ? requestAnimationFrame(f) : done(); })(t0); });
-  const wait = (ms) => new Promise((r) => setTimeout(r, ms)), COLS = ["#1F6BFF", "#7B5CFF", "#5CC8F0"];
-  const spark = (host, x, dx, dy, z) => { const b = document.createElement("b"); b.className = "co2-pt"; b.style.cssText = `left:${x.toFixed(1)}px;width:${z}px;height:${z}px;margin:${-z / 2}px 0 0 ${-z / 2}px;background:${COLS[(Math.random() * 3) | 0]};--dx:${dx.toFixed(1)}px;--dy:${dy.toFixed(1)}px`; host.appendChild(b); b.addEventListener("animationend", () => b.remove()); };
-  let last = 0; const trail = (t) => { if (t - last < 40) return; last = t; const md = el.querySelector(".co2-end"), ang = Math.PI * (0.55 + Math.random() * 0.9); spark(road, md.offsetLeft + md.offsetWidth / 2 + Math.cos(ang) * 22, Math.cos(ang) * (10 + Math.random() * 22), Math.sin(ang) * (8 + Math.random() * 16), 5 + Math.random() * 5); };
+function co2Play(el, from, to) { // grows from the old total to the new one, like a game's progress bar; at a trip's end the vehicle hops, and the scale grows to the next trip
+  const tok = (el.dataset.tok = String(Math.random())), live = () => el.dataset.tok === tok && el.isConnected, road = el.querySelector(".co2-road"), bar = el.querySelector(".co2-bar");
+  const out3 = (k) => 1 - Math.pow(1 - k, 3), back = (k) => 1 + 2.4 * Math.pow(k - 1, 3) + 1.4 * Math.pow(k - 1, 2), inout = (k) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(2 - 2 * k, 3) / 2);
+  const run = (ms, fn, ease = out3) => new Promise((done) => { const t0 = performance.now(); (function f(t) { if (!live()) return done(); const k = Math.min(1, (t - t0) / ms); fn(ease(k), t); k < 1 ? requestAnimationFrame(f) : done(); })(t0); });
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms)), COLS = ["#1F6BFF", "#7B5CFF", "#5CC8F0"], veh = () => el.querySelector(".co2-veh");
+  const pulse = (node, c) => { node.classList.remove(c); void node.offsetWidth; node.classList.add(c); clearTimeout(node._co2); node._co2 = setTimeout(() => node.classList.remove(c), 900); }; // one-off motions, so the next can play
+  const spark = (x, dx, dy, z) => { const b = document.createElement("b"); b.className = "co2-pt"; b.style.cssText = `left:${x.toFixed(1)}px;width:${z}px;height:${z}px;margin:${-z / 2}px 0 0 ${-z / 2}px;background:${COLS[(Math.random() * 3) | 0]};--dx:${dx.toFixed(1)}px;--dy:${dy.toFixed(1)}px`; road.appendChild(b); b.addEventListener("animationend", () => b.remove()); };
+  let last = 0; const trail = (t) => { if (t - last < 34) return; last = t; const v = veh(), ang = Math.PI * (0.6 + Math.random() * 0.8); spark(v.offsetLeft + v.offsetWidth * 0.3, Math.cos(ang) * (12 + Math.random() * 26), Math.sin(ang) * (8 + Math.random() * 18), 5 + Math.random() * 5); };
   (async () => {
-    let a = from;
+    let a = from; el.classList.remove("co2-pre"); if (to > from) { pulse(el.querySelector(".co2-add"), "pop"); pulse(el.querySelector(".co2-n b"), "bump"); }
     while (live() && a < to) {
-      const lv = co2Level(a), end = Math.min(to, lv.goal), b = a; el.classList.add("co2-run");
-      await run(500 + 1300 * Math.min(1, (end - b) / lv.goal), (k, t) => { co2Paint(el, b + (end - b) * k, lv); trail(t); });
-      if (end < lv.goal) { a = end; break; }
-      const md = el.querySelector(".co2-end"), cx = md.offsetLeft + md.offsetWidth / 2; el.classList.remove("co2-run"); md.classList.add("won", "hit"); // the trip is saved: it becomes a badge
-      for (let i = 0; i < 12; i++) { const ang = (i / 12) * 2 * Math.PI + Math.random() * 0.4, r = 30 + Math.random() * 12; spark(road, cx, Math.cos(ang) * r, Math.sin(ang) * r, 5 + Math.random() * 5); }
-      el.querySelector(".co2-cap").innerHTML = `<b>You saved</b> ${tripName(lv)}`; setTimeout(() => md.classList.remove("hit"), 380); await wait(1300); if (!live()) return;
-      const nx = co2Level(lv.goal); el.classList.add("co2-swap"); await wait(300); if (!live()) return; // the badge leaves, the scale grows, then the next trip appears
-      await run(700, (k) => co2Paint(el, lv.goal, nx, 1 + (lv.goal / nx.goal - 1) * k)); if (!live()) return;
-      const nm = el.querySelector(".co2-end"); el.classList.remove("co2-swap"); nm.classList.add("new"); setTimeout(() => nm.classList.remove("new"), 600); await wait(250); a = lv.goal;
+      const lv = co2Level(a), end = Math.min(to, lv.goal), b = a, hit = end >= lv.goal; el.classList.add("co2-run"); pulse(bar, "boing");
+      await run(800 + 1200 * Math.min(1, (end - b) / lv.goal), (k, t) => { co2Paint(el, b + (end - b) * k, lv); trail(t); }, hit ? inout : back);
+      if (!hit) { a = end; break; }
+      const v = veh(), cx = v.offsetLeft + v.offsetWidth / 2; el.classList.remove("co2-run"); pulse(v, "hop"); pulse(bar, "boing"); pulse(el.querySelector(".co2-track i"), "flash"); // the trip is saved
+      for (let i = 0; i < 14; i++) { const ang = (i / 14) * 2 * Math.PI + Math.random() * 0.4, r = 30 + Math.random() * 14; spark(cx, Math.cos(ang) * r, Math.sin(ang) * r, 5 + Math.random() * 6); }
+      el.querySelector(".co2-cap").innerHTML = `<b>You saved</b> ${tripName(lv)}`; await wait(1300); if (!live()) return;
+      const nx = co2Level(lv.goal); el.classList.add("co2-swap"); await wait(300); if (!live()) return; // the vehicle leaves, the scale grows, then the next trip appears
+      await run(800, (k) => co2Paint(el, lv.goal, nx, 1 + (lv.goal / nx.goal - 1) * k), back); if (!live()) return;
+      el.classList.remove("co2-swap"); pulse(veh(), "new"); pulse(bar, "boing"); await wait(300); a = lv.goal;
     }
     if (to < from) await run(700, (k) => co2Paint(el, from + (to - from) * k)); // bought worse than the shelf's average: back a little
     if (live()) { el.classList.remove("co2-run"); co2Paint(el, to); }
@@ -1813,7 +1823,7 @@ const STEPS = [
   { t: "Want another one? The whole shelf at a glance", dwell: 1400, run: async () => { await tap(q('#route [data-k="pasta"] .w'), 500); await sleep(1300); await tap(q("#route [data-oth]")); await sleep(3400); await tap(q("#oBody .opt:nth-child(2)")); await sleep(900); } },
   { t: "Saw something? Scan it, and see where it ranks", dwell: 3200, run: async () => { await tap($("scanBtn")); await sleep(1000); await tap(q('[data-scan="0"]')); await sleep(2700); } },
   { t: "The best one goes on your list", dwell: 600, run: async () => { await tap(q("#srBody .sticky .go")); await sleep(1700); while (dot()) { await tap(dot(), 260); await sleep(880); } } },
-  { t: "Your basket, and the CO₂ it saved", dwell: 6400, run: async () => { await tap($("finish")); } },
+  { t: "Your basket, and the CO₂ it saved", dwell: 7000, run: async () => { await tap($("finish")); } },
   { t: "What do you want to eat? From what you just bought", dwell: 3200, run: async () => { await tap($("eatBtn")); } },
   { t: "The right amount, and nothing wasted", dwell: 1400, run: async () => {
     const b = $("mealBody"); await tap(q('#dietBody [data-meal="pancakes"]')); await sleep(2300); for (const i of [0, 2]) { scrollTo2(b.querySelectorAll(".h2")[i], b); await sleep(2500); }
