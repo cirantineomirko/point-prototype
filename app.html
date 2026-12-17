@@ -275,14 +275,11 @@
   .co2-n { margin-top: 3px; font-size: 15px; font-weight: 600; color: var(--ink2); } .co2-n b { font: 700 34px/1.05 var(--num); letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; margin-right: 4px; }
   .co2-add { display: inline-block; vertical-align: 6px; margin-left: 8px; padding: 5px 9px; border-radius: 12px; background: var(--soft); color: var(--blue); font-size: 13px; font-weight: 600; } .co2-add:empty { display: none; }
   .co2-road { --p: 0; --s: 56px; position: relative; height: var(--s); margin-top: 10px; } /* the vehicle is the bar's tip: the fill runs into its back */
-  .co2-bar { position: absolute; left: 0; width: calc(100% - var(--s) * .65); top: 50%; height: 16px; margin-top: -8px; } .co2-bar.boing { animation: co2boing .6s var(--pop); }
-  .co2-track { position: absolute; inset: 0; border-radius: 8px; background: var(--soft); overflow: hidden; }
-  .co2-track i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--s) * .35 + var(--p) * (100% - var(--s) * .35)); border-radius: 8px; overflow: hidden; background: linear-gradient(90deg, #1F6BFF, #7B5CFF calc(50% - var(--s) * .15), #5CC8F0 calc(100% - var(--s) * .3)); } .co2-track i.flash { animation: co2flash .7s ease-out; }
-  .co2-track i::after { content: ""; position: absolute; left: 7px; right: 12px; top: 3px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.34); }
+  .co2-bar { position: absolute; left: 0; width: calc(100% - var(--s) * .65); top: 50%; height: 10px; margin-top: -5px; } .co2-bar.boing { animation: co2boing .6s var(--pop); }
+  .co2-track { position: absolute; inset: 0; border-radius: 5px; background: var(--soft); overflow: hidden; }
+  .co2-track i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--s) * .35 + var(--p) * (100% - var(--s) * .35)); border-radius: 5px; overflow: hidden; background: linear-gradient(90deg, #1F6BFF, #7B5CFF calc(50% - var(--s) * .15), #5CC8F0 calc(100% - var(--s) * .3)); } .co2-track i.flash { animation: co2flash .7s ease-out; }
   .co2-track i::before { content: ""; position: absolute; top: 0; bottom: 0; left: -56px; width: 56px; background: linear-gradient(100deg, rgba(255,255,255,0), rgba(255,255,255,.75), rgba(255,255,255,0)); opacity: 0; } .co2.co2-run .co2-track i::before { opacity: 1; animation: co2sweep .75s linear infinite; }
-  .co2-spark { position: absolute; top: 50%; left: calc(var(--s) * .35 + var(--p) * (100% - var(--s))); width: 52px; height: 52px; margin: -26px 0 0 -26px; border-radius: 50%; pointer-events: none; opacity: 0; transform: scale(.4); transition: opacity .3s, transform .3s; background: radial-gradient(circle closest-side, rgba(255,255,255,.95) 0 16%, rgba(92,200,240,.8) 36%, rgba(123,92,255,.3) 64%, rgba(123,92,255,0)); }
-  .co2.co2-run .co2-spark { opacity: 1; transform: none; animation: co2glint .4s ease-in-out infinite alternate; } .co2.co2-swap .co2-spark { opacity: 0; transition-duration: .1s; }
-  .co2-veh { position: absolute; top: 0; left: calc(var(--p) * (100% - var(--s))); width: var(--s); height: var(--s); filter: drop-shadow(0 2px 2px rgba(20,24,50,.2)); transition: transform .3s var(--pop), opacity .25s; }
+  .co2-veh { position: absolute; top: 0; left: calc(var(--p) * (100% - var(--s))); width: var(--s); height: var(--s); transition: transform .3s var(--pop), opacity .25s; }
   .co2-veh svg { display: block; width: 100%; height: 100%; transform-origin: 50% 78%; } .co2-veh.air svg { transform: rotate(-5deg); }
   .co2.co2-run .co2-veh svg { animation: co2drive .24s ease-in-out infinite alternate; } .co2.co2-run .co2-veh.air svg { animation-name: co2fly; }
   .co2-veh.hop svg { animation: co2hop .75s var(--pop) !important; } .co2-veh.new svg { animation: co2in .6s var(--pop) both !important; } .co2.co2-swap .co2-veh { transform: scale(.2); opacity: 0; }
@@ -291,7 +288,7 @@
   .co2-pt { position: absolute; top: 50%; width: 8px; height: 8px; margin: -4px 0 0 -4px; pointer-events: none; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); animation: co2pt .8s ease-out forwards; }
   @keyframes co2pt { 0% { transform: translate(0, 0) scale(.2); opacity: 1; } 35% { transform: translate(calc(var(--dx) * .45), calc(var(--dy) * .45)) scale(1) rotate(30deg); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)) scale(0) rotate(90deg); opacity: 0; } }
   @keyframes co2boing { 22% { transform: scale(1.012, 1.5); } 50% { transform: scale(1, .82); } 75% { transform: scale(1, 1.1); } }
-  @keyframes co2sweep { to { left: 100%; } } @keyframes co2flash { 25% { filter: brightness(1.5) saturate(1.25); } } @keyframes co2glint { to { transform: scale(1.2); } }
+  @keyframes co2sweep { to { left: 100%; } } @keyframes co2flash { 25% { filter: brightness(1.5) saturate(1.25); } }
   @keyframes co2drive { to { transform: translateY(-1.6px) rotate(-1.5deg); } } @keyframes co2fly { from { transform: rotate(-5deg); } to { transform: translateY(-2.5px) rotate(-8deg); } }
   @keyframes co2hop { 0% { transform: none; } 35% { transform: translateY(-15px) rotate(-9deg) scale(1.12); } 62% { transform: scale(1.12, .86); } 82% { transform: scale(.96, 1.05); } 100% { transform: none; } }
   @keyframes co2in { from { transform: scale(.3); opacity: 0; } } @keyframes co2bump { 40% { transform: scale(1.14); } }
@@ -1696,7 +1693,7 @@ function co2Level(kg) { // the first trip not saved yet; past the last one, the 
   const z = TRIPS.length - 1, n = Math.floor(kg / TRIPS[z].kg) + 1; return { i: z, n, goal: n * TRIPS[z].kg };
 }
 const tripName = (lv) => (lv.n > 1 ? lv.n + " " + TRIPS[lv.i].pl : "a " + TRIPS[lv.i].t);
-const co2Card = (head) => `<p class="co2-h">${head}</p><div class="co2-n"><b></b>kg CO₂e<span class="co2-add"></span></div><div class="co2-road"><div class="co2-bar"><div class="co2-track"><i></i></div></div><span class="co2-spark"></span><span class="co2-veh"></span></div><p class="co2-cap"></p>`;
+const co2Card = (head) => `<p class="co2-h">${head}</p><div class="co2-n"><b></b>kg CO₂e<span class="co2-add"></span></div><div class="co2-road"><div class="co2-bar"><div class="co2-track"><i></i></div></div><span class="co2-veh"></span></div><p class="co2-cap"></p>`;
 function co2Paint(el, kg, lv = co2Level(kg), p = kg / lv.goal) { // p: how far the bar is drawn (a change of scale animates it); the words always tell the true share
   const v = el.querySelector(".co2-veh"), key = lv.i + "." + lv.n, t = TRIPS[lv.i];
   el.querySelector(".co2-n b").textContent = Math.max(0, kg).toFixed(1); el.querySelector(".co2-road").style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(4));
