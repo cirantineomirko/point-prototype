@@ -67,6 +67,7 @@ fennel|fennel/Fenchel/finocchi,finocchio/fenouil|fv|loose:fennel|2 pcs|2.80|c:Ti
 cabbage|cabbage/Kabis,Weisskohl,Kohl/cavolo,verza/chou|fv|loose:cabbage|1 pc|2.40|c:Seeland|veg|White cabbage~mild;Pointed cabbage~tender;Savoy~for stews|a big handful|d21
 redcabbage|red cabbage/Rotkraut,Rotkabis,Blaukraut/cavolo rosso/chou rouge|fv|loose:cabbage:#A0567F,#7A3560|1 pc|2.60|c:Seeland|veg|Red cabbage~sweet;Cooked red cabbage~ready to warm;Small red cabbage~for two|a big handful|d21
 kale|kale/Federkohl,Grünkohl/cavolo nero,cavolo riccio/chou frisé,chou kale|fv|pouch:kale|200 g|3.20|c:Seeland|leaf|Kale~hearty;Baby kale~for salad;Black kale~milder|a big handful|d5
+freshsprouts|fresh sprouts,broccoli sprouts,radish sprouts,alfalfa sprouts,!microgreens/Sprossen,Keimsprossen,Brokkolisprossen,Radieschensprossen/germogli,germogli di broccoli/pousses,graines germées|fv|punnet:seedling|40 g|2.95|c:Zurich|sprout|Broccoli sprouts~mild;Radish sprouts~peppery;Alfalfa sprouts~milder|a handful|d4
 sprouts|brussels sprouts,sprouts/Rosenkohl/cavoletti di bruxelles/choux de bruxelles|fv|pouch:sprouts|500 g|2.90|c:Seeland|veg|Brussels sprouts~nutty;Small sprouts~sweeter;Red sprouts~milder|a handful|d7
 asparagus|asparagus,green asparagus/Spargeln,Spargel,grüne Spargeln/asparagi,asparago/asperges|fv|bunch:asparagus|500 g|5.90|c:Seeland|veg|Green asparagus~fresh, nutty;White asparagus~delicate~asparagus:#F1ECD3,#E2D8B0;Thin asparagus~quick to cook|5 spears|d3
 freshpeas|peas/Erbsen/piselli,pisello/petits pois|fv|pouch:peas|250 g|2.90|c:Thurgau|veg|Peas~sweet;Sugar snaps~eat whole;Mangetout~crunchy|a handful|d3
@@ -330,6 +331,7 @@ raisins|raisins,sultanas,dried fruit/Rosinen,Sultaninen,Dörrobst/uvetta,uva pas
 proteinbar|protein bar,protein bars,cereal bar,granola bar/Proteinriegel,Müesliriegel,Riegel/barretta proteica,barrette/barre protéinée,barre de céréales|sw|box:granola|3 pcs|3.90|c:Bern|snack|Oat and nut bar~hearty;Protein bar~filling;Fruit bar~sweeter|1 bar|d150
 kombucha|kombucha/Kombucha/kombucha/kombucha|dr|bottle:tealeaf::#DDAA5C|330 ml|3.60|c:Bern|soft|Green tea kombucha~fresh;Ginger kombucha~spicy~ginger;Berry kombucha~fruity|1 small glass|d60 t78
 smoothie|smoothie,smoothies,fruit smoothie,!true fruits,!innocent/Smoothie,Smoothies,Frucht-Smoothie/frullato,smoothie/smoothie|dr|bottle:mango::#E7A23A|750 ml|6.20|e:Spain|soft|Mango smoothie~sweet;Berry smoothie~tart~raspberry;Green smoothie~fresh~kiwi|two fingers|d7 t74
+greensmoothie|green smoothie,!small smoothie/grüner Smoothie/frullato verde/smoothie vert|dr|bottle:kiwi::#5E9A3C|250 ml|2.90|e:Spain|soft|Apple and spinach~fresh;Kiwi and pear~sweeter;Cucumber and mint~less sweet|1 small glass|d7 t76
 icedtea|iced tea,ice tea/Eistee/tè freddo/thé froid|dr|carton:tealeaf|1 l|1.60|c:Zurich|soft|Herbal iced tea~less sweet;Lemon iced tea~fresh;Peach iced tea~sweeter|1 small glass|d200 t76
 syrup|syrup,cordial/Sirup,Holundersirup/sciroppo,sciroppo di sambuco/sirop|dr|bottle:raspberry::#B8324E|500 ml|4.90|c:Thurgau|soft|Raspberry syrup~fruity;Elderflower syrup~floral;Grenadine~sweeter|1 spoon in water|d400 t80
 tonic|tonic water,tonic,ginger ale,ginger beer/Tonic,Ginger Ale/acqua tonica/eau tonique,ginger ale|dr|slim:lime|4 pcs|4.80|e:Germany|soft|Tonic water~bitter;Ginger ale~spicy~ginger;Light tonic~less sugar|1 small glass|d400 t68
@@ -362,6 +364,7 @@ vegancheese|vegan cheese,plant-based cheese/veganer Käse/formaggio vegano/froma
   // Swiss dietary recommendations for adults (BLV and SGE). p = one portion, g = its weight, f = how often, grp = its place on the plate.
   const DIET = {
     veg: { grp: "veg", g: 120, p: "120 g", f: "one of your 3 vegetables a day", tip: "Gone soft? It still makes a good soup." },
+    sprout: { grp: "veg", g: 10, p: "10 g", f: "a topping, next to your 3 vegetables a day", tip: "Keep them dry in the fridge and rinse them before you eat them." },
     leaf: { grp: "veg", g: 120, p: "120 g", f: "one of your 3 vegetables a day", tip: "Wrap it in a damp cloth in the fridge and eat it first." },
     fruit: { grp: "fruit", g: 120, p: "120 g", f: "one of your 2 fruits a day", tip: "A brown spot is fine: cut it out, eat the rest." },
     berry: { grp: "fruit", g: 120, p: "120 g", f: "one of your 2 fruits a day", tip: "Wash them just before you eat them. Freeze what is left." },
