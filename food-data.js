@@ -461,8 +461,14 @@ vegancheese|vegan cheese,plant-based cheese/veganer Käse/formaggio vegano/froma
       return { id: f.id + i, b, n: kind.n, taste: kind.taste || "", pk: f.size + (k === "loose" ? ", loose" : ""), pr: pin && !i ? pin.pr : Math.max(0.5, Math.round((pin ? pin.pr : f.price) * pf * 20) / 20), qty: pin && pin.qty, d, why, art,
         h: f.sect === "fv" && k === "loose" ? "number " + (11 + ((num + i * 7) % 80)) : LEVELS[wide ? (lv + i + Math.floor(i / 6)) % 3 : i === 2 ? 2 : (lv + i) % 3], col: 1 + ((at + [1, 4, 3, 5, 0, 2][i % 6]) % 6) };
     });
+    // Illustrative: on about half of the shelves, one product calls itself green and shows no proof for it (about 4 in 10 new foods make such a claim,
+    // 4 in 10 of these claims come without evidence, 4 products on a shelf). It costs 0 to 16% more than Point’s pick, 8% on average: the price
+    // difference measured for environmental claims on 210,515 US foods launched from 2012 to 2024 (7.9%).
+    const gr = rng("claim" + f.id), has = gr() < 0.5 || f.id === "olives", q = list[wide ? 4 : 3], say = CLAIMS[Math.floor(gr() * CLAIMS.length)], more = gr() * 0.16;
+    if (has && q) { q.claim = say; q.pr = Math.round(list[0].pr * (1 + more) * 20) / 20; }
     return (SHELVES[f.id] = list);
   }
+  const CLAIMS = ["eco-friendly", "climate-friendly", "good for the planet", "nature-friendly", "sustainable"];
   const PIN = {
     pasta: { b: "Campo Alto", c: "#4A8C5C", pr: 2.95, d: [92, 81, 88, 74] }, oranges: { b: "Sicilia Viva", c: "#B9821B", pr: 3.95, d: [88, 84, 98, 78] }, apples: { b: "Seeblick", c: "#4A8C5C", pr: 3.4, d: [90, 88, 99, 96] },
     oliveoil: { b: "Olio Sereno", c: "#5F7A35", pr: 9.8, d: [94, 92, 85, 81] }, tomatoes: { b: "Rheinfeld", c: "#4A8C5C", pr: 4.2, d: [90, 74, 98, 97] }, milk: { b: "Alpe Säntis", c: "#3A5FA0", pr: 1.85, d: [74, 66, 90, 92] },

@@ -273,6 +273,7 @@
   .co2 { padding: 15px 16px 14px; margin: 0 0 24px; text-align: center; } .co2.left { text-align: left; margin: 0; }
   .co2-h { font-size: 13px; line-height: 1.3; color: var(--ink2); letter-spacing: 0; }
   .co2-n { margin-top: 3px; font-size: 15px; font-weight: 600; color: var(--ink2); } .co2-n b { font: 700 34px/1.05 var(--num); letter-spacing: -.02em; color: var(--ink); font-variant-numeric: tabular-nums; margin-right: 4px; }
+  .co2-n.chf b { margin: 0; } .co2 + .co2 { margin-top: -12px; }
   .co2-add { display: inline-block; vertical-align: 6px; margin-left: 8px; padding: 5px 9px; border-radius: 12px; background: var(--soft); color: var(--blue); font-size: 13px; font-weight: 600; } .co2-add:empty { display: none; }
   .co2-road { --p: 0; --s: 56px; position: relative; height: var(--s); margin-top: 10px; } /* the vehicle is the bar's tip: the fill runs into its back */
   .co2-bar { position: absolute; left: 0; width: calc(100% - var(--s) * .65); top: 50%; height: 10px; margin-top: -5px; } .co2-bar.boing { animation: co2boing .6s var(--pop); }
@@ -436,6 +437,7 @@
     <span class="gain" id="gain"></span>
     <div class="won" id="won"></div>
     <div class="group co2" id="doneCo2" hidden></div>
+    <div class="group co2" id="doneChf" hidden></div>
     <div class="acts"><button class="go wide" id="eatBtn">What do you want to eat?</button><button class="btn" id="dropList">Delete this list</button></div>
     <p class="note" id="doneNote">Illustrative data, not measured.</p>
   </div>
@@ -487,7 +489,7 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="food-art.js?v=38"></script>
-<script src="food-data.js?v=37"></script>
+<script src="food-data.js?v=38"></script>
 <script src="food-meals.js?v=37"></script>
 <script src="food-dishes.js?v=37"></script>
 <script>
@@ -546,7 +548,7 @@ const START = () => [
   { id: "l", t: dayOf(ago2(3)) + "’s list", w: ["bread", "eggs", "milk", "gruyère", "potatoes", "carrots", "smoothie", "chocolate"], shopped: true, boughtAt: ago2(3) },
   { id: "e", t: "Raclette evening", w: ["raclette", "potatoes", "gherkins", "white wine"], shopped: true, eaten: true, boughtAt: ago2(5) },
 ];
-const st = { shop: "nm", cur: null, lists: START(), pick: {}, care: POINT(), ticked: new Set(), trip: null, you: null, trail: null, moved: {}, last: null, weekDone: false, meal: null, co2: 0 };
+const st = { shop: "nm", cur: null, lists: START(), pick: {}, care: POINT(), ticked: new Set(), trip: null, you: null, trail: null, moved: {}, last: null, weekDone: false, meal: null, co2: 0, chf: 0 };
 const hist = ["lists"];
 let playing = false;
 const curList = () => st.lists.find((l) => l.id === st.cur);
@@ -967,7 +969,7 @@ function drawOthers() {
   const cells = list.map((p, i) => `<span class="${i ? (i < k ? "near" : "") : "best"}" style="animation-delay:${i * 45}ms">${v[i]}</span>`);
   $("oRank").innerHTML = `<div class="rank"><h3>${k > 1 ? `<em class="blue">Top ${k}</em>: pick the one you like` : `<em class="blue">Clear best</em>${on}`}</h3><p>${k > 1 ? `Within ${SAME} points of each other${on}, so virtually the same for the planet.` : `The next one is more than ${SAME} points lower.`}</p>
     <div class="strip${k > 1 ? " banded" : ""}">${k > 1 ? `<div class="band" style="flex:${k}">${cells.slice(0, k).join("")}</div>${cells.slice(k).join("")}` : cells.join("")}</div><div class="strip-l">${k > 1 ? `<span class="bl">virtually the same</span>` : `<span>best</span>`}<span>${list.length} on this shelf</span></div></div>`;
-  $("oBody").innerHTML = list.map((p, i) => `<button class="opt" data-p="${p.id}" data-k="${p.id}">${pack(p)}<span class="tx"><b>${esc(p.b)} · ${esc(p.n)}</b><small>${p.pk} · ${chf(p.pr)}</small>${p === r.pick ? `<em>${check}${r.own ? "Your pick" : "Point’s pick"}</em>` : ""}</span><span class="num${i < k ? " bl" : ""}">${v[i]}</span></button>`).join("");
+  $("oBody").innerHTML = list.map((p, i) => `<button class="opt" data-p="${p.id}" data-k="${p.id}">${pack(p)}<span class="tx"><b>${esc(p.b)} · ${esc(p.n)}</b><small>${p.pk} · ${chf(p.pr)}</small>${p.claim ? `<small>${claimTx(p)}</small>` : ""}${p === r.pick ? `<em>${check}${r.own ? "Your pick" : "Point’s pick"}</em>` : ""}</span><span class="num${i < k ? " bl" : ""}">${v[i]}</span></button>`).join("");
 }
 $("oBody").addEventListener("click", (e) => { const b = e.target.closest("[data-p]"); if (b) choose(b.dataset.p); });
 function choose(pid) {
@@ -1319,8 +1321,8 @@ function finish() { // what you did not find waits on a new list
   const l = curList(); if (!l || $("done").classList.contains("on")) return; const ws = words(l), rest = st.ticked.size && !l.recipe ? ws.filter((w, i) => !st.ticked.has(i) && !direct(l, w)) : [];
   if (rest.length) { l.w = ws.filter((w, i) => st.ticked.has(i) || direct(l, w)); st.ticked = new Set(l.w.map((_, i) => i)); st.lists.unshift({ id: "n" + Date.now(), t: "Still to buy", w: rest, used: Date.now(), ...(l.share ? { share: l.share, by: { ...l.by } } : {}) }); }
   l.rest = rest; l.shopped = true; l.boughtAt = l.used = Date.now(); st.trip = null;
-  const bw = words(l), anyT = bw.some((w, i) => st.ticked.has(i)), kg = co2Shop(l, bw.filter((w, i) => !anyT || st.ticked.has(i))); // what was bought, as on the done screen
-  l.co2 = { from: co2Now(), kg, shown: false }; st.co2 = (st.co2 || 0) + kg; show("done");
+  const bw = words(l), anyT = bw.some((w, i) => st.ticked.has(i)), bought = bw.filter((w, i) => !anyT || st.ticked.has(i)), kg = co2Shop(l, bought), fr = chfShop(l, bought); // what was bought, as on the done screen
+  l.co2 = { from: co2Now(), kg, shown: false }; st.co2 = (st.co2 || 0) + kg; l.chf = { from: chfNow(), v: fr, shown: false }; st.chf = (st.chf || 0) + fr; show("done");
 }
 let lock = null; // the screen stays on while you shop
 async function awake(on) { try { if (on && !lock && navigator.wakeLock) { lock = await navigator.wakeLock.request("screen"); lock.addEventListener("release", () => (lock = null)); } else if (!on && lock) { const k = lock; lock = null; await k.release(); } } catch (e) {} }
@@ -1333,6 +1335,7 @@ function renderDone() {
   gameAfterShop(l, items, got, b); $("won").innerHTML = (l.won || []).map(([i, t], k) => `<span style="animation-delay:${l.seen ? 0 : 1.5 + k * 0.3}s${l.seen ? ";animation-duration:0s" : ""}">${i}${t}</span>`).join("");
   $("doneNote").textContent = (l.rest && l.rest.length ? `${cap(joinAnd(l.rest))} ${l.rest.length > 1 ? "wait" : "waits"} on a new list. ` : "") + "Illustrative data, not measured.";
   setTimeout(() => fillRing($("bigRing"), l.seen ? 1 : 1400), l.seen ? 0 : 450); setTimeout(() => (l.seen = true), 1900); // the score counts up once, not again when you come back
+  const mc = $("doneChf"), m = l.chf; mc.hidden = !m; if (m) { mc.innerHTML = chfCard("Money saved with Point"); const still = m.shown || reduced; m.shown = true; chfPaint(mc, still ? m.from + m.v : m.from, Math.abs(m.v) < 0.005 ? "" : signedChf(m.v) + " this shop"); if (!still) { mc.classList.add("co2-pre"); setTimeout(() => chfPlay(mc, m.from, m.from + m.v), 2300); } }
   const cc = $("doneCo2"), k = l.co2, tok = (cc.dataset.r = String(Math.random())); cc.hidden = !k; if (!k) return; // then the CO₂ it saved drives along, also once
   cc.innerHTML = co2Card("CO₂ saved with Point"); cc.classList.remove("co2-pre", "co2-run", "co2-swap"); cc.querySelector(".co2-add").textContent = signedKg(k.kg) + " this shop";
   if (k.shown || reduced) return co2Paint(cc, k.from + k.kg); k.shown = true; co2Paint(cc, k.from); cc.classList.add("co2-pre"); setTimeout(() => cc.dataset.r === tok && co2Play(cc, k.from, k.from + k.kg), 1900);
@@ -1360,7 +1363,7 @@ function openScanResult(s, p) { // where it ranks on this shelf, and the best on
   const f = Food.FOODS[s.id], list = Food.shelf(f).slice().sort((a, b) => score(b) - score(a)), n = list.length, k = list.indexOf(p), v = score(p), what = low(f.name), near = list.filter((x) => score(x) >= score(list[0]) - SAME).length;
   const row = (x) => `<div class="opt">${pack(x)}<span class="tx"><b>${esc(x.b)} · ${esc(x.n)}</b><small>${x.pk} · ${chf(x.pr)} · ${x.h}</small></span><span class="num bl">${score(x)}</span><button class="addb" data-take="${x.id}">Add</button></div>`;
   $("srBody").innerHTML = `<div class="pitem" style="margin-bottom:14px">${pack(p).replace('"pk"', '"pk" style="width:84px;height:105px"')}<div class="tx"><div class="brand">${esc(p.b)}</div><h3 style="font-size:20px">${esc(p.n)}</h3><p>${p.pk} · ${chf(p.pr)}</p><div class="ean">${s.ean}</div></div><div class="sring">${sring(v, 58)}</div></div>
-    <div class="rank"><h3>${k ? `<em>${ord(k + 1)}</em> of ${n} ${what} in this shop` : `<em>The best</em> of ${n} ${what} here`}</h3><p>${k ? `${k} ${k === 1 ? "scores" : "score"} higher on the same shelf.` : "Nothing on this shelf scores higher."}</p>
+    <div class="rank"><h3>${k ? `<em>${ord(k + 1)}</em> of ${n} ${what} in this shop` : `<em>The best</em> of ${n} ${what} here`}</h3><p>${k ? `${k} ${k === 1 ? "scores" : "score"} higher on the same shelf.` : "Nothing on this shelf scores higher."}${p.claim ? `<br>It says “${p.claim}” without proof${p.pr > list[0].pr ? `, and costs ${chf(p.pr - list[0].pr)} more than the best one` : ""}.` : ""}</p>
     <div class="strip${n > 7 ? " many" : ""}">${list.map((x, i) => `<span class="${i === k ? "me" : i ? "" : "best"}" style="animation-delay:${i * 45}ms">${score(x)}</span>`).join("")}</div><div class="strip-l"><span>best</span><span>${n} on this shelf</span></div></div>
     ${k ? `<div class="sec" style="margin:18px 2px 4px">Better on this shelf</div>${list.slice(0, Math.min(k, 3)).map(row).join("")}` : ""}
     <div class="sticky">${k ? `<button class="btn" data-take="${p.id}">Add this one · ${v}</button><button class="go" data-take="${list[0].id}">Add the best · ${score(list[0])}</button>` : `<button class="go" style="grid-column:1/-1" data-take="${p.id}">Add it · ${v}</button>`}</div>`;
@@ -1686,6 +1689,16 @@ const TRIPS = [
   { k: "road", b: "Zurich road trip", i: '<rect x="6" y="2.5" width="9" height="3" rx="1.2"/><path d="M4.6 18H3.5A1.5 1.5 0 0 1 2 16.5V7.5A1.5 1.5 0 0 1 3.5 6h12.6c.6 0 1.1.3 1.4.8l2.9 4.7 1 .5c.4.3.6.7.6 1.2v3.3a1.5 1.5 0 0 1-1.5 1.5h-1.1M9.4 18h5.2"/><circle cx="7" cy="18" r="2.4"/><circle cx="17" cy="18" r="2.4"/><path d="M2 11.5h18.2M9 6v5.5M14 6v5.5"/>', t: "road trip to Zurich and back", s: "170 km from St. Gallen", km: 170, f: 0.17048 },
   { k: "plane", b: "Barcelona flight", i: '<path d="M17.5 10H6.3L4 5.5H2.2l1.2 9h14.1c2.5 0 4.5-1 4.5-2.25S20 10 17.5 10z"/><path d="M14 14.5l-4.8 5H7l2.5-5M13.5 10l-3.3-3.5H8.2L10 10"/>', t: "flight to Barcelona", pl: "flights to Barcelona", s: "926 km from Zurich", km: 857 * 1.08, f: 0.15102 },
 ].map((x) => ({ ...x, kg: x.km * x.f }));
+// Money saved: what the greenwashed alternative on the same shelf (it calls itself green and shows no proof) would have cost, minus what was bought.
+// A shelf without one counts nothing; if what you bought costs more, it counts against you. Illustrative prices, see food-data.js
+const CHF_PAST = 15.2, chfNow = () => CHF_PAST + (st.chf || 0), signedChf = (v) => (v < -0.004 ? "−" : "+") + Math.abs(v).toFixed(2), claimTx = (p) => `Says “${p.claim}”, no proof`; // the past: about nine weekly shops
+const chfShop = (l, ws) => ws.reduce((t, w) => { if (direct(l, w)) return t; const r = resolve(w), q = none(r.f) ? null : Food.shelf(Food.FOODS[r.cat] || r.f).find((x) => x.claim); return q ? t + q.pr - r.pick.pr : t; }, 0);
+const chfCard = (head) => `<p class="co2-h">${head}</p><div class="co2-n chf">CHF <b></b><span class="co2-add"></span></div><p class="co2-cap">against the greenwashed alternative</p>`;
+function chfPaint(el, v, add) { el.querySelector(".co2-n b").textContent = Math.max(0, v).toFixed(2); if (add !== undefined) el.querySelector(".co2-add").textContent = add; }
+function chfPlay(el, from, to) { // counts up once, like the CO₂ above it
+  if (!el.isConnected) return; el.classList.remove("co2-pre"); const add = el.querySelector(".co2-add"), b = el.querySelector(".co2-n b"), t0 = performance.now();
+  add.classList.add("pop"); b.classList.add("bump"); (function f(t) { const k = Math.min(1, Math.max(0, (t - t0) / 900)); chfPaint(el, from + (to - from) * (1 - Math.pow(1 - k, 3))); if (k < 1 && b.isConnected) requestAnimationFrame(f); })(t0);
+}
 const CO2_PAST = 28.6; // illustrative: what Elisa's shops with Point saved before today, about 3 kg a week
 const co2Now = () => CO2_PAST + (st.co2 || 0), signedKg = (v) => (v < 0 ? "−" : "+") + Math.abs(v).toFixed(1) + " kg", kgTxt = (v) => (v < 10 ? v.toFixed(1) : Math.round(v)) + " kg";
 function co2Level(kg) { // the first trip not saved yet; past the last one, the flights add up
@@ -1767,12 +1780,14 @@ function renderYou() {
     <div class="group"><button class="srow" data-care><span class="tx"><b>What matters to you</b><small>${same() ? "Point’s weights" : up.length ? cap(joinAnd(up)) + (up.length > 1 || /[^s]s$/.test(up[0]) ? " count more" : " counts more") : "Your own weights"}</small></span>${chev}</button></div>
     <h2 class="h2">CO₂ saved</h2><div class="group co2 left" id="youCo2">${co2Card("Since you started with Point")}</div>
     <p class="cap g-cap">Point’s picks against the average product on the same shelf. Food: Agribalyse 3.2. Trips: UK government factors (DESNZ 2022) via Our World in Data; road distances from OpenStreetMap.</p>
+    <h2 class="h2">Money saved</h2><div class="group co2 left" id="youChf">${chfCard("Since you started with Point")}</div>
+    <p class="cap g-cap">Point’s picks against the product on the same shelf that calls itself green without proof. Prices are illustrative: it costs about 8% more, as foods with green claims do in a US study of 210,515 launches.</p>
     <h2 class="h2">Leaderboard</h2><div class="g-seg" role="tablist">${[["friends", "Friends"], ["teams", "Campus Cup"], ["cities", "Cities"]].map(([k, t]) => `<button role="tab" data-lb="${k}" aria-selected="${GM.tab === k}">${t}</button>`).join("")}</div><div class="group g-lb">${lbRows()}</div><p class="cap g-cap">Points gained on your own usual basket this week.</p>
     <div class="group g-lb" style="margin-top:14px">${GM.posts.map((p, i) => `<div class="g-row"><i class="av lg" style="background:${p.c}">${p.n[0]}</i><div class="tx wrap"><b>${p.n}</b> ${p.txt}<small>${p.t}</small></div>${kudoBtn("p" + i, p.k)}</div>`).join("")}</div>
     <h2 class="h2">December challenge</h2><div class="group g-pad g-chal"><h3>Pasta month</h3><p class="cap">Pick one of the best pastas on the shelf, three times.</p><div class="g-prog"><i style="width:${pct}%"></i></div><small>${GM.chal.done >= GM.chal.goal ? "Done. You earned Pasta pro" : `${GM.chal.done} of ${GM.chal.goal}`}</small></div>
     <h2 class="h2">Basket score</h2><div class="group g-pad"><p class="cap">Up ${latest - GM.weeks[0]} points since ${dmy(weekStart(7))}</p><div class="g-bars">${bars}</div></div>
     <h2 class="h2">Badges</h2><div class="group g-pad g-badges">${BADGES.map((b) => `<div class="g-badge${b.ok() ? "" : " locked"}"><div class="g-medal"><svg viewBox="0 0 24 24">${b.i}</svg></div><b>${b.n}</b>${gVal(b.d)}</div>`).join("")}</div><p class="note">Illustrative data, not measured.</p><button class="quiet" id="overBtn">Start this demo over</button>`;
-  $("overBtn").onclick = startOver; const yc = $("youCo2"); co2Paint(yc, kgNow); yc.querySelector(".co2-add").textContent = st.co2 ? signedKg(st.co2) + " today" : "";
+  $("overBtn").onclick = startOver; const yc = $("youCo2"); chfPaint($("youChf"), chfNow(), Math.abs(st.chf || 0) < 0.005 ? "" : signedChf(st.chf) + " today"); co2Paint(yc, kgNow); yc.querySelector(".co2-add").textContent = st.co2 ? signedKg(st.co2) + " today" : "";
 }
 $("you").addEventListener("click", (e) => {
   const t = e.target.closest("[data-lb]"), k = e.target.closest("[data-kudo]"), sc = document.querySelector("#you .scroll"), y = sc.scrollTop; if (!t && !k) return;
@@ -1801,7 +1816,7 @@ const enter = (el) => el.dispatchEvent(new KeyboardEvent("keydown", { key: "Ente
 const scrollTo2 = (el, box) => box.scrollTo({ top: box.scrollTop + el.getBoundingClientRect().top - box.getBoundingClientRect().top - 120, behavior: "smooth" });
 function fresh() { // everything as it was at the beginning
   closeSheets(); closeStory(); missClose(false, true); outro.classList.remove("on"); toastEl.classList.remove("on"); scanTok++; find.value = $("dietFind").value = "";
-  Object.assign(st, { shop: "nm", pick: {}, care: POINT(), ticked: new Set(), trip: null, you: null, trail: null, moved: {}, sect: null, weekDone: false, last: null, meal: null, eat: 2, co2: 0, lists: START() }); Object.assign(GM, { tab: "friends", chal: { done: 2, goal: 3 }, kudos: new Set(), fresh: null });
+  Object.assign(st, { shop: "nm", pick: {}, care: POINT(), ticked: new Set(), trip: null, you: null, trail: null, moved: {}, sect: null, weekDone: false, last: null, meal: null, eat: 2, co2: 0, chf: 0, lists: START() }); Object.assign(GM, { tab: "friends", chal: { done: 2, goal: 3 }, kudos: new Set(), fresh: null });
 }
 function resetDemo() { fresh(); st.shop = "si"; st.lists = st.lists.filter((l) => l.id !== "w"); home(true); }
 // Each step ends on a screen worth talking about. The pause after it is the auto-play dwell.
@@ -1861,7 +1876,7 @@ addEventListener("message", (e) => { if (e.data === "demo") demo(); if (e.data =
 
 // ===================== Start =====================
 // On a phone, a list you are writing survives a closed tab (only on that phone, only until the browser is closed).
-const SAVE = "point-demo-33", KEEP = ["shop", "cur", "lists", "pick", "care", "trip", "you", "last", "weekDone", "meal", "eat", "co2"];
+const SAVE = "point-demo-33", KEEP = ["shop", "cur", "lists", "pick", "care", "trip", "you", "last", "weekDone", "meal", "eat", "co2", "chf"];
 function save() { if (!PHONE || playing) return; try { sessionStorage.setItem(SAVE, JSON.stringify({ ...Object.fromEntries(KEEP.map((k) => [k, st[k]])), ticked: [...st.ticked], screen: document.body.dataset.screen })); } catch (e) {} }
 addEventListener("pagehide", save); document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && save());
 function startOver() { try { sessionStorage.removeItem(SAVE); } catch (e) {} fresh(); home(); say("Started over"); }
