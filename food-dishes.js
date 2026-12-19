@@ -334,6 +334,22 @@
       + place([[s.cx - 10, s.y - 78, 0, 1.8, rasp(rb)], [s.cx + 14, s.y - 74, 0, 1.6, blue(bb)], [s.cx + 2, s.y - 84, -20, 1.4, leaf(mint)], [s.cx - 2, s.y - 82, -150, 1.3, leaf(mint)], [s.cx + 56, s.y - 36, 0, 1.6, blue(bb)], [s.cx - 64, s.y - 34, 0, 1.7, rasp(rb)]]));
   };
 
+  D.jar = (k) => { // a glass jar full of sprouts, a cloth over it: broccoli on white stems, radish on pink ones
+    const r = rng("jar"), lf = [k.lin([[0, "#A9DC78"], [1, "#4F9A3A"]], 0, 0, 1, 1), k.lin([[0, "#8CCB62"], [1, "#357E30"]], 0, 0, 1, 1)], stem = ["#F6FAE4", "#E4EFC4", "#F0A9C4"], sd = ball(k, ["#A8784A", "#6E4526", "#432612"]);
+    const cloth = k.lin([[0, "#FFFFFF"], [0.55, "#F3EEE4"], [1, "#D9CFBF"]], 0, 0, 1, 1), inside = k.clip("M122 74C122 64 130 60 140 60H220C230 60 238 64 238 74V190C238 202 230 208 218 208H142C130 208 122 202 122 190Z");
+    let roots = "", grow = []; for (let i = 0; i < 46; i++) roots += line(`M${n1(124 + r() * 112)} ${n1(176 + r() * 30)}q${n1(-12 + r() * 24)} ${n1(-8 + r() * 10)} ${n1(-16 + r() * 32)} ${n1(-4 + r() * 10)}`, i % 5 ? "#F7F9EA" : "#F3C3D5", 2.2, op(0.9));
+    for (let i = 0; i < 64; i++) { const x = 128 + r() * 104, top = 76 + Math.pow(r(), 0.8) * 92; grow.push([top, x, x + (r() - 0.5) * 20, r() * 50 - 25, 0.78 + r() * 0.34, i % 4 === 0 ? 2 : i % 2, i % 2]); }
+    const tuft = grow.sort((a, b) => a[0] - b[0]).map(([y, x, x0, a, z, c, g]) => line(`M${n1(x0)} 200Q${n1(x0 + (x - x0) * 0.2)} ${n1((y + 200) / 2)} ${n1(x)} ${n1(y)}`, stem[c], 2.6) + at(x, y, a, z, P("M0 1C-2-8-12-11-14-5C-15 1-6 3 0 1Z", lf[g]) + P("M0 1C2-8 12-11 14-5C15 1 6 3 0 1Z", lf[1 - g]) + line("M-3-1.6C-6-4-9-4.6-11-4", "#fff", 1, op(0.45)))).join("");
+    let spill = ""; [[62, 206], [74, 212], [86, 205], [98, 213], [270, 212], [284, 206], [296, 213], [80, 218], [278, 219]].forEach(([x, y]) => { spill += E(x + 1, y + 3.4, 4.4, 1.4, k.ink, op(0.22)) + C(x, y, 3.8, sd) + E(x - 1.2, y - 1.4, 1.3, 0.8, "#fff", op(0.5)); });
+    return shade(k, 180, 212, 86, 10, 0.4) + P("M122 74C122 64 130 60 140 60H220C230 60 238 64 238 74V190C238 202 230 208 218 208H142C130 208 122 202 122 190Z", "#EDF7EE", op(0.75))
+      + `<g clip-path="${inside}">${roots}${tuft}</g>`
+      + P("M122 74C122 64 130 60 140 60H220C230 60 238 64 238 74V190C238 202 230 208 218 208H142C130 208 122 202 122 190Z", k.lin([[0, "#fff", 0.6], [0.14, "#fff", 0.12], [0.8, "#fff", 0.04], [1, "#fff", 0.42]], 0, 0, 1, 0))
+      + glassy(132, 82, 132, 178, 5, 0.6) + line("M229 92V150", "#fff", 2.4, op(0.5)) + line("M134 203C160 207 200 207 226 203", "#fff", 2, op(0.6))
+      + P("M128 44C128 34 146 28 180 28S232 34 232 44C236 52 240 62 243 74C236 71 232 79 225 75C219 72 214 80 207 76C200 73 196 81 188 77C181 74 176 81 169 77C162 74 156 80 150 76C143 73 138 79 131 75C126 73 122 76 117 74C120 62 124 52 128 44Z", cloth)
+      + P("M130 45C130 37 150 32 180 32S230 37 230 45C230 50 208 53 180 53S130 50 130 45Z", "#fff", op(0.55)) + line("M128 56C142 62 218 62 232 56", "#4C7C2E", 4) + line("M130 55C144 60 190 61 206 60", "#fff", 1.2, op(0.45))
+      + line("M150 62L147 72M172 64L170 74M196 64L198 73M218 61L222 70", "#B9AD98", 1.4, op(0.6)) + spill;
+  };
+
   // svg(id, box, o): o.tint is the recipe's colour (y g r b o v); o.small draws the pancakes on a smaller plate, for the square picture of their list
   root.Dishes = { svg(id, box = "0 0 360 230", o = {}) { const k = kit(), t = TINT[o.tint] ? o.tint : "y", f = D[id]; k.ink = INK[t]; const bg = back(k, t), body = f ? f(k, o) : ""; return `<svg viewBox="${box}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${k.defs()}${bg}${body}</svg>`; }, has: (id) => !!D[id] };
 })(typeof window !== "undefined" ? window : globalThis);

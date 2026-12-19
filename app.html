@@ -488,10 +488,10 @@
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="food-art.js?v=38"></script>
-<script src="food-data.js?v=38"></script>
-<script src="food-meals.js?v=37"></script>
-<script src="food-dishes.js?v=37"></script>
+<script src="food-art.js?v=39"></script>
+<script src="food-data.js?v=39"></script>
+<script src="food-meals.js?v=38"></script>
+<script src="food-dishes.js?v=38"></script>
 <script>
 // ===================== Shops (real Migros supermarkets in St. Gallen, filialen.migros.ch, checked 6 Nov 2026) =====================
 const SHOPS = [
@@ -515,11 +515,13 @@ const PASTA = new Set(["pasta", "spaghetti", "linguine", "penne", "rigatoni", "f
 // The recipe Point suggests as a list of its own. amt = [amount for one batch, in the pack's unit]. Illustrative.
 const RECIPES = {
   pancakes: {
-    t: "Oat pancakes", serves: "For 2", makes: 8, unit: "pancakes", swaps: [["eggs", "banana"], ["cow’s milk", "oat drink"]],
+    t: "Oat pancakes", serves: "For 2", makes: 8, unit: "pancakes", per: "a portion", swaps: [["eggs", "banana"], ["cow’s milk", "oat drink"]],
     amt: { oatdrink: [250, "250 ml"], oatflour: [120, "120 g"], bananas: [2, "2 bananas"], bakingsoda: [3, "½ tsp"], bakingpowder: [5, "1 tsp"], yoghurt: [150, "150 g"], proteinpowder: [30, "30 g"] },
   },
   // against cosmetic standards: the pumpkins shops turn away for their looks (the pancakes answer dietary standards)
-  soup: { t: "“Ugly” pumpkin soup", serves: "For 4", makes: 4, unit: "bowls", swaps: [["perfect pumpkins", "“ugly” pumpkins"], ["cream", "red lentils"]], amt: {} },
+  soup: { t: "“Ugly” pumpkin soup", serves: "For 4", makes: 4, unit: "bowls", per: "a bowl", swaps: [["perfect pumpkins", "“ugly” pumpkins"], ["cream", "red lentils"]], amt: {} },
+  // grown at home: two spoons of seeds (20 g) become about 90 g of sprouts (4.5 times their weight). In the shop, 90 g cost CHF 6.65 (Coop, 40 g for CHF 2.95, seen on 19 December 2026)
+  jar: { t: "Sprouts in a jar", serves: "1 jar", makes: 5, unit: "days", per: "a jar", shop: 6.65, swaps: [], amt: { broccoliseeds: [10, "1 tbsp"], radishseeds: [10, "1 tbsp"] } },
 };
 // The family that shares a list. Everyone can add and tick; changes appear on every phone at once.
 const FAM = { me: { n: "Elisa", c: "#1F6BFF", r: "you" }, ma: { n: "Marco", c: "#7B5CFF", r: "partner" }, so: { n: "Sofia", c: "#2A9FD8", r: "daughter, 15" } };
@@ -545,6 +547,7 @@ const START = () => [
   // Suggested by Point: a sustainable recipe, written as a list like any other
   { id: "r", t: "Oat pancakes", w: ["oat milk", "oat flour", "bananas", "baking soda", "baking powder", "yoghurt", "vanilla protein powder"], recipe: "pancakes", shopped: true, boughtAt: ago2(7) },
   { id: "u", t: "“Ugly” pumpkin soup", w: ["pumpkin", "red lentils", "onions", "ginger", "pumpkin seeds"], recipe: "soup", direct: { pumpkin: "Pumpkin (ugly)" } },
+  { id: "j", t: "Sprouts in a jar", w: ["broccoli seeds", "radish seeds"], recipe: "jar" },
   { id: "l", t: dayOf(ago2(3)) + "’s list", w: ["bread", "eggs", "milk", "gruyère", "potatoes", "carrots", "smoothie", "chocolate"], shopped: true, boughtAt: ago2(3) },
   { id: "e", t: "Raclette evening", w: ["raclette", "potatoes", "gherkins", "white wine"], shopped: true, eaten: true, boughtAt: ago2(5) },
 ];
@@ -705,7 +708,7 @@ function renderLists() {
   st.cur = out = grab = land = null; updateMe();
   st.lists = st.lists.filter((l) => words(l).length); // an empty note leaves no trace
   const q = norm(find.value), hit = (l) => !q || norm(titleOf(l)).includes(q) || words(l).some((w) => norm(w).includes(q)); $("findClr").hidden = !find.value;
-  const row = (l) => `<div class="swp" data-k="${l.id}"><button class="lrow${l.recipe ? " rec" : ""}" data-list="${l.id}">${l.recipe ? `<span class="art">${recipeArt(l.recipe)}</span>` : ""}<span class="tx"><b>${esc(titleOf(l))}</b><small>${st.trip === l.id && !l.shopped ? `<span class="link">In the shop now</span>` : l.recipe ? `${words(l).length} ingredients` : esc(words(l).join(", "))}</small>${fam(l) ? `<span class="fam">${avs(fam(l))}${allFam(l) ? "Family" : ""}</span>` : ""}</span>${bd(basket(l))}${chev}</button><button class="sa pnb" data-pin="${l.id}"><i>${tackI(l.pin)}</i>${l.pin ? "Unpin" : "Pin"}</button><button class="sa del" data-del="${l.id}"><i>${binI}</i>Delete</button></div>`;
+  const row = (l) => `<div class="swp" data-k="${l.id}"><button class="lrow${l.recipe ? " rec" : ""}" data-list="${l.id}">${l.recipe ? `<span class="art">${recipeArt(l.recipe)}</span>` : ""}<span class="tx"><b>${esc(titleOf(l))}</b><small>${st.trip === l.id && !l.shopped ? `<span class="link">In the shop now</span>` : l.recipe ? `${chf(costEach(l))} ${RECIPES[l.recipe].per}` : esc(words(l).join(", "))}</small>${fam(l) ? `<span class="fam">${avs(fam(l))}${allFam(l) ? "Family" : ""}</span>` : ""}</span>${bd(basket(l))}${chev}</button><button class="sa pnb" data-pin="${l.id}"><i>${tackI(l.pin)}</i>${l.pin ? "Unpin" : "Pin"}</button><button class="sa del" data-del="${l.id}"><i>${binI}</i>Delete</button></div>`;
   const d0 = dayStart(), today2 = (l) => !l.recipe && lastUse(l) >= d0, all = st.lists.filter((l) => !l.gone && hit(l)).sort((a, b) => lastUse(b) - lastUse(a)), group = (t, is, keep) => { const a = all.filter((l) => (is ? !l.pin && is(l) : l.pin)); if (keep) a.sort((x, y) => st.lists.indexOf(x) - st.lists.indexOf(y)); return a.length ? `<div class="sec" data-k="${t}">${t}</div><div class="group ls">${a.map(row).join("")}</div>` : ""; };
   // the search also answers for any product: its score, and a plus
   const to = st.lists.find(todo), found = q.length > 1 ? Food.suggest(find.value, [], 3) : [];
@@ -848,8 +851,8 @@ function renderHead(l) {
   const ws = words(l), busy = st.trip === l.id && st.ticked.size && !l.shopped, c = coverage(l); let h = "";
   if (l.recipe) { // a recipe is a list of its own: shop it on its own, again whenever you like
     const R = RECIPES[l.recipe], bt = batches(l);
-    h = `<button class="rhead" data-meal="${l.recipe}"><span class="rpic">${recipeArt(l.recipe)}</span><span class="tx"><em>Suggested by Point</em><b>How to make it</b><small>${R.serves} · ${R.makes} ${R.unit}</small></span>${chev}</button>
-      <div class="hs swaps">${R.swaps.map(([a, b]) => `<span class="swap"><s>${a}</s> ${b}</span>`).join("")}${bt ? `<span class="swap">One shop makes it ${bt.m} times</span>` : ""}</div>`;
+    h = `<button class="rhead" data-meal="${l.recipe}"><span class="rpic">${recipeArt(l.recipe)}</span><span class="tx"><em>Suggested by Point</em><b>How to ${l.recipe === "jar" ? "grow" : "make"} it</b><small>${R.serves} · ${R.makes} ${R.unit}</small></span>${chev}</button>
+      <div class="hs swaps">${R.shop ? `<span class="swap"><s>${chf(R.shop)} in the shop</s> ${chf(costEach(l))} in a jar</span>` : `<span class="swap">${chf(costEach(l))} ${R.per}</span>`}${R.swaps.map(([a, b]) => `<span class="swap"><s>${a}</s> ${b}</span>`).join("")}${bt ? `<span class="swap">One shop makes it ${bt.m} times</span>` : ""}</div>`;
   }
   if (ws.length) h += `<button class="place" data-shopbtn aria-label="${esc(shop().n)}, choose another shop">${pin}${esc(shop().n)}</button>`;
   $("listHead").innerHTML = h;
@@ -911,6 +914,14 @@ function removeItem(i) { const w = words(curList())[i]; closeSheets(); wipe(docu
 
 // ===================== The recipe list: how long one shop lasts =====================
 function packTimes(l, r) { const a = l.recipe && RECIPES[l.recipe].amt[r.cat]; return a && r.pick.qty ? Math.floor(r.pick.qty / a[0] + 1e-9) : null; }
+// What one portion of a suggestion costs: each item's share of the pack Point picked (a spoon of seeds is 10 g, of powder 5 g). Illustrative prices
+const SPOON = { tbsp: 0.01, tsp: 0.005 };
+function costEach(l) {
+  const need = mealOf(l.recipe).need, sum = words(l).reduce((t, w) => {
+    const r = resolve(w), n = need.find(([alt]) => alt.split("|").some((k) => fits(r.f, k))), pk = packKg(r.f); if (!n || !pk) return t;
+    const [, q, u] = n, kg = u === "g" || u === "ml" ? q / 1000 : SPOON[u] ? q * SPOON[u] : q * (PIECE[base(r.f)] || PIECE[r.f.diet] || 0.1); return t + (r.pick.pr * kg) / pk;
+  }, 0); return Math.round(sum * 20) / 20;
+}
 function batches(l) {
   const per = words(l).map((w) => ({ w, n: packTimes(l, resolve(w)) })).filter((x) => x.n !== null); if (!per.length) return null;
   const m = Math.min(...per.map((x) => x.n)); return { m, first: per.filter((x) => x.n === m).map((x) => x.w) };
@@ -1482,15 +1493,15 @@ function sideOf(c, home) { // what else is good with it, and how much
   for (const d of k) { const x = home.filter((y) => (y.f.diet === d || (d === "fruit" && y.f.diet === "berry")) && !used.has(base(y.f)) && (d !== "sweet" || /chocolate/.test(base(y.f)))).sort((a, b) => (base(b.f) === "smoothie") - (base(a.f) === "smoothie"))[0]; if (x) { const [t, p] = WITH[d], f = low(x.f.name), g = (s) => s.replace("{f}", f).replace("{m}", c.m.id === "pancakes" ? "pancakes" : c.m.m === "b" ? "breakfast" : "dinner"); return { x, d, t: cap(g(t)), p: g(p) }; } }
 }
 function renderMeal() {
-  const m = mealOf(); if (!m) return show("diet", false, true); const home = pantry(), c = cook(m, home), n = st.eat || (st.eat = 2), w = sideOf(c, home);
+  const m = mealOf(); if (!m) return show("diet", false, true); const home = pantry(), c = cook(m, home), grow = m.m === "g", n = grow ? 1 : st.eat || (st.eat = 2), w = sideOf(c, home); $("plateBtn").lastChild.textContent = grow ? "Share your jar" : "Share your plate";
   $("mealTt").textContent = c.t;
-  $("mealBody").innerHTML = `<div class="mhero">${dish(c)}</div><div class="mtop"><div><h1>${esc(c.t)}</h1><p>${m.min} minutes</p></div><div class="sring">${sring(c.s, 64)}</div></div>
-    <div class="step2"><span>For ${n} ${n === 1 ? "person" : "people"}</span><span class="stepper"><button data-eat="-1" aria-label="One less"${n < 2 ? " disabled" : ""}>−</button><button data-eat="1" aria-label="One more"${n > 7 ? " disabled" : ""}>+</button></span></div>
+  $("mealBody").innerHTML = `<div class="mhero">${dish(c)}</div><div class="mtop"><div><h1>${esc(c.t)}</h1><p>${grow ? "Ready in 5 days, two minutes a day" : m.min + " minutes"}</p></div><div class="sring">${sring(c.s, 64)}</div></div>
+    ${grow ? "" : `<div class="step2"><span>For ${n} ${n === 1 ? "person" : "people"}</span><span class="stepper"><button data-eat="-1" aria-label="One less"${n < 2 ? " disabled" : ""}>−</button><button data-eat="1" aria-label="One more"${n > 7 ? " disabled" : ""}>+</button></span></div>`}
     <div class="group">${c.rows.map((r) => `<div class="it ing${r.at === "miss" ? " off" : ""}"><span class="ic">${Food.icon(r.f.id)}</span><span class="tx"><b>${esc(low(r.f.name))}</b>${r.at === "home" ? (r.soon ? `<span class="by amt">eat it first</span>` : "") : `<span class="by">${r.at === "list" ? "on your list" : "not at home"}</span>`}</span><span class="q">${amount(r.q * n, r.u)}</span>${r.at === "miss" ? `<button class="plus" data-get="${esc(r.f.name)}" aria-label="Put ${esc(r.f.name)} on your list">${plusI}</button>` : `<i class="have${r.at === "home" ? "" : " no"}">${check}</i>`}</div>`).join("")}</div>
     ${w ? `<h2 class="h2">With it</h2><div class="group side"><span class="gly">${w.d === "soft" ? glassSVG : rowSVG(w.x.f)}</span><div><b>${esc(w.t)}</b><p>${esc(w.p)}</p></div></div>` : ""}
-    <h2 class="h2">How to make it</h2><div class="group">${m.how.map((t, i) => `<div class="how"><i>${i + 1}</i><p>${esc(cap(c.fill(t)))}</p></div>`).join("")}</div>
-    <h2 class="h2">Waste nothing</h2><div class="group">${m.waste.map((t) => `<div class="how lf"><i><svg viewBox="0 0 24 24"><path d="M5 19C4 10 9 5 20 4c0 11-5 16-13 14M5 19c2-5 5-8 9-10"/></svg></i><p>${esc(cap(c.fill(t)))}</p></div>`).join("")}</div>
-    <p class="note">Amounts follow the Swiss dietary recommendations (BLV and SGE). The score is the average of the products you bought for it. Illustrative.</p>`;
+    <h2 class="h2">How to ${grow ? "grow" : "make"} it</h2><div class="group">${m.how.map((t, i) => `<div class="how"><i>${i + 1}</i><p>${esc(cap(c.fill(t)))}</p></div>`).join("")}</div>
+    <h2 class="h2">${grow ? "Keep it safe" : "Waste nothing"}</h2><div class="group">${m.waste.map((t) => `<div class="how lf"><i>${grow ? check : `<svg viewBox="0 0 24 24"><path d="M5 19C4 10 9 5 20 4c0 11-5 16-13 14M5 19c2-5 5-8 9-10"/></svg>`}</i><p>${esc(cap(c.fill(t)))}</p></div>`).join("")}</div>
+    <p class="note">${grow ? "Safety advice: BfR, Germany’s food safety institute. Two spoons of seeds grow to about 90 g of sprouts; in the shop, 40 g cost CHF 2.95 (December 2026)." : "Amounts follow the Swiss dietary recommendations (BLV and SGE)."} The score is the average of the products you bought for it. Illustrative.</p>`;
   setTimeout(() => fillRing($("mealBody").querySelector(".sring"), 900), 350);
 }
 $("mealBody").addEventListener("click", (e) => {
@@ -1876,7 +1887,7 @@ addEventListener("message", (e) => { if (e.data === "demo") demo(); if (e.data =
 
 // ===================== Start =====================
 // On a phone, a list you are writing survives a closed tab (only on that phone, only until the browser is closed).
-const SAVE = "point-demo-33", KEEP = ["shop", "cur", "lists", "pick", "care", "trip", "you", "last", "weekDone", "meal", "eat", "co2", "chf"];
+const SAVE = "point-demo-34", KEEP = ["shop", "cur", "lists", "pick", "care", "trip", "you", "last", "weekDone", "meal", "eat", "co2", "chf"];
 function save() { if (!PHONE || playing) return; try { sessionStorage.setItem(SAVE, JSON.stringify({ ...Object.fromEntries(KEEP.map((k) => [k, st[k]])), ticked: [...st.ticked], screen: document.body.dataset.screen })); } catch (e) {} }
 addEventListener("pagehide", save); document.addEventListener("visibilitychange", () => document.visibilityState === "hidden" && save());
 function startOver() { try { sessionStorage.removeItem(SAVE); } catch (e) {} fresh(); home(); say("Started over"); }

@@ -70,6 +70,10 @@
     M("frozen", "Frozen berry yoghurt", "s", 5, "b", "bowl", [["frozenberries|blueberries|raspberries|strawberries", 100, "g"], ["#yog", 80, "g"], ["honey|maplesyrup", 1, "tsp", 1]],
       ["Blend the frozen berries with the yoghurt until it is creamy.", "Eat it straight away, like soft ice cream."],
       ["Freeze berries before they turn soft. Dessert is then always ready."]),
+    // not for today, so it is not in Diet: only a suggestion of Point's, as a list of its own. "waste" holds what keeps it safe (advice of the BfR, Germany's food safety institute)
+    M("jar", "Sprouts in a jar", "g", 0, "g", "jar", [["broccoliseeds", 1, "tbsp"], ["radishseeds", 1, "tbsp"]],
+      ["Wash a one-litre glass jar with very hot water. Soak the seeds in it overnight.", "Put a thin cloth over the jar with a rubber band. Pour the water away and stand the jar upside down, a little tilted, out of the sun.", "Rinse and drain the seeds every morning and every evening.", "After about five days they are ready: a big handful for salads, soup and bread."],
+      ["Only use seeds sold for sprouting.", "Rinse them well before you eat them, and eat them soon.", "Pregnant, very young, old or ill? Eat them only well cooked: raw sprouts can carry germs."]),
   ];
   // What goes with it: no food is bad, what counts is how much. The opposite of a grade per 100 g, which nobody eats.
   const WITH = {

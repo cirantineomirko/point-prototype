@@ -219,6 +219,8 @@ cashews|cashews,cashew/Cashews,Cashewnüsse/anacardi/noix de cajou|sw|bag:cashew
 peanuts|peanuts,peanut/Erdnüsse,Spanische Nüssli/arachidi,noccioline/cacahuètes|sw|bag:peanut|300 g|2.60|f:Argentina|nut|In the shell~freshest;Unsalted~plain;Salted~savoury|a small handful|d200 t71
 pistachios|pistachios,pistachio/Pistazien/pistacchi,pistacchio/pistaches|sw|bag:pistachio|150 g|5.40|e:Sicily|nut|Unsalted pistachios~sweet;Salted pistachios~savoury;Shelled pistachios~for baking|a small handful|d250 t69
 seeds|seeds,sunflower seeds,pumpkin seeds,chia,linseed/Kerne,Sonnenblumenkerne,Leinsamen,Chia/semi,semi di girasole,semi di lino/graines|sw|bag:seeds|300 g|2.80|c:Thurgau|nut|Sunflower seeds~mild;Pumpkin seeds~nuttier;Linseed~for muesli|1 spoon|d250
+broccoliseeds|broccoli seeds,!broccoli sprouting seeds,!sprouting seeds/Broccolisamen,Broccoli Samen,Keimsprossen,Sprossensamen/semi di broccoli/graines de brocoli|bb|paper:seedling|30 g|1.70|c:Seeland|taste|Broccoli seeds for sprouting~mild;Alfalfa seeds for sprouting~milder;Mustard seeds for sprouting~sharp|1 tbsp|d700
+radishseeds|radish seeds,!radish sprouting seeds/Radieschensamen,Radieschen Samen,Rettichsamen/semi di ravanello,semi di ravanelli/graines de radis|bb|paper:seedling:#E58FB0|40 g|1.80|c:Seeland|taste|Radish seeds for sprouting~peppery;Cress seeds for sprouting~sharper;Red cabbage seeds for sprouting~mild|1 tbsp|d700
 cake|cake,pie,tart,apple pie,cheesecake,dessert/Kuchen,Torte,Wähe,Dessert/torta,crostata,dolce/gâteau,tarte|sw|box:cake|400 g|6.90|c:Bern|sweet|Fruit cake~fresher;Chocolate cake~richer;Nut cake~nuttier|a thin slice|d5
 water|water,still water,mineral water,drinks,!evian/Wasser,Mineralwasser/acqua,acqua naturale/eau,eau minérale|dr|plastic:drop:#A9D6EE,#7FB4DB|1.5 l|0.95|c:Valais|water|Still water~soft;Low-mineral water~neutral;Returnable bottle~same water|6 glasses a day|d500
 sparklingwater|sparkling water,fizzy water,!san pellegrino/Mineralwasser mit Kohlensäure,Sprudel/acqua frizzante,acqua gassata/eau gazeuse|dr|plastic:bubbles|1.5 l|0.95|c:Graubünden|water|Sparkling water~lively;Lightly sparkling~softer;Lemon water~no sugar|6 glasses a day|d500
@@ -470,6 +472,7 @@ vegancheese|vegan cheese,plant-based cheese/veganer Käse/formaggio vegano/froma
   }
   const CLAIMS = ["eco-friendly", "climate-friendly", "good for the planet", "nature-friendly", "sustainable"];
   const PIN = {
+    broccoliseeds: { b: "Kornhof", c: "#4A8C5C", pr: 1.8, d: [90, 93, 88, 93], qty: 30 }, radishseeds: { b: "Kornhof", c: "#7A4E7E", pr: 1.9, d: [89, 92, 88, 93], qty: 40 },
     pasta: { b: "Campo Alto", c: "#4A8C5C", pr: 2.95, d: [92, 81, 88, 74] }, oranges: { b: "Sicilia Viva", c: "#B9821B", pr: 3.95, d: [88, 84, 98, 78] }, apples: { b: "Seeblick", c: "#4A8C5C", pr: 3.4, d: [90, 88, 99, 96] },
     oliveoil: { b: "Olio Sereno", c: "#5F7A35", pr: 9.8, d: [94, 92, 85, 81] }, tomatoes: { b: "Rheinfeld", c: "#4A8C5C", pr: 4.2, d: [90, 74, 98, 97] }, milk: { b: "Alpe Säntis", c: "#3A5FA0", pr: 1.85, d: [74, 66, 90, 92] },
     coffee: { b: "Altura", c: "#6B3F2D", pr: 8.9, d: [78, 66, 80, 48] }, yoghurt: { b: "Alpe Säntis", c: "#3A5FA0", pr: 2.4, d: [78, 70, 92, 92], qty: 500 }, oatdrink: { b: "Avenalp", c: "#A8834F", pr: 2.6, d: [84, 92, 76, 92], qty: 1000 },
